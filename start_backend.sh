@@ -29,9 +29,9 @@ source .venv/bin/activate
 
 # Set environment variables
 echo "🔧 Setting environment variables..."
-export AWS_ACCESS_KEY_ID=AKIA47CRWOYBXJ3KBXP6
-export AWS_SECRET_ACCESS_KEY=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
-export AWS_DEFAULT_REGION=us-east-1
+export AWS_ACCESS_KEY_ID=
+export AWS_SECRET_ACCESS_KEY=
+export AWS_DEFAULT_REGION=
 export PYTHONPATH=/Users/mohitpundir/Documents/SRE-Agent/anamoly_detector/Accion_SRE_AI_ACCLR-feat-ai-engine-light/Anomaly_Detector_backend
 export REALTIME_HOURS=3
 
