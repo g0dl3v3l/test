@@ -1,0 +1,65 @@
+\doxysection{transform\+\_\+schemas.\+Transform\+Response Class Reference}
+\hypertarget{classtransform__schemas_1_1_transform_response}{}\label{classtransform__schemas_1_1_transform_response}\index{transform\_schemas.TransformResponse@{transform\_schemas.TransformResponse}}
+
+
+Inheritance diagram for transform\+\_\+schemas.\+Transform\+Response\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=230pt]{classtransform__schemas_1_1_transform_response__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for transform\+\_\+schemas.\+Transform\+Response\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=230pt]{classtransform__schemas_1_1_transform_response__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Dict \mbox{\hyperlink{classtransform__schemas_1_1_transform_response_a9707d67f048ddd90e4e1b960b01bc15e}{features}} \mbox{[}str, float\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Schema for response after feature engineering is applied to a metrics record.
+
+Attributes:
+    pod_id (str): Identifier for the pod.
+    timestamp (str): Timestamp corresponding to the input record.
+    pod_state (str): Pod state during the record.
+    features (Dict[str, float]): Dictionary of engineered features.
+
+Example response:
+    {
+        "pod_id": "pod-123",
+        "timestamp": "2025-08-30T10:00:00Z",
+        "pod_state": "Running",
+        "features": {
+            "cpu_usage_mean_5m": 0.68,
+            "memory_rss_std_5m": 12.1
+        }
+    }
+\end{DoxyVerb}
+ 
+
+\label{doc-variable-members}
+\Hypertarget{classtransform__schemas_1_1_transform_response_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classtransform__schemas_1_1_transform_response_a9707d67f048ddd90e4e1b960b01bc15e}\index{transform\_schemas.TransformResponse@{transform\_schemas.TransformResponse}!features@{features}}
+\index{features@{features}!transform\_schemas.TransformResponse@{transform\_schemas.TransformResponse}}
+\doxysubsubsection{\texorpdfstring{features}{features}}
+{\footnotesize\ttfamily \label{classtransform__schemas_1_1_transform_response_a9707d67f048ddd90e4e1b960b01bc15e} 
+Dict transform\+\_\+schemas.\+Transform\+Response.\+features \mbox{[}str, float\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Anomalyzer\+API/app/schemas/\mbox{\hyperlink{transform__schemas_8py}{transform\+\_\+schemas.\+py}}\end{DoxyCompactItemize}

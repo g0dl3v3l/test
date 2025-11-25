@@ -1,0 +1,66 @@
+\doxysection{train\+\_\+schemas.\+Train\+Model\+Request Class Reference}
+\hypertarget{classtrain__schemas_1_1_train_model_request}{}\label{classtrain__schemas_1_1_train_model_request}\index{train\_schemas.TrainModelRequest@{train\_schemas.TrainModelRequest}}
+
+
+Inheritance diagram for train\+\_\+schemas.\+Train\+Model\+Request\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=211pt]{classtrain__schemas_1_1_train_model_request__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for train\+\_\+schemas.\+Train\+Model\+Request\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=211pt]{classtrain__schemas_1_1_train_model_request__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+List \mbox{\hyperlink{classtrain__schemas_1_1_train_model_request_a9ba9953473ea116dcc1f216d9741a1c9}{models}} = None
+\item 
+List \mbox{\hyperlink{classtrain__schemas_1_1_train_model_request_acb126cd12992055f19a6b44e7674c34e}{additional\+\_\+features}} = None
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Request schema for training one or more models.
+
+Attributes:
+    models (Optional[List[str]]): List of model names to train.
+    additional_features (Optional[List[str]]): Extra feature names to include in training.
+
+Example request:
+    {
+        "models": ["random_forest", "vae"],
+        "additional_features": ["cpu_usage", "memory_rss"]
+    }
+\end{DoxyVerb}
+ 
+
+\label{doc-variable-members}
+\Hypertarget{classtrain__schemas_1_1_train_model_request_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classtrain__schemas_1_1_train_model_request_acb126cd12992055f19a6b44e7674c34e}\index{train\_schemas.TrainModelRequest@{train\_schemas.TrainModelRequest}!additional\_features@{additional\_features}}
+\index{additional\_features@{additional\_features}!train\_schemas.TrainModelRequest@{train\_schemas.TrainModelRequest}}
+\doxysubsubsection{\texorpdfstring{additional\_features}{additional\_features}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_model_request_acb126cd12992055f19a6b44e7674c34e} 
+List train\+\_\+schemas.\+Train\+Model\+Request.\+additional\+\_\+features = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_train_model_request_a9ba9953473ea116dcc1f216d9741a1c9}\index{train\_schemas.TrainModelRequest@{train\_schemas.TrainModelRequest}!models@{models}}
+\index{models@{models}!train\_schemas.TrainModelRequest@{train\_schemas.TrainModelRequest}}
+\doxysubsubsection{\texorpdfstring{models}{models}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_model_request_a9ba9953473ea116dcc1f216d9741a1c9} 
+List train\+\_\+schemas.\+Train\+Model\+Request.\+models = None\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Anomalyzer\+API/app/schemas/\mbox{\hyperlink{train__schemas_8py}{train\+\_\+schemas.\+py}}\end{DoxyCompactItemize}

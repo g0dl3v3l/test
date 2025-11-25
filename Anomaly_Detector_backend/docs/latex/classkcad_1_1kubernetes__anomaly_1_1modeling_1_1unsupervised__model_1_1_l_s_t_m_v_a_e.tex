@@ -1,0 +1,175 @@
+\doxysection{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+LSTMVAE Class Reference}
+\hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e}{}\label{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e}\index{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE}}
+
+
+Inheritance diagram for kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+LSTMVAE\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=312pt]{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+LSTMVAE\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=312pt]{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_ab4fce4ecfc861d1d7442a284b03852f3}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, input\+\_\+dim, hidden\+\_\+dim, latent\+\_\+dim, num\+\_\+layers=1)
+\item 
+\mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_abdd7ff4d1a05cf40093b9b8819b0c580}{forward}} (self, torch.\+Tensor x)
+\item 
+np.\+ndarray \mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_ab55d2db93760100a7956572e1c5b5cc7}{reconstruct\+\_\+sequence}} (self, np.\+ndarray window, torch.\+device device, bool deterministic=True)
+\item 
+np.\+ndarray \mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_ae92aba75fe97bc39dad25a6101f70362}{reconstruct\+\_\+error\+\_\+per\+\_\+feature}} (self, np.\+ndarray window, torch.\+device device)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_ac894781062d0c37908a3d924c3920bfc}{encoder}} = \mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_encoder}{LSTMEncoder}}(input\+\_\+dim, hidden\+\_\+dim, latent\+\_\+dim, num\+\_\+layers)
+\item 
+\mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_a8b004c4f82ed730f951465c0086c193a}{decoder}} = \mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_decoder}{LSTMDecoder}}(latent\+\_\+dim, hidden\+\_\+dim, input\+\_\+dim, num\+\_\+layers)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}LSTM Variational Autoencoder for unsupervised anomaly detection.
+
+- Encoder: Extracts latent distribution parameters from sequences.
+- Decoder: Reconstructs sequences from latent codes.
+- Supports deterministic or stochastic reconstructions.
+- Useful for reconstruction-error-based anomaly scoring.
+
+Args:
+    input_dim (int): Number of features in each timestep.
+    hidden_dim (int): Hidden dimension for encoder/decoder LSTMs.
+    latent_dim (int): Latent representation dimension.
+    num_layers (int): Number of LSTM layers.
+\end{DoxyVerb}
+ 
+
+\label{doc-constructors}
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_ab4fce4ecfc861d1d7442a284b03852f3}\index{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily \label{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_ab4fce4ecfc861d1d7442a284b03852f3} 
+kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+LSTMVAE.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{input\+\_\+dim}{, }\item[{}]{hidden\+\_\+dim}{, }\item[{}]{latent\+\_\+dim}{, }\item[{}]{num\+\_\+layers}{ = {\ttfamily 1}}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=312pt]{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_ab4fce4ecfc861d1d7442a284b03852f3_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=312pt]{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_ab4fce4ecfc861d1d7442a284b03852f3_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-func-members}
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_abdd7ff4d1a05cf40093b9b8819b0c580}\index{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE}!forward@{forward}}
+\index{forward@{forward}!kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE}}
+\doxysubsubsection{\texorpdfstring{forward()}{forward()}}
+{\footnotesize\ttfamily \label{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_abdd7ff4d1a05cf40093b9b8819b0c580} 
+kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+LSTMVAE.\+forward (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{torch.\+Tensor}]{x}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Forward pass through encoder and decoder.
+
+Args:
+    x (torch.Tensor): Input batch of shape [B, T, F].
+
+Returns:
+    tuple:
+      - x_rec (torch.Tensor): Reconstructed sequences [B, T, F].
+      - mu (torch.Tensor): Latent mean [B, latent_dim].
+      - logvar (torch.Tensor): Latent log-variance [B, latent_dim].
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_abdd7ff4d1a05cf40093b9b8819b0c580_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_ae92aba75fe97bc39dad25a6101f70362}\index{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE}!reconstruct\_error\_per\_feature@{reconstruct\_error\_per\_feature}}
+\index{reconstruct\_error\_per\_feature@{reconstruct\_error\_per\_feature}!kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE}}
+\doxysubsubsection{\texorpdfstring{reconstruct\_error\_per\_feature()}{reconstruct\_error\_per\_feature()}}
+{\footnotesize\ttfamily \label{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_ae92aba75fe97bc39dad25a6101f70362} 
+ np.\+ndarray kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+LSTMVAE.\+reconstruct\+\_\+error\+\_\+per\+\_\+feature (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{np.\+ndarray}]{window}{, }\item[{torch.\+device}]{device}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Compute mean squared reconstruction error per feature.
+
+Args:
+    window (np.ndarray): Input window [seq_len, input_dim].
+    device (torch.device): Device for computation.
+
+Returns:
+    np.ndarray: Feature-wise average squared error [input_dim].
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_ae92aba75fe97bc39dad25a6101f70362_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_ab55d2db93760100a7956572e1c5b5cc7}\index{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE}!reconstruct\_sequence@{reconstruct\_sequence}}
+\index{reconstruct\_sequence@{reconstruct\_sequence}!kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE}}
+\doxysubsubsection{\texorpdfstring{reconstruct\_sequence()}{reconstruct\_sequence()}}
+{\footnotesize\ttfamily \label{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_ab55d2db93760100a7956572e1c5b5cc7} 
+ np.\+ndarray kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+LSTMVAE.\+reconstruct\+\_\+sequence (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{np.\+ndarray}]{window}{, }\item[{torch.\+device}]{device}{, }\item[{bool }]{deterministic}{ = {\ttfamily True}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Reconstruct a single sequence window using the trained model.
+
+Args:
+    window (np.ndarray): Input window [seq_len, input_dim].
+    device (torch.device): Target device (CPU or CUDA).
+    deterministic (bool): If True, use z=mu (no sampling).
+                          If False, sample z ~ N(mu, sigma²).
+
+Returns:
+    np.ndarray: Reconstructed sequence [seq_len, input_dim].
+\end{DoxyVerb}
+ 
+
+\label{doc-variable-members}
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_a8b004c4f82ed730f951465c0086c193a}\index{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE}!decoder@{decoder}}
+\index{decoder@{decoder}!kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE}}
+\doxysubsubsection{\texorpdfstring{decoder}{decoder}}
+{\footnotesize\ttfamily \label{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_a8b004c4f82ed730f951465c0086c193a} 
+kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+LSTMVAE.\+decoder = \mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_decoder}{LSTMDecoder}}(latent\+\_\+dim, hidden\+\_\+dim, input\+\_\+dim, num\+\_\+layers)}
+
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_ac894781062d0c37908a3d924c3920bfc}\index{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE}!encoder@{encoder}}
+\index{encoder@{encoder}!kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.LSTMVAE}}
+\doxysubsubsection{\texorpdfstring{encoder}{encoder}}
+{\footnotesize\ttfamily \label{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e_ac894781062d0c37908a3d924c3920bfc} 
+kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+LSTMVAE.\+encoder = \mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_encoder}{LSTMEncoder}}(input\+\_\+dim, hidden\+\_\+dim, latent\+\_\+dim, num\+\_\+layers)}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+kcad/kubernetes\+\_\+anomaly/modeling/\mbox{\hyperlink{unsupervised__model_8py}{unsupervised\+\_\+model.\+py}}\end{DoxyCompactItemize}

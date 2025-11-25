@@ -1,0 +1,29 @@
+LogisticRegression:
+  C: 100.0
+  penalty: l1
+  random_state: 42
+  solver: saga
+  tol: 0.0001
+SGDClassifier:
+  alpha: 0.001
+  eta0: 0.01
+  l1_ratio: 0.15
+  learning_rate: optimal
+  loss: hinge
+  max_iter: 5000
+  penalty: elasticnet
+  random_state: 42
+  tol: 0.0001
+DecisionTreeClassifier:
+  max_depth: 5
+  max_features: null
+  min_samples_leaf: 4
+  min_samples_split: 20
+  random_state: 42
+LSTMVAE:
+  seq_len: 100
+  hidden_dim: 64
+  latent_dim: 16
+  num_layers: 1
+  lr: 0.005399484409787433
+  batch_size: 128

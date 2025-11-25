@@ -1,0 +1,116 @@
+\doxysection{simulation Namespace Reference}
+\hypertarget{namespacesimulation}{}\label{namespacesimulation}\index{simulation@{simulation}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classsimulation_1_1_simulation_start_request}{Simulation\+Start\+Request}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacesimulation_a0f09b90a17c280c3f2de562438feba27}{start\+\_\+simulation}} (\mbox{\hyperlink{classsimulation_1_1_simulation_start_request}{Simulation\+Start\+Request}} req)
+\item 
+\mbox{\hyperlink{namespacesimulation_afef40e03a61687fd0e7a493eb4ef87cc}{stop\+\_\+simulation}} ()
+\item 
+\mbox{\hyperlink{namespacesimulation_aa2fe4201ca4af1c5c255a372c32f1ea1}{simulation\+\_\+status}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacesimulation_ad5aee463896a2aeaf850c9a19384eceb}{router}} = APIRouter(prefix="{}/simulation"{}, tags=\mbox{[}"{}simulation"{}\mbox{]})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file simulation.py
+@ingroup Routers
+@brief API router for managing anomaly simulation jobs.
+
+This router allows starting, stopping, and monitoring the status of
+streaming simulations. Useful for testing and validation by replaying
+historical data or simulating anomalies.
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespacesimulation_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacesimulation_aa2fe4201ca4af1c5c255a372c32f1ea1}\index{simulation@{simulation}!simulation\_status@{simulation\_status}}
+\index{simulation\_status@{simulation\_status}!simulation@{simulation}}
+\doxysubsubsection{\texorpdfstring{simulation\_status()}{simulation\_status()}}
+{\footnotesize\ttfamily \label{namespacesimulation_aa2fe4201ca4af1c5c255a372c32f1ea1} 
+simulation.\+simulation\+\_\+status (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Check the current simulation status.
+
+Returns whether a simulation job is active and additional metadata.
+
+@returns JSON object with simulation state.
+
+### Example Response
+```json
+{
+  "running": true,
+  "started_at": "2025-08-30T12:00:00Z",
+  "bucket": "metrics-data",
+  "prefix": "cluster1/pods/"
+}
+```
+\end{DoxyVerb}
+ \Hypertarget{namespacesimulation_a0f09b90a17c280c3f2de562438feba27}\index{simulation@{simulation}!start\_simulation@{start\_simulation}}
+\index{start\_simulation@{start\_simulation}!simulation@{simulation}}
+\doxysubsubsection{\texorpdfstring{start\_simulation()}{start\_simulation()}}
+{\footnotesize\ttfamily \label{namespacesimulation_a0f09b90a17c280c3f2de562438feba27} 
+simulation.\+start\+\_\+simulation (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classsimulation_1_1_simulation_start_request}{Simulation\+Start\+Request}}}]{req}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Start a new streaming simulation.
+
+Starts replay of recent metrics data from object storage.
+If a simulation is already running, an error is returned.
+
+@param req SimulationStartRequest JSON body.
+@returns JSON response with simulation status.
+
+@par Example Request
+\code{.json}
+{
+  "bucket": "metrics-data",
+  "prefix": "cluster1/pods/",
+  "last_hours": 12
+}
+\endcode
+
+@par Example Response
+\code{.json}
+{ "status": "started" }
+\endcode
+\end{DoxyVerb}
+ \Hypertarget{namespacesimulation_afef40e03a61687fd0e7a493eb4ef87cc}\index{simulation@{simulation}!stop\_simulation@{stop\_simulation}}
+\index{stop\_simulation@{stop\_simulation}!simulation@{simulation}}
+\doxysubsubsection{\texorpdfstring{stop\_simulation()}{stop\_simulation()}}
+{\footnotesize\ttfamily \label{namespacesimulation_afef40e03a61687fd0e7a493eb4ef87cc} 
+simulation.\+stop\+\_\+simulation (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Stop the running simulation.
+
+Halts any active streaming simulation.
+If no simulation is active, returns a 400 error.
+
+@returns JSON response with stopped status.
+
+### Example Response
+```json
+{ "status": "stopped" }
+```
+\end{DoxyVerb}
+ 
+
+\label{doc-var-members}
+\Hypertarget{namespacesimulation_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacesimulation_ad5aee463896a2aeaf850c9a19384eceb}\index{simulation@{simulation}!router@{router}}
+\index{router@{router}!simulation@{simulation}}
+\doxysubsubsection{\texorpdfstring{router}{router}}
+{\footnotesize\ttfamily \label{namespacesimulation_ad5aee463896a2aeaf850c9a19384eceb} 
+simulation.\+router = APIRouter(prefix="{}/simulation"{}, tags=\mbox{[}"{}simulation"{}\mbox{]})}
+

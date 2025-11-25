@@ -1,0 +1,147 @@
+\doxysection{anomalous\+\_\+pods Namespace Reference}
+\hypertarget{namespaceanomalous__pods}{}\label{namespaceanomalous__pods}\index{anomalous\_pods@{anomalous\_pods}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespaceanomalous__pods_aaebbe326af7f9b337249efa17a34734e}{anomalous\+\_\+pods\+\_\+endpoint}} ()
+\item 
+\mbox{\hyperlink{namespaceanomalous__pods_a27553b711b6a59c0a71b7aaab34c0107}{feature\+\_\+contribs}} (str pod\+\_\+id)
+\item 
+\mbox{\hyperlink{namespaceanomalous__pods_a47cfd90955c186bc71375df11ec48c66}{all\+\_\+pods\+\_\+endpoint}} ()
+\item 
+Raw\+Metrics\+Response \mbox{\hyperlink{namespaceanomalous__pods_ae5d46ec3dc43970929a7cc416234fcec}{raw\+\_\+metrics\+\_\+endpoint}} (str pod\+\_\+id, str features=Query(..., description="{}Comma-\/separated feature names"{}), Optional\mbox{[}str\mbox{]} start\+\_\+ts=Query(None, description="{}ISO UTC start"{}), Optional\mbox{[}str\mbox{]} end\+\_\+ts=Query(None, description="{}ISO UTC end"{}), bool normalized=Query(False, description="{}Return z-\/space for non-\/Δ\% features"{}), bool episodes=Query(False, description="{}Include episode ribbons"{}), bool only\+\_\+critical=Query(True, description="{}If episodes=true, include only critical bands"{}))
+\item 
+\mbox{\hyperlink{namespaceanomalous__pods_a9587fe04f2137d6e642d956fb546c04c}{episode\+\_\+detail\+\_\+endpoint}} (str pod\+\_\+id, int episode\+\_\+id, str features=Query(..., description="{}Comma-\/separated feature names"{}), bool normalized=Query(True, description="{}Return z-\/space for non-\/Δ\% features"{}))
+\item 
+\mbox{\hyperlink{namespaceanomalous__pods_a1da090b8fc0cceecab3af812f56c48e2}{pod\+\_\+dl\+\_\+summary}} (str pod\+\_\+id)
+\item 
+\mbox{\hyperlink{namespaceanomalous__pods_a7b555af3f8bd533f21b3f5d5035e57a4}{pod\+\_\+episodes\+\_\+endpoint}} (str pod\+\_\+id, int max\+\_\+gap\+\_\+sec=120, int top\+\_\+k=5)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespaceanomalous__pods_a4404953cbf4414998f9f7afad4132587}{router}} = APIRouter(prefix="{}/pods"{}, tags=\mbox{[}"{}pods"{}\mbox{]})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file pods.py
+@brief FastAPI router for pod-related endpoints (anomalous pods, metrics, episodes).
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespaceanomalous__pods_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespaceanomalous__pods_a47cfd90955c186bc71375df11ec48c66}\index{anomalous\_pods@{anomalous\_pods}!all\_pods\_endpoint@{all\_pods\_endpoint}}
+\index{all\_pods\_endpoint@{all\_pods\_endpoint}!anomalous\_pods@{anomalous\_pods}}
+\doxysubsubsection{\texorpdfstring{all\_pods\_endpoint()}{all\_pods\_endpoint()}}
+{\footnotesize\ttfamily \label{namespaceanomalous__pods_a47cfd90955c186bc71375df11ec48c66} 
+anomalous\+\_\+pods.\+all\+\_\+pods\+\_\+endpoint (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Get all pods currently tracked, including non-anomalous ones.
+
+@return List of pod information.
+@retval 200 OK - List of PodInfo objects.
+\end{DoxyVerb}
+ \Hypertarget{namespaceanomalous__pods_aaebbe326af7f9b337249efa17a34734e}\index{anomalous\_pods@{anomalous\_pods}!anomalous\_pods\_endpoint@{anomalous\_pods\_endpoint}}
+\index{anomalous\_pods\_endpoint@{anomalous\_pods\_endpoint}!anomalous\_pods@{anomalous\_pods}}
+\doxysubsubsection{\texorpdfstring{anomalous\_pods\_endpoint()}{anomalous\_pods\_endpoint()}}
+{\footnotesize\ttfamily \label{namespaceanomalous__pods_aaebbe326af7f9b337249efa17a34734e} 
+anomalous\+\_\+pods.\+anomalous\+\_\+pods\+\_\+endpoint (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Get all persistently anomalous pods.
+
+@return List of anomalous pods with details.
+@retval 200 OK - Returns a list of AnomalousPod objects.
+\end{DoxyVerb}
+ \Hypertarget{namespaceanomalous__pods_a9587fe04f2137d6e642d956fb546c04c}\index{anomalous\_pods@{anomalous\_pods}!episode\_detail\_endpoint@{episode\_detail\_endpoint}}
+\index{episode\_detail\_endpoint@{episode\_detail\_endpoint}!anomalous\_pods@{anomalous\_pods}}
+\doxysubsubsection{\texorpdfstring{episode\_detail\_endpoint()}{episode\_detail\_endpoint()}}
+{\footnotesize\ttfamily \label{namespaceanomalous__pods_a9587fe04f2137d6e642d956fb546c04c} 
+anomalous\+\_\+pods.\+episode\+\_\+detail\+\_\+endpoint (\begin{DoxyParamCaption}\item[{str}]{pod\+\_\+id}{, }\item[{int}]{episode\+\_\+id}{, }\item[{str }]{features}{ = {\ttfamily Query(...,~description="{}Comma-\/separated~feature~names"{})}, }\item[{bool }]{normalized}{ = {\ttfamily Query(True,~description="{}Return~z-\/space~for~non-\/Δ\%~features"{})}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Get detailed information about a specific episode for a pod.
+
+@param pod_id Unique pod identifier.
+@param episode_id Episode identifier.
+@param features Comma-separated feature names.
+@param normalized If true, return normalized feature values.
+
+@return Episode details including diagnostics and time-series.
+@retval 200 OK - EpisodeDetailResponse.
+@retval 404 Not Found - Episode not found.
+\end{DoxyVerb}
+ \Hypertarget{namespaceanomalous__pods_a27553b711b6a59c0a71b7aaab34c0107}\index{anomalous\_pods@{anomalous\_pods}!feature\_contribs@{feature\_contribs}}
+\index{feature\_contribs@{feature\_contribs}!anomalous\_pods@{anomalous\_pods}}
+\doxysubsubsection{\texorpdfstring{feature\_contribs()}{feature\_contribs()}}
+{\footnotesize\ttfamily \label{namespaceanomalous__pods_a27553b711b6a59c0a71b7aaab34c0107} 
+anomalous\+\_\+pods.\+feature\+\_\+contribs (\begin{DoxyParamCaption}\item[{str}]{pod\+\_\+id}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Get feature contribution totals for a pod.
+
+@param pod_id Unique pod identifier.
+@return Feature contribution details.
+@retval 200 OK - Feature contribution data.
+@retval 404 Not Found - No data for the given pod.
+\end{DoxyVerb}
+ \Hypertarget{namespaceanomalous__pods_a1da090b8fc0cceecab3af812f56c48e2}\index{anomalous\_pods@{anomalous\_pods}!pod\_dl\_summary@{pod\_dl\_summary}}
+\index{pod\_dl\_summary@{pod\_dl\_summary}!anomalous\_pods@{anomalous\_pods}}
+\doxysubsubsection{\texorpdfstring{pod\_dl\_summary()}{pod\_dl\_summary()}}
+{\footnotesize\ttfamily \label{namespaceanomalous__pods_a1da090b8fc0cceecab3af812f56c48e2} 
+anomalous\+\_\+pods.\+pod\+\_\+dl\+\_\+summary (\begin{DoxyParamCaption}\item[{str}]{pod\+\_\+id}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Get deep learning anomaly detection summary for a pod.
+
+@param pod_id Unique pod identifier.
+@return DL summary information.
+@retval 200 OK - PodDlSummaryResponse.
+@retval 404 Not Found - No DL data available.
+\end{DoxyVerb}
+ \Hypertarget{namespaceanomalous__pods_a7b555af3f8bd533f21b3f5d5035e57a4}\index{anomalous\_pods@{anomalous\_pods}!pod\_episodes\_endpoint@{pod\_episodes\_endpoint}}
+\index{pod\_episodes\_endpoint@{pod\_episodes\_endpoint}!anomalous\_pods@{anomalous\_pods}}
+\doxysubsubsection{\texorpdfstring{pod\_episodes\_endpoint()}{pod\_episodes\_endpoint()}}
+{\footnotesize\ttfamily \label{namespaceanomalous__pods_a7b555af3f8bd533f21b3f5d5035e57a4} 
+anomalous\+\_\+pods.\+pod\+\_\+episodes\+\_\+endpoint (\begin{DoxyParamCaption}\item[{str}]{pod\+\_\+id}{, }\item[{int }]{max\+\_\+gap\+\_\+sec}{ = {\ttfamily 120}, }\item[{int }]{top\+\_\+k}{ = {\ttfamily 5}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Compute episodes from anomalous windows and return triage summary.
+
+@param pod_id Unique pod identifier.
+@param max_gap_sec Maximum allowed gap (in seconds) between anomalies to merge.
+@param top_k Maximum number of episodes to return.
+
+@return Episode triage summary for the pod.
+@retval 200 OK - PodEpisodesResponse.
+@retval 404 Not Found - No data for the given pod.
+\end{DoxyVerb}
+ \Hypertarget{namespaceanomalous__pods_ae5d46ec3dc43970929a7cc416234fcec}\index{anomalous\_pods@{anomalous\_pods}!raw\_metrics\_endpoint@{raw\_metrics\_endpoint}}
+\index{raw\_metrics\_endpoint@{raw\_metrics\_endpoint}!anomalous\_pods@{anomalous\_pods}}
+\doxysubsubsection{\texorpdfstring{raw\_metrics\_endpoint()}{raw\_metrics\_endpoint()}}
+{\footnotesize\ttfamily \label{namespaceanomalous__pods_ae5d46ec3dc43970929a7cc416234fcec} 
+ Raw\+Metrics\+Response anomalous\+\_\+pods.\+raw\+\_\+metrics\+\_\+endpoint (\begin{DoxyParamCaption}\item[{str}]{pod\+\_\+id}{, }\item[{str }]{features}{ = {\ttfamily Query(...,~description="{}Comma-\/separated~feature~names"{})}, }\item[{Optional\mbox{[}str\mbox{]} }]{start\+\_\+ts}{ = {\ttfamily Query(None,~description="{}ISO~UTC~start"{})}, }\item[{Optional\mbox{[}str\mbox{]} }]{end\+\_\+ts}{ = {\ttfamily Query(None,~description="{}ISO~UTC~end"{})}, }\item[{bool }]{normalized}{ = {\ttfamily Query(False,~description="{}Return~z-\/space~for~non-\/Δ\%~features"{})}, }\item[{bool }]{episodes}{ = {\ttfamily Query(False,~description="{}Include~episode~ribbons"{})}, }\item[{bool }]{only\+\_\+critical}{ = {\ttfamily Query(True,~description="{}If~episodes=true,~include~only~critical~bands"{})}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Get raw metric time-series for a pod.
+
+@param pod_id Unique pod identifier.
+@param features Comma-separated feature names.
+@param start_ts Optional start timestamp (ISO UTC).
+@param end_ts Optional end timestamp (ISO UTC).
+@param normalized If true, return normalized values.
+@param episodes If true, include episode ribbons.
+@param only_critical If true, include only critical episodes when episodes=true.
+
+@return Time-series metrics with optional episodes.
+@retval 200 OK - RawMetricsResponse with metrics.
+@retval 400 Bad Request - Invalid start/end timestamps.
+\end{DoxyVerb}
+ 
+
+\label{doc-var-members}
+\Hypertarget{namespaceanomalous__pods_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespaceanomalous__pods_a4404953cbf4414998f9f7afad4132587}\index{anomalous\_pods@{anomalous\_pods}!router@{router}}
+\index{router@{router}!anomalous\_pods@{anomalous\_pods}}
+\doxysubsubsection{\texorpdfstring{router}{router}}
+{\footnotesize\ttfamily \label{namespaceanomalous__pods_a4404953cbf4414998f9f7afad4132587} 
+anomalous\+\_\+pods.\+router = APIRouter(prefix="{}/pods"{}, tags=\mbox{[}"{}pods"{}\mbox{]})}
+

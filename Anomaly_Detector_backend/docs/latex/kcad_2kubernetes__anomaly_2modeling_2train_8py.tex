@@ -1,0 +1,43 @@
+\doxysection{kcad/kubernetes\+\_\+anomaly/modeling/train.py File Reference}
+\hypertarget{kcad_2kubernetes__anomaly_2modeling_2train_8py}{}\label{kcad_2kubernetes__anomaly_2modeling_2train_8py}\index{kcad/kubernetes\_anomaly/modeling/train.py@{kcad/kubernetes\_anomaly/modeling/train.py}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacekcad}{kcad}}
+\item 
+namespace \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly}{kcad.\+kubernetes\+\_\+anomaly}}
+\item 
+namespace \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling}{kcad.\+kubernetes\+\_\+anomaly.\+modeling}}
+\item 
+namespace \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+dict\mbox{[}str, list\mbox{[}dict\mbox{]}\mbox{]} \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a72916bc15676385f4f15fc4fabdf5f16}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+load\+\_\+and\+\_\+filter\+\_\+grids}} (list\mbox{[}str\mbox{]}\texorpdfstring{$\vert$}{|}None model\+\_\+names=None, dict\mbox{[}str, type\mbox{]} registry=MODEL\+\_\+\+REGISTRY, str grid\+\_\+file=GRID\+\_\+\+FILE)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_afd7477872937e0e5eaa543fa741e76ba}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+log\+\_\+performance}} (str name="{}function"{})
+\item 
+dict\mbox{[}str, dict\mbox{]} \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_ab0e8b778c5c82b81ff91f40a421f82ae}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+load\+\_\+model\+\_\+params}} (list\mbox{[}str\mbox{]}\texorpdfstring{$\vert$}{|}None model\+\_\+names=None, dict\mbox{[}str, type\mbox{]} registry=MODEL\+\_\+\+REGISTRY, Path params\+\_\+dir=BEST\+\_\+\+FILE)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a8075944ddbe44c3795382e24f1c64662}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+evaluate\+\_\+metrics}} (y\+\_\+true, y\+\_\+scores, y\+\_\+pred)
+\item 
+dict \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a3030c131e83fa0d4ffa19414cd6dfd30}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+train\+\_\+and\+\_\+evaluate}} (str model\+\_\+name, clf, X\+\_\+train, y\+\_\+train, X\+\_\+test, y\+\_\+test, str experiment\+\_\+name, test\+\_\+instance)
+\item 
+pd.\+Data\+Frame \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_aa7c19f0335c019e6f6c0c6bb79e1a095}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+run\+\_\+model\+\_\+training}} (pd.\+Data\+Frame df, list\mbox{[}str\mbox{]} feature\+\_\+cols, list\mbox{[}str\mbox{]} label\+\_\+cols, str experiment\+\_\+name, list\mbox{[}str\mbox{]}\texorpdfstring{$\vert$}{|}None model\+\_\+names=None, str models\+\_\+dir=MODELS\+\_\+\+DIR)
+\item 
+Tuple\mbox{[}Dict\mbox{[}str, Any\mbox{]}, float, float\mbox{]} \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_aa26d43228785894e8f935c2218844bb6}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+fast\+\_\+optuna\+\_\+search}} (pd.\+Data\+Frame df, List\mbox{[}str\mbox{]} features, List\mbox{[}int\mbox{]} seq\+\_\+lens, torch.\+device device, int n\+\_\+trials=10, int max\+\_\+epochs=8, float val\+\_\+frac=0.\+2, int stride=1, int seed=42)
+\item 
+pd.\+Data\+Frame \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a4a8091f496e020b6c08218742094919f}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+run\+\_\+hyperparameter\+\_\+tuning}} (np.\+ndarray X, np.\+ndarray groups, List\mbox{[}str\mbox{]} features, np.\+ndarray\texorpdfstring{$\vert$}{|}None y=None, List\mbox{[}str\mbox{]}\texorpdfstring{$\vert$}{|}None model\+\_\+names=None, int cv\+\_\+splits=5, Dict\mbox{[}str, str\mbox{]}\texorpdfstring{$\vert$}{|}None scoring=None, str refit\+\_\+metric="{}avg\+\_\+precision"{}, int n\+\_\+jobs=-\/1, Dict\mbox{[}str, Any\mbox{]} registry=MODEL\+\_\+\+REGISTRY, str models\+\_\+dir="{}models"{}, str params\+\_\+file="{}best\+\_\+params.\+yaml"{}, torch.\+device\texorpdfstring{$\vert$}{|}str device="{}cpu"{}, List\mbox{[}int\mbox{]} seq\+\_\+lens=\mbox{[}50, 100\mbox{]}, int dl\+\_\+n\+\_\+trials=8, int dl\+\_\+max\+\_\+epochs=8, float dl\+\_\+val\+\_\+frac=0.\+2, int dl\+\_\+stride=1, int dl\+\_\+seed=42)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a1539023813b4c533151ae212327464ca}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+run\+\_\+grid\+\_\+search}} (X, y, groups, list\mbox{[}str\mbox{]}\texorpdfstring{$\vert$}{|}None model\+\_\+names=None, int cv\+\_\+splits=5, dict\texorpdfstring{$\vert$}{|}None scoring=None, str refit\+\_\+metric="{}avg\+\_\+precision"{}, int n\+\_\+jobs=-\/1, dict\mbox{[}str, type\mbox{]} registry=MODEL\+\_\+\+REGISTRY, str models\+\_\+dir=MODELS\+\_\+\+DIR, str model\+\_\+params\+\_\+dir=BEST\+\_\+\+FILE)
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a1adccd7d3caddf5adfa729bd3b575bf8}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+run\+\_\+model}} (str pod\+\_\+id, str timestamp, str pod\+\_\+state, Dict\mbox{[}str, float\mbox{]} features, str model\+\_\+name="{}SGDClassifier"{}, str models\+\_\+dir=MODELS\+\_\+\+DIR)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a963718784341daaae4301f80f8333785}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+main}} (Path labeled\+\_\+dataset\+\_\+path=PROCESSED\+\_\+\+DATA\+\_\+\+DIR, Path features\+\_\+path=FEATURES\+\_\+\+LIST, Path model\+\_\+dir=MODELS\+\_\+\+DIR, bool grid\+\_\+search=typer.\+Option(False, "{}-\/-\/grid-\/search"{}, help="{}Run hyperparameter grid search"{}), bool train=typer.\+Option(False, "{}-\/-\/train"{}, help="{}Run model training"{}), List\mbox{[}str\mbox{]} models=typer.\+Option(None, "{}-\/-\/models"{}, help="{}Specific model names to run (default all)"{}))
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a058fd483078a839a96cfb49a20917a04}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+app}} = typer.\+Typer()
+\end{DoxyCompactItemize}

@@ -1,0 +1,66 @@
+\doxysection{pods\+\_\+schemas.\+Pod\+Dl\+Summary\+Response Class Reference}
+\hypertarget{classpods__schemas_1_1_pod_dl_summary_response}{}\label{classpods__schemas_1_1_pod_dl_summary_response}\index{pods\_schemas.PodDlSummaryResponse@{pods\_schemas.PodDlSummaryResponse}}
+
+
+Inheritance diagram for pods\+\_\+schemas.\+Pod\+Dl\+Summary\+Response\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=234pt]{classpods__schemas_1_1_pod_dl_summary_response__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for pods\+\_\+schemas.\+Pod\+Dl\+Summary\+Response\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=234pt]{classpods__schemas_1_1_pod_dl_summary_response__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Dict \mbox{\hyperlink{classpods__schemas_1_1_pod_dl_summary_response_a36b871f01e7b54f969cc1c5775dcdbfd}{feature\+\_\+errors}} \mbox{[}str, float\mbox{]}
+\item 
+List \mbox{\hyperlink{classpods__schemas_1_1_pod_dl_summary_response_a04e799d7d3a9b258967ec5248fe63a7a}{anomaly\+\_\+windows}} \mbox{[}Dict\mbox{[}str, Any\mbox{]}\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@brief Schema for deep learning anomaly detection summary of a pod.
+@param pod_id Unique pod identifier.
+@param total_windows Total number of metric windows analyzed.
+@param flagged_windows Number of anomalous windows flagged.
+@param pct_flagged Percentage of anomalous windows.
+@param baseline_score Baseline anomaly score.
+@param spike_score Spike anomaly score.
+@param ratio Ratio of anomaly scores.
+@param severity Severity level (e.g., critical, high, medium, low).
+@param feature_errors Per-feature error scores.
+@param anomaly_windows List of anomaly windows with details.
+\end{DoxyVerb}
+ 
+
+\label{doc-variable-members}
+\Hypertarget{classpods__schemas_1_1_pod_dl_summary_response_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classpods__schemas_1_1_pod_dl_summary_response_a04e799d7d3a9b258967ec5248fe63a7a}\index{pods\_schemas.PodDlSummaryResponse@{pods\_schemas.PodDlSummaryResponse}!anomaly\_windows@{anomaly\_windows}}
+\index{anomaly\_windows@{anomaly\_windows}!pods\_schemas.PodDlSummaryResponse@{pods\_schemas.PodDlSummaryResponse}}
+\doxysubsubsection{\texorpdfstring{anomaly\_windows}{anomaly\_windows}}
+{\footnotesize\ttfamily \label{classpods__schemas_1_1_pod_dl_summary_response_a04e799d7d3a9b258967ec5248fe63a7a} 
+List pods\+\_\+schemas.\+Pod\+Dl\+Summary\+Response.\+anomaly\+\_\+windows \mbox{[}Dict\mbox{[}str, Any\mbox{]}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classpods__schemas_1_1_pod_dl_summary_response_a36b871f01e7b54f969cc1c5775dcdbfd}\index{pods\_schemas.PodDlSummaryResponse@{pods\_schemas.PodDlSummaryResponse}!feature\_errors@{feature\_errors}}
+\index{feature\_errors@{feature\_errors}!pods\_schemas.PodDlSummaryResponse@{pods\_schemas.PodDlSummaryResponse}}
+\doxysubsubsection{\texorpdfstring{feature\_errors}{feature\_errors}}
+{\footnotesize\ttfamily \label{classpods__schemas_1_1_pod_dl_summary_response_a36b871f01e7b54f969cc1c5775dcdbfd} 
+Dict pods\+\_\+schemas.\+Pod\+Dl\+Summary\+Response.\+feature\+\_\+errors \mbox{[}str, float\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Anomalyzer\+API/app/schemas/\mbox{\hyperlink{pods__schemas_8py}{pods\+\_\+schemas.\+py}}\end{DoxyCompactItemize}

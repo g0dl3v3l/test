@@ -1,0 +1,2 @@
+Experiment,Validation,Model,train_elbo,val_elbo,gap,method,execution_time_sec,peak_memory_MB,model_path
+DefaultExperiment,train_val_split,LSTMVAE,0.9723,0.9197,-0.0527,LSTMVAE,168.2323,182.3472,C:\Users\DheerajM\Desktop\Anomaly detector\Anomaly_Detector_backend\kcad\models\LSTMVAE.pth

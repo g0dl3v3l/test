@@ -1,0 +1,29 @@
+<map id="episodes_service.get_episode_detail" name="episodes_service.get_episode_detail">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,264,150,307"/>
+<area shape="rect" id="Node000002" href="$namespaceepisodes__service.html#a6bac97e7834c6133f93bf9d457591d1e" title=" " alt="" coords="198,264,351,307"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,283,182,283,182,288,150,288"/>
+<area shape="rect" id="Node000003" href="$namespaceepisodes__service.html#a6b6e06f9167f0edd38ba413451bcbe19" title=" " alt="" coords="399,5,588,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="279,262,294,220,318,165,352,108,373,81,397,58,401,55,405,59,401,62,377,85,357,111,323,167,299,222,284,264"/>
+<area shape="rect" id="Node000004" href="$namespaceepisodes__service.html#aa7874cafaa0e5e57019ca12416e3e3cb" title=" " alt="" coords="404,72,583,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="285,262,329,195,360,157,397,125,404,120,407,125,401,129,364,161,333,198,289,265"/>
+<area shape="rect" id="Node000008" href="$namespaceepisodes__service.html#a14615cd8b0b11c75825200dca8db98ed" title=" " alt="" coords="402,139,585,181"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="298,261,343,226,398,191,408,186,411,190,400,196,346,230,302,266"/>
+<area shape="rect" id="Node000009" href="$namespaceepisodes__service.html#a06c5daad577bcb1e3ac1144df3cd693a" title=" " alt="" coords="420,205,567,248"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="351,262,404,248,406,253,352,267"/>
+<area shape="rect" id="Node000010" href="$namespaceepisodes__service.html#aa6caf08408343b9e6bd890d3b84fbc83" title=" " alt="" coords="412,272,576,299"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="351,283,396,283,396,288,351,288"/>
+<area shape="rect" id="Node000011" href="$namespaceepisodes__service.html#a8be22fed9f90a6caa3412aadaba25636" title=" " alt="" coords="402,323,585,365"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="352,303,398,316,396,321,351,308"/>
+<area shape="rect" id="Node000012" href="$namespaceepisodes__service.html#a8687b013d03d3a4cc565dfcdf49c78b9" title=" " alt="" coords="405,389,582,432"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="302,305,346,340,400,375,411,380,408,385,398,380,343,345,298,309"/>
+<area shape="rect" id="Node000013" href="$namespaceepisodes__service.html#a955d8723e1788b54ca913d40c7dd4da2" title=" " alt="" coords="405,456,582,499"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="289,306,333,372,364,410,401,442,407,446,404,451,397,446,360,413,329,376,285,308"/>
+<area shape="rect" id="Node000014" href="$namespaceepisodes__service.html#a22362dd2735333df4b2c0fb702574c35" title=" " alt="" coords="405,523,582,565"/>
+<area shape="poly" id="edge13_Node000002_Node000014" title=" " alt="" coords="284,306,299,349,323,403,357,460,377,486,401,509,405,512,401,516,397,513,373,489,352,463,318,406,294,351,279,308"/>
+<area shape="rect" id="Node000005" href="$namespaceepisodes__service.html#a920ce6449e46c0442e36185d71080c8a" title=" " alt="" coords="641,5,803,48"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="568,69,631,50,633,55,570,74"/>
+<area shape="rect" id="Node000006" href="$namespaceepisodes__service.html#ad3943b158983f18f5626515acf5f340f" title=" " alt="" coords="636,72,808,115"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="583,91,621,91,621,96,583,96"/>
+<area shape="rect" id="Node000007" href="$namespaceepisodes__service.html#a453fe5f23e76c17452c5116a20561837" title=" " alt="" coords="643,139,801,181"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="570,113,633,131,631,136,568,118"/>
+</map>

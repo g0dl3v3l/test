@@ -1,0 +1,248 @@
+\doxysection{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train Namespace Reference}
+\hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train}{}\label{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train}\index{kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+dict\mbox{[}str, list\mbox{[}dict\mbox{]}\mbox{]} \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a72916bc15676385f4f15fc4fabdf5f16}{load\+\_\+and\+\_\+filter\+\_\+grids}} (list\mbox{[}str\mbox{]}\texorpdfstring{$\vert$}{|}None model\+\_\+names=None, dict\mbox{[}str, type\mbox{]} registry=MODEL\+\_\+\+REGISTRY, str grid\+\_\+file=GRID\+\_\+\+FILE)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_afd7477872937e0e5eaa543fa741e76ba}{log\+\_\+performance}} (str name="{}function"{})
+\item 
+dict\mbox{[}str, dict\mbox{]} \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_ab0e8b778c5c82b81ff91f40a421f82ae}{load\+\_\+model\+\_\+params}} (list\mbox{[}str\mbox{]}\texorpdfstring{$\vert$}{|}None model\+\_\+names=None, dict\mbox{[}str, type\mbox{]} registry=MODEL\+\_\+\+REGISTRY, Path params\+\_\+dir=BEST\+\_\+\+FILE)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a8075944ddbe44c3795382e24f1c64662}{evaluate\+\_\+metrics}} (y\+\_\+true, y\+\_\+scores, y\+\_\+pred)
+\item 
+dict \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a3030c131e83fa0d4ffa19414cd6dfd30}{train\+\_\+and\+\_\+evaluate}} (str model\+\_\+name, clf, X\+\_\+train, y\+\_\+train, X\+\_\+test, y\+\_\+test, str experiment\+\_\+name, test\+\_\+instance)
+\item 
+pd.\+Data\+Frame \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_aa7c19f0335c019e6f6c0c6bb79e1a095}{run\+\_\+model\+\_\+training}} (pd.\+Data\+Frame df, list\mbox{[}str\mbox{]} feature\+\_\+cols, list\mbox{[}str\mbox{]} label\+\_\+cols, str experiment\+\_\+name, list\mbox{[}str\mbox{]}\texorpdfstring{$\vert$}{|}None model\+\_\+names=None, str models\+\_\+dir=MODELS\+\_\+\+DIR)
+\item 
+Tuple\mbox{[}Dict\mbox{[}str, Any\mbox{]}, float, float\mbox{]} \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_aa26d43228785894e8f935c2218844bb6}{fast\+\_\+optuna\+\_\+search}} (pd.\+Data\+Frame df, List\mbox{[}str\mbox{]} features, List\mbox{[}int\mbox{]} seq\+\_\+lens, torch.\+device device, int n\+\_\+trials=10, int max\+\_\+epochs=8, float val\+\_\+frac=0.\+2, int stride=1, int seed=42)
+\item 
+pd.\+Data\+Frame \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a4a8091f496e020b6c08218742094919f}{run\+\_\+hyperparameter\+\_\+tuning}} (np.\+ndarray X, np.\+ndarray groups, List\mbox{[}str\mbox{]} features, np.\+ndarray\texorpdfstring{$\vert$}{|}None y=None, List\mbox{[}str\mbox{]}\texorpdfstring{$\vert$}{|}None model\+\_\+names=None, int cv\+\_\+splits=5, Dict\mbox{[}str, str\mbox{]}\texorpdfstring{$\vert$}{|}None scoring=None, str refit\+\_\+metric="{}avg\+\_\+precision"{}, int n\+\_\+jobs=-\/1, Dict\mbox{[}str, Any\mbox{]} registry=MODEL\+\_\+\+REGISTRY, str models\+\_\+dir="{}models"{}, str params\+\_\+file="{}best\+\_\+params.\+yaml"{}, torch.\+device\texorpdfstring{$\vert$}{|}str device="{}cpu"{}, List\mbox{[}int\mbox{]} seq\+\_\+lens=\mbox{[}50, 100\mbox{]}, int dl\+\_\+n\+\_\+trials=8, int dl\+\_\+max\+\_\+epochs=8, float dl\+\_\+val\+\_\+frac=0.\+2, int dl\+\_\+stride=1, int dl\+\_\+seed=42)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a1539023813b4c533151ae212327464ca}{run\+\_\+grid\+\_\+search}} (X, y, groups, list\mbox{[}str\mbox{]}\texorpdfstring{$\vert$}{|}None model\+\_\+names=None, int cv\+\_\+splits=5, dict\texorpdfstring{$\vert$}{|}None scoring=None, str refit\+\_\+metric="{}avg\+\_\+precision"{}, int n\+\_\+jobs=-\/1, dict\mbox{[}str, type\mbox{]} registry=MODEL\+\_\+\+REGISTRY, str models\+\_\+dir=MODELS\+\_\+\+DIR, str model\+\_\+params\+\_\+dir=BEST\+\_\+\+FILE)
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a1adccd7d3caddf5adfa729bd3b575bf8}{run\+\_\+model}} (str pod\+\_\+id, str timestamp, str pod\+\_\+state, Dict\mbox{[}str, float\mbox{]} features, str model\+\_\+name="{}SGDClassifier"{}, str models\+\_\+dir=MODELS\+\_\+\+DIR)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a963718784341daaae4301f80f8333785}{main}} (Path labeled\+\_\+dataset\+\_\+path=PROCESSED\+\_\+\+DATA\+\_\+\+DIR, Path features\+\_\+path=FEATURES\+\_\+\+LIST, Path model\+\_\+dir=MODELS\+\_\+\+DIR, bool grid\+\_\+search=typer.\+Option(False, "{}-\/-\/grid-\/search"{}, help="{}Run hyperparameter grid search"{}), bool train=typer.\+Option(False, "{}-\/-\/train"{}, help="{}Run model training"{}), List\mbox{[}str\mbox{]} models=typer.\+Option(None, "{}-\/-\/models"{}, help="{}Specific model names to run (default all)"{}))
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a058fd483078a839a96cfb49a20917a04}{app}} = typer.\+Typer()
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a8075944ddbe44c3795382e24f1c64662}\index{kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}!evaluate\_metrics@{evaluate\_metrics}}
+\index{evaluate\_metrics@{evaluate\_metrics}!kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}}
+\doxysubsubsection{\texorpdfstring{evaluate\_metrics()}{evaluate\_metrics()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a8075944ddbe44c3795382e24f1c64662} 
+kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+evaluate\+\_\+metrics (\begin{DoxyParamCaption}\item[{}]{y\+\_\+true}{, }\item[{}]{y\+\_\+scores}{, }\item[{}]{y\+\_\+pred}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a8075944ddbe44c3795382e24f1c64662_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_aa26d43228785894e8f935c2218844bb6}\index{kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}!fast\_optuna\_search@{fast\_optuna\_search}}
+\index{fast\_optuna\_search@{fast\_optuna\_search}!kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}}
+\doxysubsubsection{\texorpdfstring{fast\_optuna\_search()}{fast\_optuna\_search()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_aa26d43228785894e8f935c2218844bb6} 
+ Tuple\mbox{[}Dict\mbox{[}str, Any\mbox{]}, float, float\mbox{]} kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+fast\+\_\+optuna\+\_\+search (\begin{DoxyParamCaption}\item[{pd.\+Data\+Frame}]{df}{, }\item[{List\mbox{[}str\mbox{]}}]{features}{, }\item[{List\mbox{[}int\mbox{]}}]{seq\+\_\+lens}{, }\item[{torch.\+device}]{device}{, }\item[{int }]{n\+\_\+trials}{ = {\ttfamily 10}, }\item[{int }]{max\+\_\+epochs}{ = {\ttfamily 8}, }\item[{float }]{val\+\_\+frac}{ = {\ttfamily 0.2}, }\item[{int }]{stride}{ = {\ttfamily 1}, }\item[{int }]{seed}{ = {\ttfamily 42}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Returns: (best_params, best_val_elbo, best_train_elbo)
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_aa26d43228785894e8f935c2218844bb6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a72916bc15676385f4f15fc4fabdf5f16}\index{kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}!load\_and\_filter\_grids@{load\_and\_filter\_grids}}
+\index{load\_and\_filter\_grids@{load\_and\_filter\_grids}!kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}}
+\doxysubsubsection{\texorpdfstring{load\_and\_filter\_grids()}{load\_and\_filter\_grids()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a72916bc15676385f4f15fc4fabdf5f16} 
+ dict\mbox{[}str, list\mbox{[}dict\mbox{]}\mbox{]} kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+load\+\_\+and\+\_\+filter\+\_\+grids (\begin{DoxyParamCaption}\item[{list\mbox{[}str\mbox{]} \texorpdfstring{$\vert$}{|} None }]{model\+\_\+names}{ = {\ttfamily None}, }\item[{dict\mbox{[}str, type\mbox{]} }]{registry}{ = {\ttfamily MODEL\+\_\+REGISTRY}, }\item[{str }]{grid\+\_\+file}{ = {\ttfamily GRID\+\_\+FILE}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Loads all entries from grid_path, identifies entries whose model_name
+isn't in registry, and raises an error listing those missing names.
+Then returns a dict mapping each selected model_name -> its list of param-grids.
+If model_names is provided, we only keep the intersection of model_names and
+the available entries; any requested names not found in YAML are reported.
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a72916bc15676385f4f15fc4fabdf5f16_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_ab0e8b778c5c82b81ff91f40a421f82ae}\index{kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}!load\_model\_params@{load\_model\_params}}
+\index{load\_model\_params@{load\_model\_params}!kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}}
+\doxysubsubsection{\texorpdfstring{load\_model\_params()}{load\_model\_params()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_ab0e8b778c5c82b81ff91f40a421f82ae} 
+ dict\mbox{[}str, dict\mbox{]} kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+load\+\_\+model\+\_\+params (\begin{DoxyParamCaption}\item[{list\mbox{[}str\mbox{]} \texorpdfstring{$\vert$}{|} None }]{model\+\_\+names}{ = {\ttfamily None}, }\item[{dict\mbox{[}str, type\mbox{]} }]{registry}{ = {\ttfamily MODEL\+\_\+REGISTRY}, }\item[{Path }]{params\+\_\+dir}{ = {\ttfamily BEST\+\_\+FILE}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Reads best_params.yaml, validates model names, and returns a dict:
+  { model_name: params_dict }
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_ab0e8b778c5c82b81ff91f40a421f82ae_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_afd7477872937e0e5eaa543fa741e76ba}\index{kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}!log\_performance@{log\_performance}}
+\index{log\_performance@{log\_performance}!kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}}
+\doxysubsubsection{\texorpdfstring{log\_performance()}{log\_performance()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_afd7477872937e0e5eaa543fa741e76ba} 
+kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+log\+\_\+performance (\begin{DoxyParamCaption}\item[{str }]{name}{ = {\ttfamily "{}function"{}}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Decorator to measure execution time and peak memory usage.
+Returns (result, perf_dict).
+\end{DoxyVerb}
+ \Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a963718784341daaae4301f80f8333785}\index{kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}!main@{main}}
+\index{main@{main}!kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a963718784341daaae4301f80f8333785} 
+kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+main (\begin{DoxyParamCaption}\item[{Path }]{labeled\+\_\+dataset\+\_\+path}{ = {\ttfamily PROCESSED\+\_\+DATA\+\_\+DIR}, }\item[{Path }]{features\+\_\+path}{ = {\ttfamily FEATURES\+\_\+LIST}, }\item[{Path }]{model\+\_\+dir}{ = {\ttfamily MODELS\+\_\+DIR}, }\item[{bool }]{grid\+\_\+search}{ = {\ttfamily typer.Option( ~~~~~~~~False,~"{}-\/-\/grid-\/search"{},~help="{}Run~hyperparameter~grid~search"{} ~~~~)}, }\item[{bool }]{train}{ = {\ttfamily typer.Option(False,~"{}-\/-\/train"{},~help="{}Run~model~training"{})}, }\item[{List\mbox{[}str\mbox{]} }]{models}{ = {\ttfamily typer.Option( ~~~~~~~~None,~"{}-\/-\/models"{},~help="{}Specific~model~names~to~run~(default~all)"{} ~~~~)}}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a963718784341daaae4301f80f8333785_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a1539023813b4c533151ae212327464ca}\index{kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}!run\_grid\_search@{run\_grid\_search}}
+\index{run\_grid\_search@{run\_grid\_search}!kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}}
+\doxysubsubsection{\texorpdfstring{run\_grid\_search()}{run\_grid\_search()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a1539023813b4c533151ae212327464ca} 
+kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+run\+\_\+grid\+\_\+search (\begin{DoxyParamCaption}\item[{}]{X}{, }\item[{}]{y}{, }\item[{}]{groups}{, }\item[{list\mbox{[}str\mbox{]} \texorpdfstring{$\vert$}{|} None }]{model\+\_\+names}{ = {\ttfamily None}, }\item[{int }]{cv\+\_\+splits}{ = {\ttfamily 5}, }\item[{dict \texorpdfstring{$\vert$}{|} None }]{scoring}{ = {\ttfamily None}, }\item[{str }]{refit\+\_\+metric}{ = {\ttfamily "{}avg\+\_\+precision"{}}, }\item[{int }]{n\+\_\+jobs}{ = {\ttfamily -\/1}, }\item[{dict\mbox{[}str, type\mbox{]} }]{registry}{ = {\ttfamily MODEL\+\_\+REGISTRY}, }\item[{str }]{models\+\_\+dir}{ = {\ttfamily MODELS\+\_\+DIR}, }\item[{str }]{model\+\_\+params\+\_\+dir}{ = {\ttfamily BEST\+\_\+FILE}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}1) loads & filters all grids via load_and_filter_grids()
+2) for each model_name:
+     • builds a Pipeline(scaler, clf)
+     • runs GridSearchCV over its sub-grid
+     • saves best_params to BEST_FILE under that model_name
+     • saves the trained best_estimator to output_dir or DEFAULT_MODELS_DIR
+     • collects (model_name, best_estimator, best_params, model_path)
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a1539023813b4c533151ae212327464ca_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a1539023813b4c533151ae212327464ca_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a4a8091f496e020b6c08218742094919f}\index{kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}!run\_hyperparameter\_tuning@{run\_hyperparameter\_tuning}}
+\index{run\_hyperparameter\_tuning@{run\_hyperparameter\_tuning}!kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}}
+\doxysubsubsection{\texorpdfstring{run\_hyperparameter\_tuning()}{run\_hyperparameter\_tuning()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a4a8091f496e020b6c08218742094919f} 
+ pd.\+Data\+Frame kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+run\+\_\+hyperparameter\+\_\+tuning (\begin{DoxyParamCaption}\item[{np.\+ndarray}]{X}{, }\item[{np.\+ndarray}]{groups}{, }\item[{List\mbox{[}str\mbox{]}}]{features}{, }\item[{np.\+ndarray \texorpdfstring{$\vert$}{|} None }]{y}{ = {\ttfamily None}, }\item[{List\mbox{[}str\mbox{]} \texorpdfstring{$\vert$}{|} None }]{model\+\_\+names}{ = {\ttfamily None}, }\item[{int }]{cv\+\_\+splits}{ = {\ttfamily 5}, }\item[{Dict\mbox{[}str, str\mbox{]} \texorpdfstring{$\vert$}{|} None }]{scoring}{ = {\ttfamily None}, }\item[{str }]{refit\+\_\+metric}{ = {\ttfamily "{}avg\+\_\+precision"{}}, }\item[{int }]{n\+\_\+jobs}{ = {\ttfamily -\/1}, }\item[{Dict\mbox{[}str, Any\mbox{]} }]{registry}{ = {\ttfamily MODEL\+\_\+REGISTRY}, }\item[{str }]{models\+\_\+dir}{ = {\ttfamily "{}models"{}}, }\item[{str }]{params\+\_\+file}{ = {\ttfamily "{}best\+\_\+params.yaml"{}}, }\item[{torch.\+device \texorpdfstring{$\vert$}{|} str }]{device}{ = {\ttfamily "{}cpu"{}}, }\item[{List\mbox{[}int\mbox{]} }]{seq\+\_\+lens}{ = {\ttfamily \mbox{[}50,~100\mbox{]}}, }\item[{int }]{dl\+\_\+n\+\_\+trials}{ = {\ttfamily 8}, }\item[{int }]{dl\+\_\+max\+\_\+epochs}{ = {\ttfamily 8}, }\item[{float }]{dl\+\_\+val\+\_\+frac}{ = {\ttfamily 0.2}, }\item[{int }]{dl\+\_\+stride}{ = {\ttfamily 1}, }\item[{int }]{dl\+\_\+seed}{ = {\ttfamily 42}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}For SKLearn models: runs GridSearchCV.
+For DL models (filter by name): runs fast_optuna_search.
+Saves best_params under each model key in params_file,
+serializes models via state_dict (.pth) into models_dir,
+and returns a summary DataFrame.
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a4a8091f496e020b6c08218742094919f_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a1adccd7d3caddf5adfa729bd3b575bf8}\index{kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}!run\_model@{run\_model}}
+\index{run\_model@{run\_model}!kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}}
+\doxysubsubsection{\texorpdfstring{run\_model()}{run\_model()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a1adccd7d3caddf5adfa729bd3b575bf8} 
+ Dict\mbox{[}str, Any\mbox{]} kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+run\+\_\+model (\begin{DoxyParamCaption}\item[{str}]{pod\+\_\+id}{, }\item[{str}]{timestamp}{, }\item[{str}]{pod\+\_\+state}{, }\item[{Dict\mbox{[}str, float\mbox{]}}]{features}{, }\item[{str }]{model\+\_\+name}{ = {\ttfamily "{}SGDClassifier"{}}, }\item[{str }]{models\+\_\+dir}{ = {\ttfamily MODELS\+\_\+DIR}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Load your saved Pipeline(scaler,clf), pull out the steps, 
+transform the raw features, then compute w·x + b and per-feature contributions.
+\end{DoxyVerb}
+ \Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_aa7c19f0335c019e6f6c0c6bb79e1a095}\index{kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}!run\_model\_training@{run\_model\_training}}
+\index{run\_model\_training@{run\_model\_training}!kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}}
+\doxysubsubsection{\texorpdfstring{run\_model\_training()}{run\_model\_training()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_aa7c19f0335c019e6f6c0c6bb79e1a095} 
+ pd.\+Data\+Frame kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+run\+\_\+model\+\_\+training (\begin{DoxyParamCaption}\item[{pd.\+Data\+Frame}]{df}{, }\item[{list\mbox{[}str\mbox{]}}]{feature\+\_\+cols}{, }\item[{list\mbox{[}str\mbox{]}}]{label\+\_\+cols}{, }\item[{str}]{experiment\+\_\+name}{, }\item[{list\mbox{[}str\mbox{]} \texorpdfstring{$\vert$}{|} None }]{model\+\_\+names}{ = {\ttfamily None}, }\item[{str }]{models\+\_\+dir}{ = {\ttfamily MODELS\+\_\+DIR}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}For each model in best_params.yaml:
+  - Classical models: runs LOOG with scaler+clf, averages fold metrics, saves final Pipeline(.joblib), dumps SGD coefficients.
+  - Deep models (LSTM/VAE): runs a single train/val split on sliding windows, records train_elbo, val_elbo, gap; saves final state_dict (.pth).
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_aa7c19f0335c019e6f6c0c6bb79e1a095_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_aa7c19f0335c019e6f6c0c6bb79e1a095_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a3030c131e83fa0d4ffa19414cd6dfd30}\index{kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}!train\_and\_evaluate@{train\_and\_evaluate}}
+\index{train\_and\_evaluate@{train\_and\_evaluate}!kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}}
+\doxysubsubsection{\texorpdfstring{train\_and\_evaluate()}{train\_and\_evaluate()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a3030c131e83fa0d4ffa19414cd6dfd30} 
+ dict kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+train\+\_\+and\+\_\+evaluate (\begin{DoxyParamCaption}\item[{str}]{model\+\_\+name}{, }\item[{}]{clf}{, }\item[{}]{X\+\_\+train}{, }\item[{}]{y\+\_\+train}{, }\item[{}]{X\+\_\+test}{, }\item[{}]{y\+\_\+test}{, }\item[{str}]{experiment\+\_\+name}{, }\item[{}]{test\+\_\+instance}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Fits clf on (X_train, y_train), evaluates on train & test,
+returns a dict of results.
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a3030c131e83fa0d4ffa19414cd6dfd30_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a3030c131e83fa0d4ffa19414cd6dfd30_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-var-members}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a058fd483078a839a96cfb49a20917a04}\index{kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}!app@{app}}
+\index{app@{app}!kcad.kubernetes\_anomaly.modeling.train@{kcad.kubernetes\_anomaly.modeling.train}}
+\doxysubsubsection{\texorpdfstring{app}{app}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1train_a058fd483078a839a96cfb49a20917a04} 
+kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+train.\+app = typer.\+Typer()}
+

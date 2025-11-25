@@ -1,0 +1,8 @@
+<map id="metrics_service.get_pod_raw_metrics" name="metrics_service.get_pod_raw_metrics">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,141,48"/>
+<area shape="rect" id="Node000002" href="$namespacemetrics__service.html#a4f258f7d2274dbcdabe9c89b17f3dc24" title=" " alt="" coords="404,5,552,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,24,389,24,389,29,141,29"/>
+<area shape="rect" id="Node000003" href="$namespacemetrics__service.html#ac2541e92dd6126908ff560d0dcc96292" title=" " alt="" coords="189,39,356,65"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="141,33,174,37,173,42,141,38"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="356,39,388,35,389,40,357,44"/>
+</map>

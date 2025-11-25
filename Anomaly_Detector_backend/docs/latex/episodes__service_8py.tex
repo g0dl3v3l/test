@@ -1,0 +1,69 @@
+\doxysection{Anomalyzer\+API/app/services/episodes\+\_\+service.py File Reference}
+\hypertarget{episodes__service_8py}{}\label{episodes__service_8py}\index{AnomalyzerAPI/app/services/episodes\_service.py@{AnomalyzerAPI/app/services/episodes\_service.py}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespaceepisodes__service}{episodes\+\_\+service}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+str \mbox{\hyperlink{namespaceepisodes__service_aa6caf08408343b9e6bd890d3b84fbc83}{episodes\+\_\+service.\+\_\+iso\+\_\+z}} (ts)
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a8be22fed9f90a6caa3412aadaba25636}{episodes\+\_\+service.\+\_\+seconds\+\_\+between}} (str a\+\_\+iso, str b\+\_\+iso)
+\item 
+str \mbox{\hyperlink{namespaceepisodes__service_acbca346598093c54b2c719455c8860a1}{episodes\+\_\+service.\+\_\+fmt\+\_\+hhmm}} (str ts\+\_\+iso)
+\item 
+str \mbox{\hyperlink{namespaceepisodes__service_aaa1abed836af826d2e8b574cf0819dca}{episodes\+\_\+service.\+\_\+fmt\+\_\+duration}} (float sec)
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a22362dd2735333df4b2c0fb702574c35}{episodes\+\_\+service.\+\_\+window\+\_\+severity\+\_\+from\+\_\+metrics}} (Dict\mbox{[}str, Any\mbox{]} metrics)
+\item 
+np.\+ndarray \mbox{\hyperlink{namespaceepisodes__service_a8687b013d03d3a4cc565dfcdf49c78b9}{episodes\+\_\+service.\+\_\+window\+\_\+contrib\+\_\+vector}} (Dict\mbox{[}str, Any\mbox{]} metrics, List\mbox{[}str\mbox{]} features\+\_\+order)
+\item 
+np.\+ndarray \mbox{\hyperlink{namespaceepisodes__service_a955d8723e1788b54ca913d40c7dd4da2}{episodes\+\_\+service.\+\_\+window\+\_\+dir\+\_\+vector}} (Dict\mbox{[}str, Any\mbox{]} metrics, List\mbox{[}str\mbox{]} features\+\_\+order)
+\item 
+str \mbox{\hyperlink{namespaceepisodes__service_a06c5daad577bcb1e3ac1144df3cd693a}{episodes\+\_\+service.\+\_\+dir\+\_\+label}} (float v)
+\item 
+Tuple\mbox{[}List\mbox{[}str\mbox{]}, np.\+ndarray, np.\+ndarray, np.\+ndarray\mbox{]} \mbox{\hyperlink{namespaceepisodes__service_a6b6e06f9167f0edd38ba413451bcbe19}{episodes\+\_\+service.\+\_\+assemble\+\_\+episode\+\_\+series}} (List\mbox{[}Dict\mbox{[}str, Any\mbox{]}\mbox{]} ep\+\_\+windows, int feature\+\_\+idx)
+\item 
+int \mbox{\hyperlink{namespaceepisodes__service_a453fe5f23e76c17452c5116a20561837}{episodes\+\_\+service.\+\_\+zero\+\_\+crossings}} (np.\+ndarray x)
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_ad3943b158983f18f5626515acf5f340f}{episodes\+\_\+service.\+\_\+simple\+\_\+slope\+\_\+per\+\_\+sec}} (List\mbox{[}str\mbox{]} ts\+\_\+iso, np.\+ndarray x)
+\item 
+int \mbox{\hyperlink{namespaceepisodes__service_a920ce6449e46c0442e36185d71080c8a}{episodes\+\_\+service.\+\_\+burst\+\_\+count}} (List\mbox{[}str\mbox{]} ts\+\_\+iso, np.\+ndarray x, float z\+\_\+thr=\mbox{\hyperlink{namespaceepisodes__service_aca05724e95e9bcdfffe10f96c58db693}{Z\+\_\+\+BURST}}, float max\+\_\+gap\+\_\+sec=60.\+0)
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespaceepisodes__service_aa7874cafaa0e5e57019ca12416e3e3cb}{episodes\+\_\+service.\+\_\+classify\+\_\+shape}} (List\mbox{[}str\mbox{]} ts\+\_\+iso, np.\+ndarray x\+\_\+norm)
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespaceepisodes__service_a14615cd8b0b11c75825200dca8db98ed}{episodes\+\_\+service.\+\_\+compute\+\_\+raw\+\_\+baseline\+\_\+fields}} (Dict\mbox{[}str, Any\mbox{]} how\+\_\+band, np.\+ndarray x\+\_\+raw, str direction, float duration\+\_\+sec)
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespaceepisodes__service_a6bac97e7834c6133f93bf9d457591d1e}{episodes\+\_\+service.\+build\+\_\+episodes\+\_\+for\+\_\+pod}} (str pod\+\_\+id, int max\+\_\+gap\+\_\+sec=120, int top\+\_\+k=5)
+\item 
+Episode\+Detail\+Response \mbox{\hyperlink{namespaceepisodes__service_a185ee8cebd67d3752e981a31fc8d1ed5}{episodes\+\_\+service.\+get\+\_\+episode\+\_\+detail}} (str pod\+\_\+id, int episode\+\_\+id, \texorpdfstring{$\ast$}{*}, List\mbox{[}str\mbox{]} feature\+\_\+list, bool normalized=True)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+dict \mbox{\hyperlink{namespaceepisodes__service_a44c7700f79d1b535cfaf35ca33ae6734}{episodes\+\_\+service.\+\_\+\+EP\+\_\+\+CACHE}} = \{\}
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_aafb14afdad165d7b600cf503845ff1e5}{episodes\+\_\+service.\+Z\+\_\+\+SPIKE}} = 3.\+0
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a93f680f9cdf839c3a4387b8bccfa8b58}{episodes\+\_\+service.\+Z\+\_\+\+PEAK\+\_\+\+MIN}} = 1.\+0
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_aca05724e95e9bcdfffe10f96c58db693}{episodes\+\_\+service.\+Z\+\_\+\+BURST}} = 2.\+0
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_ae1e9096452ff6c0f6e7159c3f0172f27}{episodes\+\_\+service.\+SPIKE\+\_\+\+MAX\+\_\+\+FRACTION}} = 0.\+2
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a60c4b0ea2b10e377a7d18ef6d3da74fc}{episodes\+\_\+service.\+STEP\+\_\+\+MAG}} = 1.\+5
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a766ef49ba8bbf998576b4fedeae4b077}{episodes\+\_\+service.\+DRIFT\+\_\+\+SLOPE}} = 0.\+005
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a21ec4b37fb0b13f36994dc5b891bdbfb}{episodes\+\_\+service.\+STEP\+\_\+\+MAG\+\_\+\+LIMIT\+\_\+\+FOR\+\_\+\+DRIFT}} = 1.\+0
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a6c1f14ad3e8de07b1f990ab08492ec00}{episodes\+\_\+service.\+VAR\+\_\+\+SURGE\+\_\+\+RATIO}} = 3.\+0
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a27b4f044d3c00150903d7bcc3b5c1af3}{episodes\+\_\+service.\+OSC\+\_\+\+MIN\+\_\+\+HZ}} = 0.\+02
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a8d0030fcab77ade66868d1570dbd7973}{episodes\+\_\+service.\+FLAT\+\_\+\+VAR\+\_\+\+MAX}} = 0.\+05
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_aed4a6008c15397ebb8fe55bdc95ed217}{episodes\+\_\+service.\+FLAT\+\_\+\+ZMAX\+\_\+\+MAX}} = 0.\+5
+\end{DoxyCompactItemize}

@@ -1,0 +1,28 @@
+# data files
+
+# virtual environments
+.venv/
+**/.venv/
+venv/
+**/venv/
+
+# environment files
+.env
+.env.local
+*.env
+
+# node modules
+/frontend/node_modules/
+
+# large interim CSVs
+/kcad/data/interim/*.csv
+/kcad/data/raw/processed/*.csv
+/kcad/data/processed/*.csv
+Anomaly_Detector_backend/AnomalyzerAPI/data/processed_realtime/*.csv
+Anomaly_Detector_backend/kcad/data/processed_realtime/*.csv
+
+# experiment notebook
+/kcad/notebooks/experiments1.ipynb
+__pycache__/
+*.py[cod]
+*$py.class

@@ -1,0 +1,183 @@
+means:
+  aic-profile-sync-file-upload:
+    pod_memory_usage_bytes: 154316167.76456457
+    pod_cpu_usage_cores_pct_change: -0.9384517131770045
+    pod_network_receive_bytes_per_sec_pct_change: -0.7501501501501502
+    pod_network_transmit_bytes_per_sec_pct_change: -0.7687966479667282
+  breeze-qa-agent:
+    pod_memory_usage_bytes: 90574848.0
+    pod_cpu_usage_cores_pct_change: 27.19073813835875
+    pod_network_receive_bytes_per_sec_pct_change: -0.19109772423025434
+    pod_network_transmit_bytes_per_sec_pct_change: -0.2505452858246475
+  breezeai-webui:
+    pod_memory_usage_bytes: 7832260.432392818
+    pod_cpu_usage_cores_pct_change: -0.9251383887253332
+    pod_network_receive_bytes_per_sec_pct_change: -0.24469754104451286
+    pod_network_transmit_bytes_per_sec_pct_change: 0.46868091967791065
+  connect-content-service:
+    pod_memory_usage_bytes: 247742311.99197593
+    pod_cpu_usage_cores_pct_change: 13139.251060307703
+    pod_network_receive_bytes_per_sec_pct_change: 458.6852565956736
+    pod_network_transmit_bytes_per_sec_pct_change: 962.3345734140387
+  connect-gateway:
+    pod_memory_usage_bytes: 467665959.9166345
+    pod_cpu_usage_cores_pct_change: 335.53241505920664
+    pod_network_receive_bytes_per_sec_pct_change: 209.49788767881137
+    pod_network_transmit_bytes_per_sec_pct_change: 88.58353637359647
+  crashing-test-app:
+    pod_memory_usage_bytes: 225324.7462184874
+    pod_cpu_usage_cores_pct_change: -0.8507002801120448
+    pod_network_receive_bytes_per_sec_pct_change: -0.7899159663865546
+    pod_network_transmit_bytes_per_sec_pct_change: -0.8009104120850352
+  dummy-writer:
+    pod_memory_usage_bytes: 15721266.338590957
+    pod_cpu_usage_cores_pct_change: -0.5272735439960463
+    pod_network_receive_bytes_per_sec_pct_change: -0.47260072239522155
+    pod_network_transmit_bytes_per_sec_pct_change: -0.5199691838558506
+  isometric-backend:
+    pod_memory_usage_bytes: 163632290.3610675
+    pod_cpu_usage_cores_pct_change: 110.48687178818282
+    pod_network_receive_bytes_per_sec_pct_change: 19.489190466517545
+    pod_network_transmit_bytes_per_sec_pct_change: 11.636487780438866
+  isometric-ui:
+    pod_memory_usage_bytes: 14157454.996276138
+    pod_cpu_usage_cores_pct_change: -0.7015181896304784
+    pod_network_receive_bytes_per_sec_pct_change: -0.48238327126897734
+    pod_network_transmit_bytes_per_sec_pct_change: -0.5240659611521905
+  n8n-service:
+    pod_memory_usage_bytes: 1493508418.6608315
+    pod_cpu_usage_cores_pct_change: 444.74675886839435
+    pod_network_receive_bytes_per_sec_pct_change: 352.7541867182597
+    pod_network_transmit_bytes_per_sec_pct_change: 410.93146966857086
+  otel-sample-app:
+    pod_memory_usage_bytes: 43279997.94910462
+    pod_cpu_usage_cores_pct_change: 13.563630292653292
+    pod_network_receive_bytes_per_sec_pct_change: -0.9844486212868299
+    pod_network_transmit_bytes_per_sec_pct_change: -0.9853317413885924
+  ottermonai-product-demo-ui:
+    pod_memory_usage_bytes: 4589767.672459499
+    pod_cpu_usage_cores_pct_change: -0.8830620737378846
+    pod_network_receive_bytes_per_sec_pct_change: -0.23650189126175508
+    pod_network_transmit_bytes_per_sec_pct_change: -0.30699301574520454
+  pg-isometric-dump-dev:
+    pod_memory_usage_bytes: 1087815680.0
+    pod_cpu_usage_cores_pct_change: 2.9856123404855435
+    pod_network_receive_bytes_per_sec_pct_change: 3798.5303810191313
+    pod_network_transmit_bytes_per_sec_pct_change: 1.9898329194602775
+  pg-n8n-dump-dev:
+    pod_memory_usage_bytes: 1394624512.0
+    pod_cpu_usage_cores_pct_change: 18.262567451191167
+    pod_network_receive_bytes_per_sec_pct_change: 3029.8780467754386
+    pod_network_transmit_bytes_per_sec_pct_change: 221.65316166184172
+  pg-vector-dump-dev:
+    pod_memory_usage_bytes: 873179136.0
+    pod_cpu_usage_cores_pct_change: 2.119579152834441
+    pod_network_receive_bytes_per_sec_pct_change: 1872.820301604081
+    pod_network_transmit_bytes_per_sec_pct_change: 1.075035467040936
+  postgres:
+    pod_memory_usage_bytes: 1381995968.0
+    pod_cpu_usage_cores_pct_change: 228.71960159372756
+    pod_network_receive_bytes_per_sec_pct_change: 195.66824706018755
+    pod_network_transmit_bytes_per_sec_pct_change: 3152.168217323984
+  postgres-connect-all-dev:
+    pod_memory_usage_bytes: 1446401365.3333333
+    pod_cpu_usage_cores_pct_change: 52.5956559943134
+    pod_network_receive_bytes_per_sec_pct_change: 7847.333399714822
+    pod_network_transmit_bytes_per_sec_pct_change: 24.97253088276557
+  sre-anomaly-test:
+    pod_memory_usage_bytes: 3662133.9364275667
+    pod_cpu_usage_cores_pct_change: -0.7842475386779184
+    pod_network_receive_bytes_per_sec_pct_change: -0.749648382559775
+    pod_network_transmit_bytes_per_sec_pct_change: -0.7700941520284046
+stds:
+  aic-profile-sync-file-upload:
+    pod_memory_usage_bytes: 2519701.533950853
+    pod_cpu_usage_cores_pct_change: 0.44111071329305024
+    pod_network_receive_bytes_per_sec_pct_change: 0.43292597794525717
+    pod_network_transmit_bytes_per_sec_pct_change: 0.4209834265063521
+  breeze-qa-agent:
+    pod_memory_usage_bytes: 1.0
+    pod_cpu_usage_cores_pct_change: 16.22340799122208
+    pod_network_receive_bytes_per_sec_pct_change: 0.3931658479881894
+    pod_network_transmit_bytes_per_sec_pct_change: 0.43333090286742787
+  breezeai-webui:
+    pod_memory_usage_bytes: 3031680.8602977404
+    pod_cpu_usage_cores_pct_change: 1.878272163216622
+    pod_network_receive_bytes_per_sec_pct_change: 0.5211675885671745
+    pod_network_transmit_bytes_per_sec_pct_change: 16.84357653514275
+  connect-content-service:
+    pod_memory_usage_bytes: 6006289.445977898
+    pod_cpu_usage_cores_pct_change: 35878.87438822316
+    pod_network_receive_bytes_per_sec_pct_change: 9625.639558016637
+    pod_network_transmit_bytes_per_sec_pct_change: 13706.782247470292
+  connect-gateway:
+    pod_memory_usage_bytes: 10520915.60590426
+    pod_cpu_usage_cores_pct_change: 3616.819441585526
+    pod_network_receive_bytes_per_sec_pct_change: 3215.1655697467404
+    pod_network_transmit_bytes_per_sec_pct_change: 1352.7691630863844
+  crashing-test-app:
+    pod_memory_usage_bytes: 452791.1741370531
+    pod_cpu_usage_cores_pct_change: 0.3563836605813081
+    pod_network_receive_bytes_per_sec_pct_change: 0.4073680552450697
+    pod_network_transmit_bytes_per_sec_pct_change: 0.3991595725159443
+  dummy-writer:
+    pod_memory_usage_bytes: 51006.03780575917
+    pod_cpu_usage_cores_pct_change: 1.292698372313859
+    pod_network_receive_bytes_per_sec_pct_change: 0.8670290346434868
+    pod_network_transmit_bytes_per_sec_pct_change: 0.5065938272681912
+  isometric-backend:
+    pod_memory_usage_bytes: 79901362.36517322
+    pod_cpu_usage_cores_pct_change: 880.7192271306328
+    pod_network_receive_bytes_per_sec_pct_change: 117.58743659008985
+    pod_network_transmit_bytes_per_sec_pct_change: 92.39758291401692
+  isometric-ui:
+    pod_memory_usage_bytes: 443863.7594132567
+    pod_cpu_usage_cores_pct_change: 0.45759197900318904
+    pod_network_receive_bytes_per_sec_pct_change: 0.49968955449240515
+    pod_network_transmit_bytes_per_sec_pct_change: 0.49928459709918127
+  n8n-service:
+    pod_memory_usage_bytes: 170096035.573115
+    pod_cpu_usage_cores_pct_change: 4216.445586407075
+    pod_network_receive_bytes_per_sec_pct_change: 3801.3905141350015
+    pod_network_transmit_bytes_per_sec_pct_change: 4293.074898209836
+  otel-sample-app:
+    pod_memory_usage_bytes: 853400.9816181933
+    pod_cpu_usage_cores_pct_change: 241.30341777661053
+    pod_network_receive_bytes_per_sec_pct_change: 0.12373165017762777
+    pod_network_transmit_bytes_per_sec_pct_change: 0.11997857469819709
+  ottermonai-product-demo-ui:
+    pod_memory_usage_bytes: 108341.39387133233
+    pod_cpu_usage_cores_pct_change: 0.321344358022618
+    pod_network_receive_bytes_per_sec_pct_change: 0.42490860342674586
+    pod_network_transmit_bytes_per_sec_pct_change: 0.46224036620401443
+  pg-isometric-dump-dev:
+    pod_memory_usage_bytes: 108434130.84083979
+    pod_cpu_usage_cores_pct_change: 3.564212457766647
+    pod_network_receive_bytes_per_sec_pct_change: 1838.6307677772404
+    pod_network_transmit_bytes_per_sec_pct_change: 1.6115595750544158
+  pg-n8n-dump-dev:
+    pod_memory_usage_bytes: 99026944.0
+    pod_cpu_usage_cores_pct_change: 7.695293429436963
+    pod_network_receive_bytes_per_sec_pct_change: 145.27874776240503
+    pod_network_transmit_bytes_per_sec_pct_change: 220.49715584669062
+  pg-vector-dump-dev:
+    pod_memory_usage_bytes: 17102848.0
+    pod_cpu_usage_cores_pct_change: 0.883501705679251
+    pod_network_receive_bytes_per_sec_pct_change: 1482.010538798777
+    pod_network_transmit_bytes_per_sec_pct_change: 2.0730682699880068
+  postgres:
+    pod_memory_usage_bytes: 495442723.0288388
+    pod_cpu_usage_cores_pct_change: 1058.7833843154833
+    pod_network_receive_bytes_per_sec_pct_change: 1240.1587610003223
+    pod_network_transmit_bytes_per_sec_pct_change: 43778.2535465874
+  postgres-connect-all-dev:
+    pod_memory_usage_bytes: 25361300.003448762
+    pod_cpu_usage_cores_pct_change: 74.0966386584533
+    pod_network_receive_bytes_per_sec_pct_change: 10369.412866896044
+    pod_network_transmit_bytes_per_sec_pct_change: 36.72810573719355
+  sre-anomaly-test:
+    pod_memory_usage_bytes: 11799.690722469304
+    pod_cpu_usage_cores_pct_change: 0.41134333196922584
+    pod_network_receive_bytes_per_sec_pct_change: 0.43321551805687714
+    pod_network_transmit_bytes_per_sec_pct_change: 0.42065646794935085
+threshold: 0.95

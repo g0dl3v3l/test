@@ -1,0 +1,151 @@
+\doxysection{inference\+\_\+service.\+Pod\+State Class Reference}
+\hypertarget{classinference__service_1_1_pod_state}{}\label{classinference__service_1_1_pod_state}\index{inference\_service.PodState@{inference\_service.PodState}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classinference__service_1_1_pod_state_acc5598d32576eaf99df03b1c752f2c71}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classinference__service_1_1_pod_state_afc8ab0ef3951a81f698f05896f1840a6}{anomaly\+\_\+count}} = 0
+\item 
+Optional\mbox{[}str\mbox{]} \mbox{\hyperlink{classinference__service_1_1_pod_state_a4b73f6bf33c7ee6f422055d6c21483f5}{last\+\_\+anomaly\+\_\+timestamp}} = None
+\item 
+Dict\mbox{[}str, float\mbox{]} \mbox{\hyperlink{classinference__service_1_1_pod_state_a158fd375e16fbe2b3d3c85c9af34bad4}{feature\+\_\+contrib\+\_\+totals}} = defaultdict(float)
+\item 
+list \mbox{\hyperlink{classinference__service_1_1_pod_state_a1a64efc45f6df946b1e8de33365c9033}{anomaly\+\_\+timestamps}} = \mbox{[}$\,$\mbox{]}
+\item 
+list \mbox{\hyperlink{classinference__service_1_1_pod_state_a425cd0dd8241cacfece277928e69cc5d}{anomaly\+\_\+windows}} = \mbox{[}$\,$\mbox{]}
+\item 
+list \mbox{\hyperlink{classinference__service_1_1_pod_state_ad94a62e0dc5be54a24bb487526409ea5}{window\+\_\+scores}} = \mbox{[}$\,$\mbox{]}
+\item 
+Dict\mbox{[}str, float\mbox{]} \mbox{\hyperlink{classinference__service_1_1_pod_state_a8bc3e5b0a2248eb211b173f03285be97}{feature\+\_\+error\+\_\+sums}} = defaultdict(float)
+\item 
+list \mbox{\hyperlink{classinference__service_1_1_pod_state_ac8e8b508fcd1ba9622e33695d2796be9}{windows\+\_\+all}} = \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+dict \mbox{\hyperlink{classinference__service_1_1_pod_state_aec13a3db9f90cbee777fe7f1aa64a7ae}{registry}} = \{\}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classinference__service_1_1_pod_state_af56b9f4a06d4a5160bc68ba8e335fce3}{\+\_\+next\+\_\+window\+\_\+id}} = 1
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}In-memory per-pod state.
+
+Phase 2 adds `windows_all`: we will store one record per window (anomalous + non-anomalous).
+Each record will follow this schema (populated starting in Phase 3):
+
+{
+  "id": int,                         # unique per pod (monotonic)
+  "pod": str,                        # base pod name
+  "start": str,                      # ISO-8601 UTC, ...Z
+  "end": str,                        # ISO-8601 UTC, ...Z
+  "score": float,                    # anomaly score (e.g., rec+kl)
+  "is_anomaly": bool,                # score > threshold
+  "features_order": List[str],       # exact training feature order
+  "norm": List[List[float]],         # [T,F] normalized (z-space) values
+  "raw":  List[List[float]],         # [T,F] raw magnitudes (same T,F)
+  "x_hat": Optional[List[List[float]]],      # [T,F] reconstruction (z-space)
+  "residual": Optional[List[List[float]]],   # [T,F] z-residuals (x_norm - x_hat)
+  "metrics": {                       # per-window summaries for triage
+      "p95_abs_z": Dict[str, float], # per-feature p95(|z-residual|)
+      "sign_sum": Dict[str, int],    # per-feature sum(sign(residual))
+      "peak": {
+          "feature": str,            # dominant feature at peak
+          "timestamp": str,          # ISO UTC ...Z of the peak
+          "z": float,                # peak z on dominant feature
+          "value_raw": float,        # raw value at peak (same feature)
+          "value_norm": float,       # z value at peak
+          "direction": str           # "up" | "down" | "flat"
+      }
+  }
+}
+\end{DoxyVerb}
+ 
+
+\label{doc-constructors}
+\Hypertarget{classinference__service_1_1_pod_state_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classinference__service_1_1_pod_state_acc5598d32576eaf99df03b1c752f2c71}\index{inference\_service.PodState@{inference\_service.PodState}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!inference\_service.PodState@{inference\_service.PodState}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily \label{classinference__service_1_1_pod_state_acc5598d32576eaf99df03b1c752f2c71} 
+inference\+\_\+service.\+Pod\+State.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{classinference__service_1_1_pod_state_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classinference__service_1_1_pod_state_af56b9f4a06d4a5160bc68ba8e335fce3}\index{inference\_service.PodState@{inference\_service.PodState}!\_next\_window\_id@{\_next\_window\_id}}
+\index{\_next\_window\_id@{\_next\_window\_id}!inference\_service.PodState@{inference\_service.PodState}}
+\doxysubsubsection{\texorpdfstring{\_next\_window\_id}{\_next\_window\_id}}
+{\footnotesize\ttfamily \label{classinference__service_1_1_pod_state_af56b9f4a06d4a5160bc68ba8e335fce3} 
+int inference\+\_\+service.\+Pod\+State.\+\_\+next\+\_\+window\+\_\+id = 1\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{classinference__service_1_1_pod_state_afc8ab0ef3951a81f698f05896f1840a6}\index{inference\_service.PodState@{inference\_service.PodState}!anomaly\_count@{anomaly\_count}}
+\index{anomaly\_count@{anomaly\_count}!inference\_service.PodState@{inference\_service.PodState}}
+\doxysubsubsection{\texorpdfstring{anomaly\_count}{anomaly\_count}}
+{\footnotesize\ttfamily \label{classinference__service_1_1_pod_state_afc8ab0ef3951a81f698f05896f1840a6} 
+int inference\+\_\+service.\+Pod\+State.\+anomaly\+\_\+count = 0}
+
+\Hypertarget{classinference__service_1_1_pod_state_a1a64efc45f6df946b1e8de33365c9033}\index{inference\_service.PodState@{inference\_service.PodState}!anomaly\_timestamps@{anomaly\_timestamps}}
+\index{anomaly\_timestamps@{anomaly\_timestamps}!inference\_service.PodState@{inference\_service.PodState}}
+\doxysubsubsection{\texorpdfstring{anomaly\_timestamps}{anomaly\_timestamps}}
+{\footnotesize\ttfamily \label{classinference__service_1_1_pod_state_a1a64efc45f6df946b1e8de33365c9033} 
+list inference\+\_\+service.\+Pod\+State.\+anomaly\+\_\+timestamps = \mbox{[}$\,$\mbox{]}}
+
+\Hypertarget{classinference__service_1_1_pod_state_a425cd0dd8241cacfece277928e69cc5d}\index{inference\_service.PodState@{inference\_service.PodState}!anomaly\_windows@{anomaly\_windows}}
+\index{anomaly\_windows@{anomaly\_windows}!inference\_service.PodState@{inference\_service.PodState}}
+\doxysubsubsection{\texorpdfstring{anomaly\_windows}{anomaly\_windows}}
+{\footnotesize\ttfamily \label{classinference__service_1_1_pod_state_a425cd0dd8241cacfece277928e69cc5d} 
+list inference\+\_\+service.\+Pod\+State.\+anomaly\+\_\+windows = \mbox{[}$\,$\mbox{]}}
+
+\Hypertarget{classinference__service_1_1_pod_state_a158fd375e16fbe2b3d3c85c9af34bad4}\index{inference\_service.PodState@{inference\_service.PodState}!feature\_contrib\_totals@{feature\_contrib\_totals}}
+\index{feature\_contrib\_totals@{feature\_contrib\_totals}!inference\_service.PodState@{inference\_service.PodState}}
+\doxysubsubsection{\texorpdfstring{feature\_contrib\_totals}{feature\_contrib\_totals}}
+{\footnotesize\ttfamily \label{classinference__service_1_1_pod_state_a158fd375e16fbe2b3d3c85c9af34bad4} 
+Dict\mbox{[}str, float\mbox{]} inference\+\_\+service.\+Pod\+State.\+feature\+\_\+contrib\+\_\+totals = defaultdict(float)}
+
+\Hypertarget{classinference__service_1_1_pod_state_a8bc3e5b0a2248eb211b173f03285be97}\index{inference\_service.PodState@{inference\_service.PodState}!feature\_error\_sums@{feature\_error\_sums}}
+\index{feature\_error\_sums@{feature\_error\_sums}!inference\_service.PodState@{inference\_service.PodState}}
+\doxysubsubsection{\texorpdfstring{feature\_error\_sums}{feature\_error\_sums}}
+{\footnotesize\ttfamily \label{classinference__service_1_1_pod_state_a8bc3e5b0a2248eb211b173f03285be97} 
+Dict\mbox{[}str, float\mbox{]} inference\+\_\+service.\+Pod\+State.\+feature\+\_\+error\+\_\+sums = defaultdict(float)}
+
+\Hypertarget{classinference__service_1_1_pod_state_a4b73f6bf33c7ee6f422055d6c21483f5}\index{inference\_service.PodState@{inference\_service.PodState}!last\_anomaly\_timestamp@{last\_anomaly\_timestamp}}
+\index{last\_anomaly\_timestamp@{last\_anomaly\_timestamp}!inference\_service.PodState@{inference\_service.PodState}}
+\doxysubsubsection{\texorpdfstring{last\_anomaly\_timestamp}{last\_anomaly\_timestamp}}
+{\footnotesize\ttfamily \label{classinference__service_1_1_pod_state_a4b73f6bf33c7ee6f422055d6c21483f5} 
+Optional\mbox{[}str\mbox{]} inference\+\_\+service.\+Pod\+State.\+last\+\_\+anomaly\+\_\+timestamp = None}
+
+\Hypertarget{classinference__service_1_1_pod_state_aec13a3db9f90cbee777fe7f1aa64a7ae}\index{inference\_service.PodState@{inference\_service.PodState}!registry@{registry}}
+\index{registry@{registry}!inference\_service.PodState@{inference\_service.PodState}}
+\doxysubsubsection{\texorpdfstring{registry}{registry}}
+{\footnotesize\ttfamily \label{classinference__service_1_1_pod_state_aec13a3db9f90cbee777fe7f1aa64a7ae} 
+dict inference\+\_\+service.\+Pod\+State.\+registry = \{\}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classinference__service_1_1_pod_state_ad94a62e0dc5be54a24bb487526409ea5}\index{inference\_service.PodState@{inference\_service.PodState}!window\_scores@{window\_scores}}
+\index{window\_scores@{window\_scores}!inference\_service.PodState@{inference\_service.PodState}}
+\doxysubsubsection{\texorpdfstring{window\_scores}{window\_scores}}
+{\footnotesize\ttfamily \label{classinference__service_1_1_pod_state_ad94a62e0dc5be54a24bb487526409ea5} 
+list inference\+\_\+service.\+Pod\+State.\+window\+\_\+scores = \mbox{[}$\,$\mbox{]}}
+
+\Hypertarget{classinference__service_1_1_pod_state_ac8e8b508fcd1ba9622e33695d2796be9}\index{inference\_service.PodState@{inference\_service.PodState}!windows\_all@{windows\_all}}
+\index{windows\_all@{windows\_all}!inference\_service.PodState@{inference\_service.PodState}}
+\doxysubsubsection{\texorpdfstring{windows\_all}{windows\_all}}
+{\footnotesize\ttfamily \label{classinference__service_1_1_pod_state_ac8e8b508fcd1ba9622e33695d2796be9} 
+list inference\+\_\+service.\+Pod\+State.\+windows\+\_\+all = \mbox{[}$\,$\mbox{]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Anomalyzer\+API/app/services/\mbox{\hyperlink{inference__service_8py}{inference\+\_\+service.\+py}}\end{DoxyCompactItemize}

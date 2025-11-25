@@ -1,0 +1,9 @@
+[
+  "pod_cpu_usage_cores",
+  "pod_memory_usage_bytes",
+  "pod_network_receive_bytes_per_sec",
+  "pod_network_transmit_bytes_per_sec",
+  "pod_status_phase_failed",
+  "pod_status_phase_pending",
+  "pod_status_phase_running"
+]

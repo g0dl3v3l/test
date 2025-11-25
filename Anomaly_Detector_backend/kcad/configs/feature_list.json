@@ -1,0 +1,6 @@
+[
+  "pod_memory_usage_bytes",
+  "pod_cpu_usage_cores_pct_change",
+  "pod_network_receive_bytes_per_sec_pct_change",
+  "pod_network_transmit_bytes_per_sec_pct_change"
+]

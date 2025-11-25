@@ -1,0 +1,70 @@
+\doxysection{inference\+\_\+schemas.\+Inference\+Response Class Reference}
+\hypertarget{classinference__schemas_1_1_inference_response}{}\label{classinference__schemas_1_1_inference_response}\index{inference\_schemas.InferenceResponse@{inference\_schemas.InferenceResponse}}
+
+
+Inheritance diagram for inference\+\_\+schemas.\+Inference\+Response\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=224pt]{classinference__schemas_1_1_inference_response__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for inference\+\_\+schemas.\+Inference\+Response\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=224pt]{classinference__schemas_1_1_inference_response__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Dict \mbox{\hyperlink{classinference__schemas_1_1_inference_response_a4148bc70f0ab70b1db33dbd0819cedaa}{contributions}} \mbox{[}str, float\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@brief Schema for inference responses returned by the anomaly detection API.
+
+Defines the structure of the output payload after model inference.
+
+@param pod_id Unique identifier for the pod.
+@param timestamp Timestamp (ISO format) corresponding to the inference.
+@param pod_state Current operational state of the pod.
+@param is_anomaly Binary flag indicating anomaly status (1 = anomaly, 0 = normal).
+@param contributions Dictionary mapping feature names to their contribution scores.
+
+### Example Response
+```json
+{
+    "pod_id": "pod-123",
+    "timestamp": "2025-08-31T10:00:00Z",
+    "pod_state": "Running",
+    "is_anomaly": 1,
+    "contributions": {
+        "cpu_usage": 0.7,
+        "memory_usage": 0.3
+    }
+}
+```
+\end{DoxyVerb}
+ 
+
+\label{doc-variable-members}
+\Hypertarget{classinference__schemas_1_1_inference_response_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classinference__schemas_1_1_inference_response_a4148bc70f0ab70b1db33dbd0819cedaa}\index{inference\_schemas.InferenceResponse@{inference\_schemas.InferenceResponse}!contributions@{contributions}}
+\index{contributions@{contributions}!inference\_schemas.InferenceResponse@{inference\_schemas.InferenceResponse}}
+\doxysubsubsection{\texorpdfstring{contributions}{contributions}}
+{\footnotesize\ttfamily \label{classinference__schemas_1_1_inference_response_a4148bc70f0ab70b1db33dbd0819cedaa} 
+Dict inference\+\_\+schemas.\+Inference\+Response.\+contributions \mbox{[}str, float\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Anomalyzer\+API/app/schemas/\mbox{\hyperlink{inference__schemas_8py}{inference\+\_\+schemas.\+py}}\end{DoxyCompactItemize}

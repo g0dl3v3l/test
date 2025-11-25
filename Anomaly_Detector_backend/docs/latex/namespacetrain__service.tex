@@ -1,0 +1,112 @@
+\doxysection{train\+\_\+service Namespace Reference}
+\hypertarget{namespacetrain__service}{}\label{namespacetrain__service}\index{train\_service@{train\_service}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetrain__service_a2f9b8f860a0b4935b7250d3d81b84a0a}{update\+\_\+best\+\_\+params\+\_\+yaml}} (str model\+\_\+name, dict params, str yaml\+\_\+path)
+\item 
+pd.\+Data\+Frame \mbox{\hyperlink{namespacetrain__service_a192cb87aff9acbf7a456e3d9c31b51c1}{train\+\_\+with\+\_\+grid\+\_\+search}} (List\mbox{[}str\mbox{]} models, str features\+\_\+dir=FEATURES\+\_\+\+LIST, List\mbox{[}str\mbox{]} additional\+\_\+features=None, str labeled\+\_\+dataset\+\_\+path=PROCESSED\+\_\+\+DATA\+\_\+\+DIR, str model\+\_\+dir=MODELS\+\_\+\+DIR)
+\item 
+\mbox{\hyperlink{namespacetrain__service_a1f1bc348784e43fdeaf8ef994fbe49a8}{train\+\_\+model}} (List\mbox{[}str\mbox{]} models, str features\+\_\+dir=FEATURES\+\_\+\+LIST, List\mbox{[}str\mbox{]} additional\+\_\+features=None, str model\+\_\+dir=MODELS\+\_\+\+DIR, str labeled\+\_\+dataset\+\_\+path=PROCESSED\+\_\+\+DATA\+\_\+\+DIR)
+\item 
+None \mbox{\hyperlink{namespacetrain__service_acaabee99108f714b2b8f8b0019d9fbb3}{set\+\_\+last\+\_\+train\+\_\+df}} (pd.\+Data\+Frame df)
+\item 
+pd.\+Data\+Frame \mbox{\hyperlink{namespacetrain__service_a9dcd9a21e8a85ab8ef3c70bbcf3957b1}{get\+\_\+last\+\_\+train\+\_\+df}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file train_service.py
+@ingroup Services
+@brief Provides functions to train ML models for anomaly detection.
+
+This module trains anomaly detection models using labeled datasets.
+Supports both direct training and grid search hyperparameter tuning.
+Typical models include Isolation Forest, LSTM-VAE, and statistical baselines.
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespacetrain__service_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacetrain__service_a9dcd9a21e8a85ab8ef3c70bbcf3957b1}\index{train\_service@{train\_service}!get\_last\_train\_df@{get\_last\_train\_df}}
+\index{get\_last\_train\_df@{get\_last\_train\_df}!train\_service@{train\_service}}
+\doxysubsubsection{\texorpdfstring{get\_last\_train\_df()}{get\_last\_train\_df()}}
+{\footnotesize\ttfamily \label{namespacetrain__service_a9dcd9a21e8a85ab8ef3c70bbcf3957b1} 
+ pd.\+Data\+Frame train\+\_\+service.\+get\+\_\+last\+\_\+train\+\_\+df (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacetrain__service_acaabee99108f714b2b8f8b0019d9fbb3}\index{train\_service@{train\_service}!set\_last\_train\_df@{set\_last\_train\_df}}
+\index{set\_last\_train\_df@{set\_last\_train\_df}!train\_service@{train\_service}}
+\doxysubsubsection{\texorpdfstring{set\_last\_train\_df()}{set\_last\_train\_df()}}
+{\footnotesize\ttfamily \label{namespacetrain__service_acaabee99108f714b2b8f8b0019d9fbb3} 
+ None train\+\_\+service.\+set\+\_\+last\+\_\+train\+\_\+df (\begin{DoxyParamCaption}\item[{pd.\+Data\+Frame}]{df}{}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacetrain__service_a1f1bc348784e43fdeaf8ef994fbe49a8}\index{train\_service@{train\_service}!train\_model@{train\_model}}
+\index{train\_model@{train\_model}!train\_service@{train\_service}}
+\doxysubsubsection{\texorpdfstring{train\_model()}{train\_model()}}
+{\footnotesize\ttfamily \label{namespacetrain__service_a1f1bc348784e43fdeaf8ef994fbe49a8} 
+train\+\_\+service.\+train\+\_\+model (\begin{DoxyParamCaption}\item[{List\mbox{[}str\mbox{]}}]{models}{, }\item[{str }]{features\+\_\+dir}{ = {\ttfamily FEATURES\+\_\+LIST}, }\item[{List\mbox{[}str\mbox{]} }]{additional\+\_\+features}{ = {\ttfamily None}, }\item[{str }]{model\+\_\+dir}{ = {\ttfamily MODELS\+\_\+DIR}, }\item[{str }]{labeled\+\_\+dataset\+\_\+path}{ = {\ttfamily PROCESSED\+\_\+DATA\+\_\+DIR}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Train specified anomaly detection models.
+
+Loads training data, fits each requested model, and returns
+evaluation metrics. Used when model hyperparameters are predefined.
+
+@param models List of model names to train.
+       Example: `["isolation_forest", "lstm_vae"]`
+
+@returns DataFrame containing training results per model.
+       Example row:
+       | model_name       | accuracy | precision | recall |
+       |------------------|----------|-----------|--------|
+       | isolation_forest | 0.87     | 0.83      | 0.89   |
+\end{DoxyVerb}
+ \Hypertarget{namespacetrain__service_a192cb87aff9acbf7a456e3d9c31b51c1}\index{train\_service@{train\_service}!train\_with\_grid\_search@{train\_with\_grid\_search}}
+\index{train\_with\_grid\_search@{train\_with\_grid\_search}!train\_service@{train\_service}}
+\doxysubsubsection{\texorpdfstring{train\_with\_grid\_search()}{train\_with\_grid\_search()}}
+{\footnotesize\ttfamily \label{namespacetrain__service_a192cb87aff9acbf7a456e3d9c31b51c1} 
+ pd.\+Data\+Frame train\+\_\+service.\+train\+\_\+with\+\_\+grid\+\_\+search (\begin{DoxyParamCaption}\item[{List\mbox{[}str\mbox{]}}]{models}{, }\item[{str }]{features\+\_\+dir}{ = {\ttfamily FEATURES\+\_\+LIST}, }\item[{List\mbox{[}str\mbox{]} }]{additional\+\_\+features}{ = {\ttfamily None}, }\item[{str }]{labeled\+\_\+dataset\+\_\+path}{ = {\ttfamily PROCESSED\+\_\+DATA\+\_\+DIR}, }\item[{str }]{model\+\_\+dir}{ = {\ttfamily MODELS\+\_\+DIR}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Train models with hyperparameter tuning via grid search.
+
+For each requested model, explores predefined hyperparameter
+search spaces, selects the best-performing configuration,
+and reports metrics.
+
+Conceptual flow:
+  - Define hyperparameter ranges (e.g., n_estimators, latent_dim).
+  - Perform exhaustive or randomized search.
+  - Fit model with best params on training data.
+  - Evaluate on validation split.
+
+@param models List of model names.
+       Example: `["isolation_forest"]`
+
+@returns DataFrame summarizing grid search results.
+       Example row:
+       | model_name       | best_params             | best_score |
+       |------------------|-------------------------|------------|
+       | isolation_forest | {"n_estimators": 200}   | 0.89       |
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=315pt]{namespacetrain__service_a192cb87aff9acbf7a456e3d9c31b51c1_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacetrain__service_a2f9b8f860a0b4935b7250d3d81b84a0a}\index{train\_service@{train\_service}!update\_best\_params\_yaml@{update\_best\_params\_yaml}}
+\index{update\_best\_params\_yaml@{update\_best\_params\_yaml}!train\_service@{train\_service}}
+\doxysubsubsection{\texorpdfstring{update\_best\_params\_yaml()}{update\_best\_params\_yaml()}}
+{\footnotesize\ttfamily \label{namespacetrain__service_a2f9b8f860a0b4935b7250d3d81b84a0a} 
+train\+\_\+service.\+update\+\_\+best\+\_\+params\+\_\+yaml (\begin{DoxyParamCaption}\item[{str}]{model\+\_\+name}{, }\item[{dict}]{params}{, }\item[{str}]{yaml\+\_\+path}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=315pt]{namespacetrain__service_a2f9b8f860a0b4935b7250d3d81b84a0a_icgraph}
+\end{center}
+\end{figure}

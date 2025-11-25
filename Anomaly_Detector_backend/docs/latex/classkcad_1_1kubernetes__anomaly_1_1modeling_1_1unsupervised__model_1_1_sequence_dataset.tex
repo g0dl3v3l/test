@@ -1,0 +1,94 @@
+\doxysection{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+Sequence\+Dataset Class Reference}
+\hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset}{}\label{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset}\index{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset}}
+
+
+Inheritance diagram for kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+Sequence\+Dataset\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=312pt]{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+Sequence\+Dataset\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=312pt]{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_a25edbf0e2e14771ce6fe2db1e4ecd08c}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, np.\+ndarray \mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_a24d8ebdcdb6fae104c58f48e8f6222e0}{windows}})
+\item 
+\mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_a02a52b9306e657acce4fec010442bcbd}{\+\_\+\+\_\+len\+\_\+\+\_\+}} (self)
+\item 
+\mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_afcb37475423f52e55fa8796193aedfc9}{\+\_\+\+\_\+getitem\+\_\+\+\_\+}} (self, idx)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_a24d8ebdcdb6fae104c58f48e8f6222e0}{windows}} = windows.\+astype(np.\+float32)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}PyTorch Dataset wrapper for sequential windows.
+
+Provides `(x, target)` pairs where both are the same sequence, 
+enabling reconstruction-based training (e.g., VAE, autoencoder).
+
+Args:
+    windows (np.ndarray): Numpy array of shape [N, seq_len, n_features].
+
+Returns:
+    tuple(torch.Tensor, torch.Tensor): Input and target tensors of shape [seq_len, n_features].
+\end{DoxyVerb}
+ 
+
+\label{doc-constructors}
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_a25edbf0e2e14771ce6fe2db1e4ecd08c}\index{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily \label{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_a25edbf0e2e14771ce6fe2db1e4ecd08c} 
+kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+Sequence\+Dataset.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{np.\+ndarray}]{windows}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-func-members}
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_afcb37475423f52e55fa8796193aedfc9}\index{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset}!\_\_getitem\_\_@{\_\_getitem\_\_}}
+\index{\_\_getitem\_\_@{\_\_getitem\_\_}!kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset}}
+\doxysubsubsection{\texorpdfstring{\_\_getitem\_\_()}{\_\_getitem\_\_()}}
+{\footnotesize\ttfamily \label{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_afcb37475423f52e55fa8796193aedfc9} 
+kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+Sequence\+Dataset.\+\_\+\+\_\+getitem\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{idx}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_a02a52b9306e657acce4fec010442bcbd}\index{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset}!\_\_len\_\_@{\_\_len\_\_}}
+\index{\_\_len\_\_@{\_\_len\_\_}!kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset}}
+\doxysubsubsection{\texorpdfstring{\_\_len\_\_()}{\_\_len\_\_()}}
+{\footnotesize\ttfamily \label{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_a02a52b9306e657acce4fec010442bcbd} 
+kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+Sequence\+Dataset.\+\_\+\+\_\+len\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_a24d8ebdcdb6fae104c58f48e8f6222e0}\index{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset}!windows@{windows}}
+\index{windows@{windows}!kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset@{kcad.kubernetes\_anomaly.modeling.unsupervised\_model.SequenceDataset}}
+\doxysubsubsection{\texorpdfstring{windows}{windows}}
+{\footnotesize\ttfamily \label{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset_a24d8ebdcdb6fae104c58f48e8f6222e0} 
+kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+Sequence\+Dataset.\+windows = windows.\+astype(np.\+float32)}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+kcad/kubernetes\+\_\+anomaly/modeling/\mbox{\hyperlink{unsupervised__model_8py}{unsupervised\+\_\+model.\+py}}\end{DoxyCompactItemize}

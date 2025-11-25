@@ -1,0 +1,185 @@
+\doxysection{kcad.\+kubernetes\+\_\+anomaly.\+features Namespace Reference}
+\hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1features}{}\label{namespacekcad_1_1kubernetes__anomaly_1_1features}\index{kcad.kubernetes\_anomaly.features@{kcad.kubernetes\_anomaly.features}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1features_aa486856161d4d29740632c46833f5f8d}{feature\+\_\+engineer\+\_\+real\+\_\+time\+\_\+data}} (Dict\mbox{[}str, Any\mbox{]} raw\+\_\+row)
+\item 
+Tuple\mbox{[}pd.\+Data\+Frame, List\mbox{[}str\mbox{]}\mbox{]} \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1features_a4031655aa4001ae499aed57d4e1e3167}{engineer\+\_\+feature}} (pd.\+Data\+Frame df)
+\item 
+pd.\+Data\+Frame \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1features_a4d4760d249ed95cf73f26c754c964a93}{unsupervised\+\_\+labeling}} (pd.\+Data\+Frame df, List\mbox{[}str\mbox{]} feature\+\_\+col)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1features_a4751e4087e2ed6ff0b10ce886cce469a}{load\+\_\+features}} (str features\+\_\+path=None, List\mbox{[}str\mbox{]} additional\+\_\+features=None)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1features_a213dcf7fda3cbfc3ea7f67225930c1bc}{main}} (Path latest\+\_\+interm\+\_\+dataset\+\_\+dir=INTERIM\+\_\+\+DATA\+\_\+\+DIR, Path output\+\_\+path=PROCESSED\+\_\+\+DATA\+\_\+\+DIR)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1features_a2b43377872703a43b402dfa0a61f4121}{logger}} = logging.\+get\+Logger(\+\_\+\+\_\+name\+\_\+\+\_\+)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1features_a8984ede91e08e08e8907d22fda44db08}{app}} = typer.\+Typer()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file features.py
+@brief Feature engineering utilities for Kubernetes anomaly detection.
+
+This module provides functions to:
+  - Create statistical and temporal features from raw pod metrics.
+  - Apply rolling-window transformations (mean, std).
+  - Generate percent-change features to capture spikes and shifts.
+  - Perform unsupervised labeling with Isolation Forest.
+  - Load feature lists from configs or arguments for training pipelines.
+  - Orchestrate feature engineering and labeling via CLI.
+
+It forms the **bridge between raw metrics (dataset.py)** and the
+**unsupervised models (unsupervised_model.py, train_service.py)**.
+
+Example:
+    >>> from kcad.kubernetes_anomaly import features
+    >>> df, feats = features.engineer_feature(df)
+    >>> df = features.unsupervised_labeling(df, feats)
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1features_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1features_a4031655aa4001ae499aed57d4e1e3167}\index{kcad.kubernetes\_anomaly.features@{kcad.kubernetes\_anomaly.features}!engineer\_feature@{engineer\_feature}}
+\index{engineer\_feature@{engineer\_feature}!kcad.kubernetes\_anomaly.features@{kcad.kubernetes\_anomaly.features}}
+\doxysubsubsection{\texorpdfstring{engineer\_feature()}{engineer\_feature()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1features_a4031655aa4001ae499aed57d4e1e3167} 
+Tuple\mbox{[}pd.\+Data\+Frame , List\mbox{[}str\mbox{]}\mbox{]} kcad.\+kubernetes\+\_\+anomaly.\+features.\+engineer\+\_\+feature (\begin{DoxyParamCaption}\item[{pd.\+Data\+Frame}]{df}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Generate engineered features from raw Kubernetes pod metrics.
+
+Processing steps:
+    1. Parse and sort timestamps.
+    2. Compute rolling-window statistics (mean, std) over 5min windows.
+    3. Compute percent-change features for CPU, memory, and network metrics.
+    4. Drop invalid rows (NaN, ±inf).
+    5. Return a clean feature dataframe and the list of final feature columns.
+
+Args:
+    df (pd.DataFrame): Input dataframe containing raw metrics
+        (must include 'timestamp', 'pod', 'namespace', and resource columns).
+
+Returns:
+    Tuple[pd.DataFrame, List[str]]:
+        - Cleaned dataframe with engineered features.
+        - List of feature column names (excluding timestamp, pod, namespace).
+
+Example:
+    >>> engineered_df, features = engineer_feature(raw_df)
+    >>> print(features[:5])
+    ['pod_cpu_usage_cores', 'pod_memory_usage_bytes', 'pod_cpu_usage_cores_roll_mean', ...]
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1features_a4031655aa4001ae499aed57d4e1e3167_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1features_aa486856161d4d29740632c46833f5f8d}\index{kcad.kubernetes\_anomaly.features@{kcad.kubernetes\_anomaly.features}!feature\_engineer\_real\_time\_data@{feature\_engineer\_real\_time\_data}}
+\index{feature\_engineer\_real\_time\_data@{feature\_engineer\_real\_time\_data}!kcad.kubernetes\_anomaly.features@{kcad.kubernetes\_anomaly.features}}
+\doxysubsubsection{\texorpdfstring{feature\_engineer\_real\_time\_data()}{feature\_engineer\_real\_time\_data()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1features_aa486856161d4d29740632c46833f5f8d} 
+ Dict\mbox{[}str, Any\mbox{]} kcad.\+kubernetes\+\_\+anomaly.\+features.\+feature\+\_\+engineer\+\_\+real\+\_\+time\+\_\+data (\begin{DoxyParamCaption}\item[{Dict\mbox{[}str, Any\mbox{]}}]{raw\+\_\+row}{}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1features_a4751e4087e2ed6ff0b10ce886cce469a}\index{kcad.kubernetes\_anomaly.features@{kcad.kubernetes\_anomaly.features}!load\_features@{load\_features}}
+\index{load\_features@{load\_features}!kcad.kubernetes\_anomaly.features@{kcad.kubernetes\_anomaly.features}}
+\doxysubsubsection{\texorpdfstring{load\_features()}{load\_features()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1features_a4751e4087e2ed6ff0b10ce886cce469a} 
+kcad.\+kubernetes\+\_\+anomaly.\+features.\+load\+\_\+features (\begin{DoxyParamCaption}\item[{str }]{features\+\_\+path}{ = {\ttfamily None}, }\item[{List\mbox{[}str\mbox{]} }]{additional\+\_\+features}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Load feature column names from JSON or arguments.
+
+Behavior:
+    - If both `features_path` and `additional_features` are provided,
+      it loads JSON features and extends with additional ones.
+    - If only one source is given, uses that.
+    - Raises ValueError if neither is provided.
+
+Args:
+    features_path (str, optional): Path to JSON file with saved features.
+    additional_features (List[str], optional): Extra features to append.
+
+Returns:
+    List[str]: Final list of feature column names.
+
+Raises:
+    ValueError: If no input provided.
+    JSONLoaderError: If the JSON file is invalid.
+
+Example:
+    >>> load_features("configs/feature_list.json", ["custom_feature"])
+    ["cpu", "memory", "custom_feature"]
+\end{DoxyVerb}
+ \Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1features_a213dcf7fda3cbfc3ea7f67225930c1bc}\index{kcad.kubernetes\_anomaly.features@{kcad.kubernetes\_anomaly.features}!main@{main}}
+\index{main@{main}!kcad.kubernetes\_anomaly.features@{kcad.kubernetes\_anomaly.features}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1features_a213dcf7fda3cbfc3ea7f67225930c1bc} 
+kcad.\+kubernetes\+\_\+anomaly.\+features.\+main (\begin{DoxyParamCaption}\item[{Path }]{latest\+\_\+interm\+\_\+dataset\+\_\+dir}{ = {\ttfamily INTERIM\+\_\+DATA\+\_\+DIR}, }\item[{Path }]{output\+\_\+path}{ = {\ttfamily PROCESSED\+\_\+DATA\+\_\+DIR}}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1features_a213dcf7fda3cbfc3ea7f67225930c1bc_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1features_a4d4760d249ed95cf73f26c754c964a93}\index{kcad.kubernetes\_anomaly.features@{kcad.kubernetes\_anomaly.features}!unsupervised\_labeling@{unsupervised\_labeling}}
+\index{unsupervised\_labeling@{unsupervised\_labeling}!kcad.kubernetes\_anomaly.features@{kcad.kubernetes\_anomaly.features}}
+\doxysubsubsection{\texorpdfstring{unsupervised\_labeling()}{unsupervised\_labeling()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1features_a4d4760d249ed95cf73f26c754c964a93} 
+ pd.\+Data\+Frame kcad.\+kubernetes\+\_\+anomaly.\+features.\+unsupervised\+\_\+labeling (\begin{DoxyParamCaption}\item[{pd.\+Data\+Frame}]{df}{, }\item[{List\mbox{[}str\mbox{]}}]{feature\+\_\+col}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Apply unsupervised anomaly detection using Isolation Forest.
+
+Steps:
+    1. Call `detect_anomalies_isolation_forest` on the provided features.
+    2. Append binary anomaly label `iso_anomaly` to the dataframe.
+
+Args:
+    df (pd.DataFrame): Feature dataframe.
+    feature_col (List[str]): Columns to use for anomaly detection.
+
+Returns:
+    pd.DataFrame: Dataframe with an added `iso_anomaly` column.
+
+Example:
+    >>> df_labeled = unsupervised_labeling(engineered_df, features)
+    >>> df_labeled["iso_anomaly"].value_counts()
+    0    950
+    1     50
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1features_a4d4760d249ed95cf73f26c754c964a93_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-var-members}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1features_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1features_a8984ede91e08e08e8907d22fda44db08}\index{kcad.kubernetes\_anomaly.features@{kcad.kubernetes\_anomaly.features}!app@{app}}
+\index{app@{app}!kcad.kubernetes\_anomaly.features@{kcad.kubernetes\_anomaly.features}}
+\doxysubsubsection{\texorpdfstring{app}{app}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1features_a8984ede91e08e08e8907d22fda44db08} 
+kcad.\+kubernetes\+\_\+anomaly.\+features.\+app = typer.\+Typer()}
+
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1features_a2b43377872703a43b402dfa0a61f4121}\index{kcad.kubernetes\_anomaly.features@{kcad.kubernetes\_anomaly.features}!logger@{logger}}
+\index{logger@{logger}!kcad.kubernetes\_anomaly.features@{kcad.kubernetes\_anomaly.features}}
+\doxysubsubsection{\texorpdfstring{logger}{logger}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1features_a2b43377872703a43b402dfa0a61f4121} 
+kcad.\+kubernetes\+\_\+anomaly.\+features.\+logger = logging.\+get\+Logger(\+\_\+\+\_\+name\+\_\+\+\_\+)}
+

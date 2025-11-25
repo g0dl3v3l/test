@@ -1,0 +1,66 @@
+\doxysection{train\+\_\+schemas.\+Train\+With\+Grid\+Search\+Request Class Reference}
+\hypertarget{classtrain__schemas_1_1_train_with_grid_search_request}{}\label{classtrain__schemas_1_1_train_with_grid_search_request}\index{train\_schemas.TrainWithGridSearchRequest@{train\_schemas.TrainWithGridSearchRequest}}
+
+
+Inheritance diagram for train\+\_\+schemas.\+Train\+With\+Grid\+Search\+Request\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=223pt]{classtrain__schemas_1_1_train_with_grid_search_request__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for train\+\_\+schemas.\+Train\+With\+Grid\+Search\+Request\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=223pt]{classtrain__schemas_1_1_train_with_grid_search_request__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+List \mbox{\hyperlink{classtrain__schemas_1_1_train_with_grid_search_request_a5cd5bbd55258f293deb5664cba5418c7}{models}} = None
+\item 
+List \mbox{\hyperlink{classtrain__schemas_1_1_train_with_grid_search_request_a1fb8664716717032bb6deea28fb4aa03}{additional\+\_\+features}} = None
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Request schema for training models with hyperparameter tuning.
+
+Attributes:
+    models (Optional[List[str]]): List of models to train with grid search.
+    additional_features (Optional[List[str]]): Features to include beyond defaults.
+
+Example request:
+    {
+        "models": ["random_forest", "xgboost"],
+        "additional_features": ["network_bytes", "disk_io"]
+    }
+\end{DoxyVerb}
+ 
+
+\label{doc-variable-members}
+\Hypertarget{classtrain__schemas_1_1_train_with_grid_search_request_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classtrain__schemas_1_1_train_with_grid_search_request_a1fb8664716717032bb6deea28fb4aa03}\index{train\_schemas.TrainWithGridSearchRequest@{train\_schemas.TrainWithGridSearchRequest}!additional\_features@{additional\_features}}
+\index{additional\_features@{additional\_features}!train\_schemas.TrainWithGridSearchRequest@{train\_schemas.TrainWithGridSearchRequest}}
+\doxysubsubsection{\texorpdfstring{additional\_features}{additional\_features}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_with_grid_search_request_a1fb8664716717032bb6deea28fb4aa03} 
+List train\+\_\+schemas.\+Train\+With\+Grid\+Search\+Request.\+additional\+\_\+features = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_train_with_grid_search_request_a5cd5bbd55258f293deb5664cba5418c7}\index{train\_schemas.TrainWithGridSearchRequest@{train\_schemas.TrainWithGridSearchRequest}!models@{models}}
+\index{models@{models}!train\_schemas.TrainWithGridSearchRequest@{train\_schemas.TrainWithGridSearchRequest}}
+\doxysubsubsection{\texorpdfstring{models}{models}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_with_grid_search_request_a5cd5bbd55258f293deb5664cba5418c7} 
+List train\+\_\+schemas.\+Train\+With\+Grid\+Search\+Request.\+models = None\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Anomalyzer\+API/app/schemas/\mbox{\hyperlink{train__schemas_8py}{train\+\_\+schemas.\+py}}\end{DoxyCompactItemize}

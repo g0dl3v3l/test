@@ -1,0 +1,44 @@
+\doxysection{data\+\_\+schemas Namespace Reference}
+\hypertarget{namespacedata__schemas}{}\label{namespacedata__schemas}\index{data\_schemas@{data\_schemas}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classdata__schemas_1_1_data_download_all_request}{Data\+Download\+All\+Request}}
+\item 
+class \mbox{\hyperlink{classdata__schemas_1_1_data_download_all_response}{Data\+Download\+All\+Response}}
+\item 
+class \mbox{\hyperlink{classdata__schemas_1_1_data_prepare_request}{Data\+Prepare\+Request}}
+\item 
+class \mbox{\hyperlink{classdata__schemas_1_1_data_prepare_response}{Data\+Prepare\+Response}}
+\item 
+class \mbox{\hyperlink{classdata__schemas_1_1_download_recent_hours_request}{Download\+Recent\+Hours\+Request}}
+\item 
+class \mbox{\hyperlink{classdata__schemas_1_1_download_recent_hours_response}{Download\+Recent\+Hours\+Response}}
+\item 
+class \mbox{\hyperlink{classdata__schemas_1_1_feature_engineer_and_label_request}{Feature\+Engineer\+And\+Label\+Request}}
+\item 
+class \mbox{\hyperlink{classdata__schemas_1_1_feature_engineer_and_label_response}{Feature\+Engineer\+And\+Label\+Response}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Data Schemas
+============
+
+This module defines Pydantic models for request and response payloads
+used in the **data ingestion and preprocessing pipeline** of the system.
+
+Responsibilities:
+-----------------
+- Define strict schemas for validating client inputs.
+- Ensure consistent structure for API responses.
+- Serve as documentation for expected request/response contracts.
+
+Use Cases:
+----------
+1. Download raw data from an object store (e.g., S3, GCS).
+2. Fetch only the most recent N hours of data.
+3. Prepare and stage raw data for feature engineering.
+4. Run feature engineering and labeling pipelines.
+\end{DoxyVerb}
+ 

@@ -1,0 +1,38 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.parquet
+*.csv
+*.log
+*.db
+*.sqlite3
+*.ipynb
+tests/
+notebooks/
+.git/
+.gitignore
+.env
+.DS_Store
+.vscode/
+.idea/
+
+# --- KCAD data handling ---
+# Ignore all contents of these folders
+kcad/data/external/**
+kcad/data/interim/**
+kcad/data/raw/**
+kcad/data/processed/**
+kcad/data/processed_realtime/**
+
+
+# Re-include only '.gitkeep' files to preserve folder structure
+!kcad/data/external/.gitkeep
+!kcad/data/interim/.gitkeep
+!kcad/data/raw/.gitkeep
+!kcad/data/processed/.gitkeep
+!kcad/data/processed_realtime/.gitkeep
+
+# Except keep all files in ram_realtime
+!kcad/data/raw_realtime/
+!kcad/data/raw_realtime/**

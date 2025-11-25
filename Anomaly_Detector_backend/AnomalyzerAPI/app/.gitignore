@@ -1,0 +1,9 @@
+# # ignore everything in this directory
+# *
+# # but not this file
+!.gitignore
+
+# Still ignore pyc
+__pycache__/
+*.py[cod]
+*$py.class

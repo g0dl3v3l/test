@@ -1,0 +1,27 @@
+\doxysection{Anomalyzer\+API/app/services/baseline\+\_\+service.py File Reference}
+\hypertarget{baseline__service_8py}{}\label{baseline__service_8py}\index{AnomalyzerAPI/app/services/baseline\_service.py@{AnomalyzerAPI/app/services/baseline\_service.py}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacebaseline__service}{baseline\+\_\+service}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{namespacebaseline__service_aaf8aaf7c9a2f1ed8fdcfe6bd36a86632}{baseline\+\_\+service.\+\_\+how\+\_\+index}} (pd.\+Timestamp ts\+\_\+utc)
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespacebaseline__service_a2097bbd16d1771aea3d3a62088034cf5}{baseline\+\_\+service.\+load\+\_\+baseline\+\_\+how}} ()
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespacebaseline__service_ade736787db8fa5670c0f757ce626b1d2}{baseline\+\_\+service.\+get\+\_\+how\+\_\+band}} (str base\+\_\+pod, str feature, str timestamp\+\_\+utc)
+\item 
+Path \mbox{\hyperlink{namespacebaseline__service_a2cc465b90f77434b151c63cc6c192f25}{baseline\+\_\+service.\+compute\+\_\+baseline\+\_\+how\+\_\+from\+\_\+normalized\+\_\+df}} (pd.\+Data\+Frame df\+\_\+norm, Iterable\mbox{[}str\mbox{]} feature\+\_\+cols, str base\+\_\+pod\+\_\+col="{}base\+\_\+pod"{}, str timestamp\+\_\+col="{}timestamp"{}, Path output\+\_\+path=\mbox{\hyperlink{namespacebaseline__service_aaf91d8d2ee7b8563ad92957a95ad833c}{\+\_\+\+BASELINE\+\_\+\+HOW\+\_\+\+PATH}})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+Optional \mbox{\hyperlink{namespacebaseline__service_a6f832fa3b1983cd825227049be244e9b}{baseline\+\_\+service.\+\_\+\+BASELINE\+\_\+\+HOW\+\_\+\+CACHE}} = None
+\item 
+str \mbox{\hyperlink{namespacebaseline__service_aaf91d8d2ee7b8563ad92957a95ad833c}{baseline\+\_\+service.\+\_\+\+BASELINE\+\_\+\+HOW\+\_\+\+PATH}} = Path(FEATURES\+\_\+\+LIST) / "{}baseline\+\_\+how.\+json"{}
+\item 
+dict \mbox{\hyperlink{namespacebaseline__service_aee89b559d4555e82040fcf9f53a7c603}{baseline\+\_\+service.\+\_\+\+DEFAULT\+\_\+\+BAND}} = \{"{}median\+\_\+z"{}\+: 0.\+0, "{}p5\+\_\+z"{}\+: -\/1.\+64, "{}p95\+\_\+z"{}\+: 1.\+64\}
+\end{DoxyCompactItemize}

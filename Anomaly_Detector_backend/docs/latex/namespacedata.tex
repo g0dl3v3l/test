@@ -1,0 +1,99 @@
+\doxysection{data Namespace Reference}
+\hypertarget{namespacedata}{}\label{namespacedata}\index{data@{data}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacedata_a23a10728bcc98a910961bfd965f32aba}{download\+\_\+s3}} (Data\+Download\+All\+Request req)
+\item 
+\mbox{\hyperlink{namespacedata_af187d25be588443a7f23cd65944d22e2}{download\+\_\+s3\+\_\+prefix}} (Download\+Recent\+Hours\+Request req)
+\item 
+\mbox{\hyperlink{namespacedata_a2eecd9bf67d59a6a03f77ff39a10f7b8}{prepare}} (Data\+Prepare\+Request req)
+\item 
+\mbox{\hyperlink{namespacedata_aa3683af99288d05e032c79619aaeff0b}{feature\+\_\+engineer}} (Feature\+Engineer\+And\+Label\+Request req)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacedata_a8bb540c3e8f903e6ed36ac6491387e61}{router}} = APIRouter(prefix="{}/data"{}, tags=\mbox{[}"{}data"{}\mbox{]})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file data.py
+@brief FastAPI router for data ingestion, preparation, and feature engineering endpoints.
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespacedata_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacedata_a23a10728bcc98a910961bfd965f32aba}\index{data@{data}!download\_s3@{download\_s3}}
+\index{download\_s3@{download\_s3}!data@{data}}
+\doxysubsubsection{\texorpdfstring{download\_s3()}{download\_s3()}}
+{\footnotesize\ttfamily \label{namespacedata_a23a10728bcc98a910961bfd965f32aba} 
+data.\+download\+\_\+s3 (\begin{DoxyParamCaption}\item[{Data\+Download\+All\+Request}]{req}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Download all metric files from the given S3 bucket and prefix.
+
+@param req Request body with bucket name, prefix, and keys.
+@return Response containing status and list of downloaded keys.
+
+@retval 200 OK - DataDownloadAllResponse with downloaded keys.
+@retval 500 Internal Server Error - If S3 download fails.
+\end{DoxyVerb}
+ \Hypertarget{namespacedata_af187d25be588443a7f23cd65944d22e2}\index{data@{data}!download\_s3\_prefix@{download\_s3\_prefix}}
+\index{download\_s3\_prefix@{download\_s3\_prefix}!data@{data}}
+\doxysubsubsection{\texorpdfstring{download\_s3\_prefix()}{download\_s3\_prefix()}}
+{\footnotesize\ttfamily \label{namespacedata_af187d25be588443a7f23cd65944d22e2} 
+data.\+download\+\_\+s3\+\_\+prefix (\begin{DoxyParamCaption}\item[{Download\+Recent\+Hours\+Request}]{req}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Download metric files from the last N hours from S3.
+
+@param req Request body with bucket name, prefix, and number of hours.
+@return Response containing status and list of downloaded keys.
+
+@retval 200 OK - DownloadRecentHoursResponse with downloaded keys.
+@retval 500 Internal Server Error - If S3 download fails.
+\end{DoxyVerb}
+ \Hypertarget{namespacedata_aa3683af99288d05e032c79619aaeff0b}\index{data@{data}!feature\_engineer@{feature\_engineer}}
+\index{feature\_engineer@{feature\_engineer}!data@{data}}
+\doxysubsubsection{\texorpdfstring{feature\_engineer()}{feature\_engineer()}}
+{\footnotesize\ttfamily \label{namespacedata_aa3683af99288d05e032c79619aaeff0b} 
+data.\+feature\+\_\+engineer (\begin{DoxyParamCaption}\item[{Feature\+Engineer\+And\+Label\+Request}]{req}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Perform feature engineering and apply anomaly labeling models.
+
+Generates rolling window features and applies unsupervised models to
+label the dataset for downstream anomaly detection tasks.
+
+@param req Request body with configuration parameters (if applicable).
+@return Response containing status, prepared files, and engineered features.
+
+@retval 200 OK - FeatureEngineerAndLabelResponse with feature details.
+@retval 500 Internal Server Error - If feature engineering fails.
+\end{DoxyVerb}
+ \Hypertarget{namespacedata_a2eecd9bf67d59a6a03f77ff39a10f7b8}\index{data@{data}!prepare@{prepare}}
+\index{prepare@{prepare}!data@{data}}
+\doxysubsubsection{\texorpdfstring{prepare()}{prepare()}}
+{\footnotesize\ttfamily \label{namespacedata_a2eecd9bf67d59a6a03f77ff39a10f7b8} 
+data.\+prepare (\begin{DoxyParamCaption}\item[{Data\+Prepare\+Request}]{req}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Prepare raw metric CSV files into interim long-form CSV format.
+
+@param req Request body specifying number of latest files to process.
+@return Response containing status and list of prepared files.
+
+@retval 200 OK - DataPrepareResponse with processed file paths.
+@retval 500 Internal Server Error - If data preparation fails.
+\end{DoxyVerb}
+ 
+
+\label{doc-var-members}
+\Hypertarget{namespacedata_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacedata_a8bb540c3e8f903e6ed36ac6491387e61}\index{data@{data}!router@{router}}
+\index{router@{router}!data@{data}}
+\doxysubsubsection{\texorpdfstring{router}{router}}
+{\footnotesize\ttfamily \label{namespacedata_a8bb540c3e8f903e6ed36ac6491387e61} 
+data.\+router = APIRouter(prefix="{}/data"{}, tags=\mbox{[}"{}data"{}\mbox{]})}
+

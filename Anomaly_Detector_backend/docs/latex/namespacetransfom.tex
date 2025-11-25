@@ -1,0 +1,77 @@
+\doxysection{transfom Namespace Reference}
+\hypertarget{namespacetransfom}{}\label{namespacetransfom}\index{transfom@{transfom}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetransfom_aafce2ae1f1196793538fd8fea93d1e8a}{transform\+\_\+endpoint}} (Transform\+Request req)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetransfom_aec61afe5eba57c8dde9a69d7bbac201c}{router}} = APIRouter(tags=\mbox{[}"{}transform"{}\mbox{]})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file transform.py
+@ingroup Routers
+@brief API router for feature engineering on raw metrics.
+
+Provides an endpoint to transform a single raw metrics record into
+engineered features for downstream ML inference.
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespacetransfom_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacetransfom_aafce2ae1f1196793538fd8fea93d1e8a}\index{transfom@{transfom}!transform\_endpoint@{transform\_endpoint}}
+\index{transform\_endpoint@{transform\_endpoint}!transfom@{transfom}}
+\doxysubsubsection{\texorpdfstring{transform\_endpoint()}{transform\_endpoint()}}
+{\footnotesize\ttfamily \label{namespacetransfom_aafce2ae1f1196793538fd8fea93d1e8a} 
+transfom.\+transform\+\_\+endpoint (\begin{DoxyParamCaption}\item[{Transform\+Request}]{req}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Transform raw pod metrics into features.
+
+Accepts a raw metrics record (pod ID, timestamp, pod state, metrics map),
+applies feature engineering, and returns derived features.
+
+@param req TransformRequest JSON body.
+@returns TransformResponse JSON object with engineered features.
+
+### Example Request
+```json
+{
+  "pod_id": "pod-123",
+  "timestamp": "2025-08-30T12:00:00Z",
+  "pod_state": "Running",
+  "metrics": {
+    "cpu_usage": 0.65,
+    "memory_usage": 0.72
+  }
+}
+```
+
+### Example Response
+```json
+{
+  "pod_id": "pod-123",
+  "timestamp": "2025-08-30T12:00:00Z",
+  "features": {
+    "cpu_usage_z": 1.25,
+    "memory_usage_z": -0.45
+  }
+}
+```
+\end{DoxyVerb}
+ 
+
+\label{doc-var-members}
+\Hypertarget{namespacetransfom_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacetransfom_aec61afe5eba57c8dde9a69d7bbac201c}\index{transfom@{transfom}!router@{router}}
+\index{router@{router}!transfom@{transfom}}
+\doxysubsubsection{\texorpdfstring{router}{router}}
+{\footnotesize\ttfamily \label{namespacetransfom_aec61afe5eba57c8dde9a69d7bbac201c} 
+transfom.\+router = APIRouter(tags=\mbox{[}"{}transform"{}\mbox{]})}
+

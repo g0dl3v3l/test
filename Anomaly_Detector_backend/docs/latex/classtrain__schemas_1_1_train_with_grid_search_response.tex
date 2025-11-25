@@ -1,0 +1,79 @@
+\doxysection{train\+\_\+schemas.\+Train\+With\+Grid\+Search\+Response Class Reference}
+\hypertarget{classtrain__schemas_1_1_train_with_grid_search_response}{}\label{classtrain__schemas_1_1_train_with_grid_search_response}\index{train\_schemas.TrainWithGridSearchResponse@{train\_schemas.TrainWithGridSearchResponse}}
+
+
+Inheritance diagram for train\+\_\+schemas.\+Train\+With\+Grid\+Search\+Response\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=223pt]{classtrain__schemas_1_1_train_with_grid_search_response__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for train\+\_\+schemas.\+Train\+With\+Grid\+Search\+Response\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=223pt]{classtrain__schemas_1_1_train_with_grid_search_response__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+"{}Train\+With\+Grid\+Search\+Response"{} \mbox{\hyperlink{classtrain__schemas_1_1_train_with_grid_search_response_ac29882351a8f3b929dcc8285c5eba43e}{from\+\_\+df}} (cls, pd.\+Data\+Frame df, str status="{}success"{})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+List \mbox{\hyperlink{classtrain__schemas_1_1_train_with_grid_search_response_ad81cd64d8e55e814044ad8fa63763242}{records}} \mbox{[}\mbox{\hyperlink{classtrain__schemas_1_1_grid_search_performance_record}{Grid\+Search\+Performance\+Record}}\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Response schema for training with hyperparameter optimization.
+
+Attributes:
+    records (List[GridSearchPerformanceRecord]): List of performance records from grid search.
+
+Example response:
+    {
+        "records": [
+            {
+                "model": "random_forest",
+                "best_params": {"max_depth": 5, "n_estimators": 200},
+                "best_score": 0.89,
+                "model_path": "/models/rf.joblib"
+            }
+        ]
+    }
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{classtrain__schemas_1_1_train_with_grid_search_response_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classtrain__schemas_1_1_train_with_grid_search_response_ac29882351a8f3b929dcc8285c5eba43e}\index{train\_schemas.TrainWithGridSearchResponse@{train\_schemas.TrainWithGridSearchResponse}!from\_df@{from\_df}}
+\index{from\_df@{from\_df}!train\_schemas.TrainWithGridSearchResponse@{train\_schemas.TrainWithGridSearchResponse}}
+\doxysubsubsection{\texorpdfstring{from\_df()}{from\_df()}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_with_grid_search_response_ac29882351a8f3b929dcc8285c5eba43e} 
+ "{}Train\+With\+Grid\+Search\+Response"{} train\+\_\+schemas.\+Train\+With\+Grid\+Search\+Response.\+from\+\_\+df (\begin{DoxyParamCaption}\item[{}]{cls}{, }\item[{pd.\+Data\+Frame}]{df}{, }\item[{str }]{status}{ = {\ttfamily "{}success"{}}}\end{DoxyParamCaption})}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{classtrain__schemas_1_1_train_with_grid_search_response_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classtrain__schemas_1_1_train_with_grid_search_response_ad81cd64d8e55e814044ad8fa63763242}\index{train\_schemas.TrainWithGridSearchResponse@{train\_schemas.TrainWithGridSearchResponse}!records@{records}}
+\index{records@{records}!train\_schemas.TrainWithGridSearchResponse@{train\_schemas.TrainWithGridSearchResponse}}
+\doxysubsubsection{\texorpdfstring{records}{records}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_with_grid_search_response_ad81cd64d8e55e814044ad8fa63763242} 
+List train\+\_\+schemas.\+Train\+With\+Grid\+Search\+Response.\+records \mbox{[}\mbox{\hyperlink{classtrain__schemas_1_1_grid_search_performance_record}{Grid\+Search\+Performance\+Record}}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Anomalyzer\+API/app/schemas/\mbox{\hyperlink{train__schemas_8py}{train\+\_\+schemas.\+py}}\end{DoxyCompactItemize}

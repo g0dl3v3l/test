@@ -1,0 +1,109 @@
+\doxysection{train\+\_\+schemas.\+Grid\+Search\+Performance\+Record Class Reference}
+\hypertarget{classtrain__schemas_1_1_grid_search_performance_record}{}\label{classtrain__schemas_1_1_grid_search_performance_record}\index{train\_schemas.GridSearchPerformanceRecord@{train\_schemas.GridSearchPerformanceRecord}}
+
+
+Inheritance diagram for train\+\_\+schemas.\+Grid\+Search\+Performance\+Record\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=212pt]{classtrain__schemas_1_1_grid_search_performance_record__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for train\+\_\+schemas.\+Grid\+Search\+Performance\+Record\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=212pt]{classtrain__schemas_1_1_grid_search_performance_record__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Dict \mbox{\hyperlink{classtrain__schemas_1_1_grid_search_performance_record_aca40f2aae7d9eb0388e546ddeb9c469c}{best\+\_\+params}} \mbox{[}str, Any\mbox{]}
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_grid_search_performance_record_aa4c735dc6f16fa5856bad0f29985f341}{best\+\_\+score}} = None
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_grid_search_performance_record_a4991f7c28ceca6e096da79378443f310}{roc\+\_\+auc}} = None
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_grid_search_performance_record_ab15d9c314807d4005be5d6b1199fc350}{avg\+\_\+precision}} = None
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_grid_search_performance_record_abfdd4e2528f4afa54c4bb1171ca6532d}{train\+\_\+elbo}} = None
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_grid_search_performance_record_a1f199109a88dc4dae7977238b93eada2}{val\+\_\+elbo}} = None
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_grid_search_performance_record_aa09900771fb5ff73b7f6fda15351a62b}{gap}} = None
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Represents performance results from a hyperparameter search (grid search or Optuna).
+
+Attributes:
+    model (str): Model name.
+    best_params (Dict[str, Any]): Optimal parameters found during search.
+    model_path (str): Path to saved best model.
+
+    best_score (Optional[float]): Best validation score found (classical ML).
+    roc_auc (Optional[float]): ROC-AUC score for the model.
+    avg_precision (Optional[float]): Average precision score.
+
+    train_elbo (Optional[float]): ELBO for training set (deep models).
+    val_elbo (Optional[float]): ELBO for validation set.
+    gap (Optional[float]): Performance gap between train and validation.
+\end{DoxyVerb}
+ 
+
+\label{doc-variable-members}
+\Hypertarget{classtrain__schemas_1_1_grid_search_performance_record_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classtrain__schemas_1_1_grid_search_performance_record_ab15d9c314807d4005be5d6b1199fc350}\index{train\_schemas.GridSearchPerformanceRecord@{train\_schemas.GridSearchPerformanceRecord}!avg\_precision@{avg\_precision}}
+\index{avg\_precision@{avg\_precision}!train\_schemas.GridSearchPerformanceRecord@{train\_schemas.GridSearchPerformanceRecord}}
+\doxysubsubsection{\texorpdfstring{avg\_precision}{avg\_precision}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_grid_search_performance_record_ab15d9c314807d4005be5d6b1199fc350} 
+Optional train\+\_\+schemas.\+Grid\+Search\+Performance\+Record.\+avg\+\_\+precision = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_grid_search_performance_record_aca40f2aae7d9eb0388e546ddeb9c469c}\index{train\_schemas.GridSearchPerformanceRecord@{train\_schemas.GridSearchPerformanceRecord}!best\_params@{best\_params}}
+\index{best\_params@{best\_params}!train\_schemas.GridSearchPerformanceRecord@{train\_schemas.GridSearchPerformanceRecord}}
+\doxysubsubsection{\texorpdfstring{best\_params}{best\_params}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_grid_search_performance_record_aca40f2aae7d9eb0388e546ddeb9c469c} 
+Dict train\+\_\+schemas.\+Grid\+Search\+Performance\+Record.\+best\+\_\+params \mbox{[}str, Any\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_grid_search_performance_record_aa4c735dc6f16fa5856bad0f29985f341}\index{train\_schemas.GridSearchPerformanceRecord@{train\_schemas.GridSearchPerformanceRecord}!best\_score@{best\_score}}
+\index{best\_score@{best\_score}!train\_schemas.GridSearchPerformanceRecord@{train\_schemas.GridSearchPerformanceRecord}}
+\doxysubsubsection{\texorpdfstring{best\_score}{best\_score}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_grid_search_performance_record_aa4c735dc6f16fa5856bad0f29985f341} 
+Optional train\+\_\+schemas.\+Grid\+Search\+Performance\+Record.\+best\+\_\+score = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_grid_search_performance_record_aa09900771fb5ff73b7f6fda15351a62b}\index{train\_schemas.GridSearchPerformanceRecord@{train\_schemas.GridSearchPerformanceRecord}!gap@{gap}}
+\index{gap@{gap}!train\_schemas.GridSearchPerformanceRecord@{train\_schemas.GridSearchPerformanceRecord}}
+\doxysubsubsection{\texorpdfstring{gap}{gap}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_grid_search_performance_record_aa09900771fb5ff73b7f6fda15351a62b} 
+Optional train\+\_\+schemas.\+Grid\+Search\+Performance\+Record.\+gap = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_grid_search_performance_record_a4991f7c28ceca6e096da79378443f310}\index{train\_schemas.GridSearchPerformanceRecord@{train\_schemas.GridSearchPerformanceRecord}!roc\_auc@{roc\_auc}}
+\index{roc\_auc@{roc\_auc}!train\_schemas.GridSearchPerformanceRecord@{train\_schemas.GridSearchPerformanceRecord}}
+\doxysubsubsection{\texorpdfstring{roc\_auc}{roc\_auc}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_grid_search_performance_record_a4991f7c28ceca6e096da79378443f310} 
+Optional train\+\_\+schemas.\+Grid\+Search\+Performance\+Record.\+roc\+\_\+auc = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_grid_search_performance_record_abfdd4e2528f4afa54c4bb1171ca6532d}\index{train\_schemas.GridSearchPerformanceRecord@{train\_schemas.GridSearchPerformanceRecord}!train\_elbo@{train\_elbo}}
+\index{train\_elbo@{train\_elbo}!train\_schemas.GridSearchPerformanceRecord@{train\_schemas.GridSearchPerformanceRecord}}
+\doxysubsubsection{\texorpdfstring{train\_elbo}{train\_elbo}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_grid_search_performance_record_abfdd4e2528f4afa54c4bb1171ca6532d} 
+Optional train\+\_\+schemas.\+Grid\+Search\+Performance\+Record.\+train\+\_\+elbo = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_grid_search_performance_record_a1f199109a88dc4dae7977238b93eada2}\index{train\_schemas.GridSearchPerformanceRecord@{train\_schemas.GridSearchPerformanceRecord}!val\_elbo@{val\_elbo}}
+\index{val\_elbo@{val\_elbo}!train\_schemas.GridSearchPerformanceRecord@{train\_schemas.GridSearchPerformanceRecord}}
+\doxysubsubsection{\texorpdfstring{val\_elbo}{val\_elbo}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_grid_search_performance_record_a1f199109a88dc4dae7977238b93eada2} 
+Optional train\+\_\+schemas.\+Grid\+Search\+Performance\+Record.\+val\+\_\+elbo = None\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Anomalyzer\+API/app/schemas/\mbox{\hyperlink{train__schemas_8py}{train\+\_\+schemas.\+py}}\end{DoxyCompactItemize}

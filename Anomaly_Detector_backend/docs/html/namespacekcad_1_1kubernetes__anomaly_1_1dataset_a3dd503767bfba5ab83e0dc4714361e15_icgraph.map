@@ -1,0 +1,9 @@
+<map id="kcad.kubernetes_anomaly.dataset.load_node_metrics_praquet" name="kcad.kubernetes_anomaly.dataset.load_node_metrics_praquet">
+<area shape="rect" id="Node000001" title=" " alt="" coords="600,39,847,81"/>
+<area shape="rect" id="Node000002" href="$namespacekcad_1_1kubernetes__anomaly_1_1dataset.html#a82b127eb16f81edd0a659d58c60028e2" title=" " alt="" coords="305,5,552,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="584,47,552,43,553,38,585,42"/>
+<area shape="rect" id="Node000004" href="$namespacekcad_1_1kubernetes__anomaly_1_1dataset.html#ac9312142f875186249aa5c7d3bc987c8" title=" " alt="" coords="305,72,552,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="585,78,553,82,552,77,584,73"/>
+<area shape="rect" id="Node000003" href="$namespacekcad_1_1kubernetes__anomaly_1_1dataset.html#a1c6f38d4f5620336f061654b3d9c4fd9" title=" " alt="" coords="5,13,257,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="289,29,257,29,257,24,289,24"/>
+</map>

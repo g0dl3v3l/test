@@ -1,0 +1,553 @@
+\doxysection{kcad.\+kubernetes\+\_\+anomaly.\+dataset Namespace Reference}
+\hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset}{}\label{namespacekcad_1_1kubernetes__anomaly_1_1dataset}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1dataset_1_1_empty_directory_error}{Empty\+Directory\+Error}}
+\item 
+class \mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1dataset_1_1_empty_list_error}{Empty\+List\+Error}}
+\item 
+class \mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1dataset_1_1_j_s_o_n_loader_error}{JSONLoader\+Error}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+None \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a3b571a773ff89ba5e8ebaca13217c298}{down\+\_\+s3\+\_\+bucket}} (str bucket, list\mbox{[}str\mbox{]} keys, Path raw\+\_\+data\+\_\+dir=EXTERNAL\+\_\+\+DATA\+\_\+\+DIR)
+\item 
+List\mbox{[}str\mbox{]} \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a9f2af819bcd753d3b8cc4dd58c4a7e65}{list\+\_\+s3\+\_\+keys}} (str bucket, str prefix)
+\item 
+None \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a6833a3f89a7361971dcd57c72534065a}{save\+\_\+list\+\_\+as\+\_\+json}} (str name, List\mbox{[}Any\mbox{]} data, str file\+\_\+dir=FEATURES\+\_\+\+LIST, int indent=2)
+\item 
+List\mbox{[}Any\mbox{]} \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a3a7238954838a67b1979dd42998a1c0b}{load\+\_\+list\+\_\+from\+\_\+json}} (Union\mbox{[}str, Path\mbox{]} filepath)
+\item 
+pd.\+Data\+Frame \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_ac91982084894800cfda52bff7abb8865}{convert\+\_\+to\+\_\+wide}} (pd.\+Data\+Frame df\+\_\+all, list\mbox{[}str\mbox{]} label\+\_\+cols)
+\item 
+pd.\+Data\+Frame \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a6d01587d517d4d77190fd2c69e5e5965}{normalize\+\_\+value}} (pd.\+Data\+Frame df, Literal\mbox{[}\textquotesingle{}zscore\textquotesingle{}, \textquotesingle{}minmax\textquotesingle{}\mbox{]} method==\textquotesingle{}zscore\textquotesingle{})
+\item 
+pd.\+Data\+Frame \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a84a4cd613add59fa171d95212af6ed09}{per\+\_\+pod\+\_\+zscore\+\_\+normalization}} (pd.\+Data\+Frame df, list\mbox{[}str\mbox{]} features, int ddof=0)
+\item 
+list\mbox{[}str\mbox{]} \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_add6ea1c584e4b61cd8536b8654c593be}{load\+\_\+historical\+\_\+data}} (str file\+\_\+type, str file\+\_\+dir=None, int historical\+\_\+hours=HISTORICAL\+\_\+\+HOURS, List\mbox{[}str\mbox{]} all\+\_\+parquet\+\_\+files=None)
+\item 
+str \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_af87b090ad239c9b7471897c109f7b9cd}{get\+\_\+base\+\_\+pod\+\_\+name}} (str pod\+\_\+id)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_afde05561af0795f852ba20fbf95158df}{generate\+\_\+windows\+\_\+with\+\_\+meta}} (pd.\+Data\+Frame df, list\mbox{[}str\mbox{]} features, int seq\+\_\+len, int stride=1)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a994bbc178338e18ebd168cc27e0d1486}{score\+\_\+windows}} (np.\+ndarray windows, torch.\+nn.\+Module model, torch.\+device device)
+\item 
+pd.\+Data\+Frame \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a3dd503767bfba5ab83e0dc4714361e15}{load\+\_\+node\+\_\+metrics\+\_\+praquet}} (str file\+\_\+path)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_ac9312142f875186249aa5c7d3bc987c8}{load\+\_\+files\+\_\+by\+\_\+type\+\_\+realtime}} (str file\+\_\+type, str file\+\_\+dir)
+\item 
+pd.\+Data\+Frame \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a82b127eb16f81edd0a659d58c60028e2}{load\+\_\+file\+\_\+by\+\_\+type}} (str file\+\_\+type, str file\+\_\+dir, int recent\+\_\+hours=HISTORICAL\+\_\+\+HOURS)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a20be9288a7a6aebded65096f14784833}{load\+\_\+realtime\+\_\+data}} ()
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a71e72ab2fdae37710e9e051d4eebe01f}{save\+\_\+dataset}} (pd.\+Data\+Frame df, str file\+\_\+name, str file\+\_\+dir)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_acfba384bcf67e5d1a0c26595ed051d65}{save\+\_\+dataset\+\_\+realtime}} (pd.\+Data\+Frame df, str file\+\_\+name, timestamp, str file\+\_\+dir)
+\item 
+str \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a60f4ee1435546c6e77e5cdafc7c1d4e2}{load\+\_\+latest\+\_\+file}} (str type, str file\+\_\+dir)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_ad00c65155034002cf0420fd720f8a11d}{load\+\_\+dataset\+\_\+by\+\_\+type}} (str type, str file\+\_\+dir)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a1c6f38d4f5620336f061654b3d9c4fd9}{main}} (Path raw\+\_\+data\+\_\+dir=EXTERNAL\+\_\+\+DATA\+\_\+\+DIR, Path interm\+\_\+data\+\_\+dir=INTERIM\+\_\+\+DATA\+\_\+\+DIR)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a57e3a2be87382155213e06f99ee68351}{app}} = typer.\+Typer()
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a902e226c952bf8b582ebf2aa0f1562ee}{logger}} = logging.\+get\+Logger(\+\_\+\+\_\+name\+\_\+\+\_\+)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a63a14d11a1baaa552c4a277641ef21f5}{handler}} = logging.\+Stream\+Handler()
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1dataset_ad3a6814fe30a7fe37af5b4044e7d00b2}{propagate}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file dataset.py
+@brief Data ingestion, preprocessing, and persistence utilities for Kubernetes anomaly detection.
+
+This module provides utilities for:
+  - Downloading and listing files from S3 buckets.
+  - Saving and loading JSON configuration lists.
+  - Converting raw metric data into wide tabular format for ML.
+  - Normalizing values and performing per-pod z-score scaling.
+  - Preparing time-windowed sequences with metadata for deep learning.
+  - Loading historical and real-time datasets from parquet/CSV.
+  - Saving processed datasets with timestamped filenames.
+  - Running a Typer-based CLI for end-to-end preprocessing.
+
+The functions here form the backbone of the **data engineering pipeline** for the anomaly detection system.
+They are used both by developers (as importable functions) and by DevOps/Data Scientists (via the CLI).
+
+Example:
+    >>> from kcad.kubernetes_anomaly import dataset
+    >>> df = dataset.load_file_by_type("parquet", "/data/raw")
+    >>> df_wide = dataset.convert_to_wide(df, ["timestamp", "pod", "namespace"])
+    >>> dataset.save_dataset(df_wide, "interm-dataset", "/data/interim")
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_ac91982084894800cfda52bff7abb8865}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!convert\_to\_wide@{convert\_to\_wide}}
+\index{convert\_to\_wide@{convert\_to\_wide}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{convert\_to\_wide()}{convert\_to\_wide()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_ac91982084894800cfda52bff7abb8865} 
+ pd.\+Data\+Frame kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+convert\+\_\+to\+\_\+wide (\begin{DoxyParamCaption}\item[{pd.\+Data\+Frame}]{df\+\_\+all}{, }\item[{list\mbox{[}str\mbox{]}}]{label\+\_\+cols}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Convert a long-format metrics dataframe into wide format.
+
+Steps:
+    1. Pivot metric values wide by `metric_key`.
+    2. Deduplicate and merge labels back.
+    3. Sort rows by timestamp.
+
+Args:
+    df_all (pd.DataFrame): Input long-format dataframe with 'metric_key' and 'value'.
+    label_cols (list[str]): Label columns to preserve (e.g., ["timestamp", "pod", "namespace"]).
+
+Returns:
+    pd.DataFrame: Wide-format dataframe.
+
+Example:
+    >>> df_wide = convert_to_wide(df, ["timestamp", "pod"])
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1dataset_ac91982084894800cfda52bff7abb8865_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a3b571a773ff89ba5e8ebaca13217c298}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!down\_s3\_bucket@{down\_s3\_bucket}}
+\index{down\_s3\_bucket@{down\_s3\_bucket}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{down\_s3\_bucket()}{down\_s3\_bucket()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a3b571a773ff89ba5e8ebaca13217c298} 
+ None kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+down\+\_\+s3\+\_\+bucket (\begin{DoxyParamCaption}\item[{str}]{bucket}{, }\item[{list\mbox{[}str\mbox{]}}]{keys}{, }\item[{Path }]{raw\+\_\+data\+\_\+dir}{ = {\ttfamily EXTERNAL\+\_\+DATA\+\_\+DIR}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Download a list of S3 object keys into the specified local directory.
+
+Args:
+    bucket (str): Name of the S3 bucket.
+    keys (list[str]): List of object keys (paths inside the bucket).
+    raw_data_dir (Path): Destination directory for downloads.
+
+Raises:
+    RuntimeError: If a download fails due to AWS errors.
+
+Example:
+    >>> down_s3_bucket("my-bucket", ["raw/data1.parquet", "raw/data2.parquet"])
+\end{DoxyVerb}
+ \Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_afde05561af0795f852ba20fbf95158df}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!generate\_windows\_with\_meta@{generate\_windows\_with\_meta}}
+\index{generate\_windows\_with\_meta@{generate\_windows\_with\_meta}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{generate\_windows\_with\_meta()}{generate\_windows\_with\_meta()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_afde05561af0795f852ba20fbf95158df} 
+kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+generate\+\_\+windows\+\_\+with\+\_\+meta (\begin{DoxyParamCaption}\item[{pd.\+Data\+Frame}]{df}{, }\item[{list\mbox{[}str\mbox{]}}]{features}{, }\item[{int}]{seq\+\_\+len}{, }\item[{int }]{stride}{ = {\ttfamily 1}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Generate sliding windows of sequential data with metadata.
+
+Args:
+    df (pd.DataFrame): Input dataframe with 'pod' and feature columns.
+    features (list[str]): Features to extract into windows.
+    seq_len (int): Sequence length.
+    stride (int): Step size between windows.
+
+Returns:
+    Tuple[np.ndarray, list[dict]]:
+        - Windows as shape (n, seq_len, num_features).
+        - Metadata per window: pod ID, start/end time, per-timestep timestamps.
+
+Example Metadata:
+    {
+        "pod": "myservice",
+        "start_time": "2025-08-01T10:00:00Z",
+        "end_time": "2025-08-01T10:04:00Z",
+        "timestamps": [...]
+    }
+\end{DoxyVerb}
+ \Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_af87b090ad239c9b7471897c109f7b9cd}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!get\_base\_pod\_name@{get\_base\_pod\_name}}
+\index{get\_base\_pod\_name@{get\_base\_pod\_name}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{get\_base\_pod\_name()}{get\_base\_pod\_name()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_af87b090ad239c9b7471897c109f7b9cd} 
+ str kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+get\+\_\+base\+\_\+pod\+\_\+name (\begin{DoxyParamCaption}\item[{str}]{pod\+\_\+id}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Strip Kubernetes pod ID suffixes to get the base service name.
+
+Logic:
+    - If the 3rd-from-last part looks like 'v[0-9]+', remove last 3 parts.
+    - Else remove last 2 parts.
+
+Args:
+    pod_id (str): Full pod identifier.
+
+Returns:
+    str: Base pod name.
+
+Example:
+    >>> get_base_pod_name("myservice-v1-7f9c7db8f9-xkpqt")
+    "myservice"
+\end{DoxyVerb}
+ \Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a9f2af819bcd753d3b8cc4dd58c4a7e65}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!list\_s3\_keys@{list\_s3\_keys}}
+\index{list\_s3\_keys@{list\_s3\_keys}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{list\_s3\_keys()}{list\_s3\_keys()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a9f2af819bcd753d3b8cc4dd58c4a7e65} 
+ List\mbox{[}str\mbox{]} kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+list\+\_\+s3\+\_\+keys (\begin{DoxyParamCaption}\item[{str}]{bucket}{, }\item[{str}]{prefix}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}List all object keys under a given S3 prefix.
+
+Args:
+    bucket (str): Name of the S3 bucket.
+    prefix (str): Prefix path inside the bucket.
+
+Returns:
+    List[str]: List of object keys.
+
+Example:
+    >>> list_s3_keys("my-bucket", "raw/")
+    ["raw/file1.parquet", "raw/file2.parquet"]
+\end{DoxyVerb}
+ \Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_ad00c65155034002cf0420fd720f8a11d}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!load\_dataset\_by\_type@{load\_dataset\_by\_type}}
+\index{load\_dataset\_by\_type@{load\_dataset\_by\_type}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{load\_dataset\_by\_type()}{load\_dataset\_by\_type()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_ad00c65155034002cf0420fd720f8a11d} 
+kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+load\+\_\+dataset\+\_\+by\+\_\+type (\begin{DoxyParamCaption}\item[{str}]{type}{, }\item[{str}]{file\+\_\+dir}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Load the latest dataset of a given type.
+
+Args:
+    type (str): File type ('csv' only).
+    file_dir (str): Directory path.
+
+Returns:
+    pd.DataFrame: Loaded dataframe.
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1dataset_ad00c65155034002cf0420fd720f8a11d_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a82b127eb16f81edd0a659d58c60028e2}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!load\_file\_by\_type@{load\_file\_by\_type}}
+\index{load\_file\_by\_type@{load\_file\_by\_type}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{load\_file\_by\_type()}{load\_file\_by\_type()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a82b127eb16f81edd0a659d58c60028e2} 
+ pd.\+Data\+Frame kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+load\+\_\+file\+\_\+by\+\_\+type (\begin{DoxyParamCaption}\item[{str }]{file\+\_\+type}{, }\item[{str}]{file\+\_\+dir}{, }\item[{int }]{recent\+\_\+hours}{ = {\ttfamily HISTORICAL\+\_\+HOURS}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Load recent historical files into a single dataframe.
+
+Args:
+    file_type (str): File extension.
+    file_dir (str): Directory to read.
+    recent_hours (int): Time window for filtering.
+
+Returns:
+    pd.DataFrame: Concatenated and sorted dataset.
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a82b127eb16f81edd0a659d58c60028e2_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a82b127eb16f81edd0a659d58c60028e2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_ac9312142f875186249aa5c7d3bc987c8}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!load\_files\_by\_type\_realtime@{load\_files\_by\_type\_realtime}}
+\index{load\_files\_by\_type\_realtime@{load\_files\_by\_type\_realtime}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{load\_files\_by\_type\_realtime()}{load\_files\_by\_type\_realtime()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_ac9312142f875186249aa5c7d3bc987c8} 
+kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+load\+\_\+files\+\_\+by\+\_\+type\+\_\+realtime (\begin{DoxyParamCaption}\item[{str }]{file\+\_\+type}{, }\item[{str}]{file\+\_\+dir}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Load multiple real-time data files of a given type into dataframes.
+
+Args:
+    file_type (str): File extension.
+    file_dir (str): Directory path.
+
+Returns:
+    tuple[list[pd.DataFrame], list[str]]: Dataframes + file timestamps.
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1dataset_ac9312142f875186249aa5c7d3bc987c8_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_add6ea1c584e4b61cd8536b8654c593be}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!load\_historical\_data@{load\_historical\_data}}
+\index{load\_historical\_data@{load\_historical\_data}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{load\_historical\_data()}{load\_historical\_data()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_add6ea1c584e4b61cd8536b8654c593be} 
+ list\mbox{[}str\mbox{]} kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+load\+\_\+historical\+\_\+data (\begin{DoxyParamCaption}\item[{str }]{file\+\_\+type}{, }\item[{str }]{file\+\_\+dir}{ = {\ttfamily None}, }\item[{int }]{historical\+\_\+hours}{ = {\ttfamily HISTORICAL\+\_\+HOURS}, }\item[{List\mbox{[}str\mbox{]} }]{all\+\_\+parquet\+\_\+files}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Load historical files of a given type (e.g., parquet).
+
+Args:
+    file_type (str): File extension (e.g., 'parquet').
+    file_dir (str): Directory to search.
+    historical_hours (int): Number of hours of history to include.
+    all_parquet_files (List[str]): Optional pre-supplied file list.
+
+Returns:
+    list[str]: List of filenames meeting criteria.
+
+Raises:
+    EmptyDirectoryError: If no files exist.
+    ValueError: If requested hours exceed available span.
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1dataset_add6ea1c584e4b61cd8536b8654c593be_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a60f4ee1435546c6e77e5cdafc7c1d4e2}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!load\_latest\_file@{load\_latest\_file}}
+\index{load\_latest\_file@{load\_latest\_file}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{load\_latest\_file()}{load\_latest\_file()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a60f4ee1435546c6e77e5cdafc7c1d4e2} 
+ str kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+load\+\_\+latest\+\_\+file (\begin{DoxyParamCaption}\item[{str }]{type}{, }\item[{str}]{file\+\_\+dir}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Get the most recent file of a given type in a directory.
+
+Args:
+    type (str): File extension (only 'csv' supported).
+    file_dir (str): Directory path.
+
+Returns:
+    str: Latest filename.
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a60f4ee1435546c6e77e5cdafc7c1d4e2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a3a7238954838a67b1979dd42998a1c0b}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!load\_list\_from\_json@{load\_list\_from\_json}}
+\index{load\_list\_from\_json@{load\_list\_from\_json}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{load\_list\_from\_json()}{load\_list\_from\_json()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a3a7238954838a67b1979dd42998a1c0b} 
+ List\mbox{[}Any\mbox{]} kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+load\+\_\+list\+\_\+from\+\_\+json (\begin{DoxyParamCaption}\item[{Union\mbox{[}str, Path\mbox{]}}]{filepath}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Load a list from a JSON file.
+
+Args:
+    filepath (Union[str, Path]): Path to the JSON file.
+
+Returns:
+    List[Any]: Parsed list content.
+
+Raises:
+    FileNotFoundError: If file does not exist.
+    JSONLoaderError: If the JSON is invalid.
+    ValueError: If the JSON root is not a list.
+
+Example JSON:
+    ["cpu_usage", "memory_usage", "disk_io"]
+\end{DoxyVerb}
+ \Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a3dd503767bfba5ab83e0dc4714361e15}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!load\_node\_metrics\_praquet@{load\_node\_metrics\_praquet}}
+\index{load\_node\_metrics\_praquet@{load\_node\_metrics\_praquet}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{load\_node\_metrics\_praquet()}{load\_node\_metrics\_praquet()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a3dd503767bfba5ab83e0dc4714361e15} 
+pd.\+Data\+Frame kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+load\+\_\+node\+\_\+metrics\+\_\+praquet (\begin{DoxyParamCaption}\item[{str}]{file\+\_\+path}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Load a parquet file of node metrics into a dataframe.
+
+Args:
+    file_path (str): Path to parquet file.
+
+Returns:
+    pd.DataFrame: Parsed dataframe with 'timestamp', 'value', 'pod'.
+
+Raises:
+    Exception: If parsing fails.
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a3dd503767bfba5ab83e0dc4714361e15_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a20be9288a7a6aebded65096f14784833}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!load\_realtime\_data@{load\_realtime\_data}}
+\index{load\_realtime\_data@{load\_realtime\_data}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{load\_realtime\_data()}{load\_realtime\_data()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a20be9288a7a6aebded65096f14784833} 
+kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+load\+\_\+realtime\+\_\+data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a1c6f38d4f5620336f061654b3d9c4fd9}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!main@{main}}
+\index{main@{main}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a1c6f38d4f5620336f061654b3d9c4fd9} 
+kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+main (\begin{DoxyParamCaption}\item[{Path }]{raw\+\_\+data\+\_\+dir}{ = {\ttfamily EXTERNAL\+\_\+DATA\+\_\+DIR}, }\item[{Path }]{interm\+\_\+data\+\_\+dir}{ = {\ttfamily INTERIM\+\_\+DATA\+\_\+DIR}}\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a1c6f38d4f5620336f061654b3d9c4fd9_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a6d01587d517d4d77190fd2c69e5e5965}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!normalize\_value@{normalize\_value}}
+\index{normalize\_value@{normalize\_value}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{normalize\_value()}{normalize\_value()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a6d01587d517d4d77190fd2c69e5e5965} 
+pd.\+Data\+Frame kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+normalize\+\_\+value (\begin{DoxyParamCaption}\item[{pd.\+Data\+Frame}]{df}{, }\item[{Literal\mbox{[}\textquotesingle{}zscore\textquotesingle{}, \textquotesingle{}minmax\textquotesingle{}\mbox{]} }]{method}{ = {\ttfamily =~\textquotesingle{}zscore\textquotesingle{}}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Normalize the 'value' column of a dataframe.
+
+Args:
+    df (pd.DataFrame): Input dataframe with column 'value'.
+    method (str): Normalization method: 'zscore' (default) or 'minmax'.
+
+Returns:
+    pd.DataFrame: Dataframe with normalized values.
+
+Example:
+    >>> df = normalize_value(df, method="minmax")
+\end{DoxyVerb}
+ \Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a84a4cd613add59fa171d95212af6ed09}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!per\_pod\_zscore\_normalization@{per\_pod\_zscore\_normalization}}
+\index{per\_pod\_zscore\_normalization@{per\_pod\_zscore\_normalization}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{per\_pod\_zscore\_normalization()}{per\_pod\_zscore\_normalization()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a84a4cd613add59fa171d95212af6ed09} 
+ pd.\+Data\+Frame kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+per\+\_\+pod\+\_\+zscore\+\_\+normalization (\begin{DoxyParamCaption}\item[{pd.\+Data\+Frame}]{df}{, }\item[{list\mbox{[}str\mbox{]}}]{features}{, }\item[{int }]{ddof}{ = {\ttfamily 0}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Apply per-pod z-score normalization to selected features.
+
+Notes:
+    - Each pod is normalized independently.
+    - Zero or NaN std is treated as 1 to avoid division errors.
+
+Args:
+    df (pd.DataFrame): Input dataframe with a 'pod' column.
+    features (list[str]): Features to normalize.
+    ddof (int): Delta degrees of freedom for std (default=0).
+
+Returns:
+    pd.DataFrame: Normalized dataframe.
+\end{DoxyVerb}
+ \Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a71e72ab2fdae37710e9e051d4eebe01f}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!save\_dataset@{save\_dataset}}
+\index{save\_dataset@{save\_dataset}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{save\_dataset()}{save\_dataset()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a71e72ab2fdae37710e9e051d4eebe01f} 
+kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+save\+\_\+dataset (\begin{DoxyParamCaption}\item[{pd.\+Data\+Frame}]{df}{, }\item[{str}]{file\+\_\+name}{, }\item[{str}]{file\+\_\+dir}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Save dataframe as CSV with timestamped filename.
+
+Args:
+    df (pd.DataFrame): Dataset to save.
+    file_name (str): Base name.
+    file_dir (str): Target directory.
+
+Returns:
+    str: Full file path of saved dataset.
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a71e72ab2fdae37710e9e051d4eebe01f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_acfba384bcf67e5d1a0c26595ed051d65}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!save\_dataset\_realtime@{save\_dataset\_realtime}}
+\index{save\_dataset\_realtime@{save\_dataset\_realtime}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{save\_dataset\_realtime()}{save\_dataset\_realtime()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_acfba384bcf67e5d1a0c26595ed051d65} 
+kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+save\+\_\+dataset\+\_\+realtime (\begin{DoxyParamCaption}\item[{pd.\+Data\+Frame}]{df}{, }\item[{str}]{file\+\_\+name}{, }\item[{}]{timestamp}{, }\item[{str}]{file\+\_\+dir}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Save dataframe as CSV with timestamped filename.
+
+Args:
+    df (pd.DataFrame): Dataset to save.
+    file_name (str): Base name.
+    file_dir (str): Target directory.
+
+Returns:
+    str: Full file path of saved dataset.
+\end{DoxyVerb}
+ \Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a6833a3f89a7361971dcd57c72534065a}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!save\_list\_as\_json@{save\_list\_as\_json}}
+\index{save\_list\_as\_json@{save\_list\_as\_json}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{save\_list\_as\_json()}{save\_list\_as\_json()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a6833a3f89a7361971dcd57c72534065a} 
+ None kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+save\+\_\+list\+\_\+as\+\_\+json (\begin{DoxyParamCaption}\item[{str }]{name}{, }\item[{List\mbox{[}Any\mbox{]}}]{data}{, }\item[{str }]{file\+\_\+dir}{ = {\ttfamily FEATURES\+\_\+LIST}, }\item[{int }]{indent}{ = {\ttfamily 2}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Save a Python list as a JSON file under the given name.
+
+Args:
+    name (str): Base filename (without extension).
+    data (List[Any]): List of data to persist.
+    file_dir (str): Directory path for saving.
+    indent (int): JSON indentation.
+
+Example:
+    >>> save_list_as_json("selected_features", ["cpu", "memory"])
+    # Creates configs/selected_features.json
+\end{DoxyVerb}
+ \Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a994bbc178338e18ebd168cc27e0d1486}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!score\_windows@{score\_windows}}
+\index{score\_windows@{score\_windows}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{score\_windows()}{score\_windows()}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a994bbc178338e18ebd168cc27e0d1486} 
+kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+score\+\_\+windows (\begin{DoxyParamCaption}\item[{np.\+ndarray}]{windows}{, }\item[{torch.\+nn.\+Module}]{model}{, }\item[{torch.\+device}]{device}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Compute anomaly scores for time windows using a VAE model.
+
+The score = reconstruction error + KL divergence.
+
+Args:
+    windows (np.ndarray): Input time windows (N, seq_len, features).
+    model (torch.nn.Module): Trained LSTMVAE model.
+    device (torch.device): Torch device.
+
+Returns:
+    np.ndarray: Anomaly scores per window.
+\end{DoxyVerb}
+ 
+
+\label{doc-var-members}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a57e3a2be87382155213e06f99ee68351}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!app@{app}}
+\index{app@{app}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{app}{app}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a57e3a2be87382155213e06f99ee68351} 
+kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+app = typer.\+Typer()}
+
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a63a14d11a1baaa552c4a277641ef21f5}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!handler@{handler}}
+\index{handler@{handler}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{handler}{handler}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a63a14d11a1baaa552c4a277641ef21f5} 
+kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+handler = logging.\+Stream\+Handler()}
+
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a902e226c952bf8b582ebf2aa0f1562ee}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!logger@{logger}}
+\index{logger@{logger}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{logger}{logger}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_a902e226c952bf8b582ebf2aa0f1562ee} 
+kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+logger = logging.\+get\+Logger(\+\_\+\+\_\+name\+\_\+\+\_\+)}
+
+\Hypertarget{namespacekcad_1_1kubernetes__anomaly_1_1dataset_ad3a6814fe30a7fe37af5b4044e7d00b2}\index{kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}!propagate@{propagate}}
+\index{propagate@{propagate}!kcad.kubernetes\_anomaly.dataset@{kcad.kubernetes\_anomaly.dataset}}
+\doxysubsubsection{\texorpdfstring{propagate}{propagate}}
+{\footnotesize\ttfamily \label{namespacekcad_1_1kubernetes__anomaly_1_1dataset_ad3a6814fe30a7fe37af5b4044e7d00b2} 
+kcad.\+kubernetes\+\_\+anomaly.\+dataset.\+propagate}
+

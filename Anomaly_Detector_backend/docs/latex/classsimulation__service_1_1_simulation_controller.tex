@@ -1,0 +1,468 @@
+\doxysection{simulation\+\_\+service.\+Simulation\+Controller Class Reference}
+\hypertarget{classsimulation__service_1_1_simulation_controller}{}\label{classsimulation__service_1_1_simulation_controller}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_a177a084ee36daaa06a5b39ef15faba8a}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self)
+\item 
+bool \mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_a6e6de1cdf2b37fa8fac513c0e3094aed}{is\+\_\+running}} (self)
+\item 
+bool \mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_aa037ae1ac2fd6b3c3dfa9a089729ae7f}{start}} (self, str bucket, str prefix, int last\+\_\+hours)
+\item 
+bool \mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_a8ebc0621a8be16b997d22189bdaf0390}{stop}} (self)
+\item 
+dict\mbox{[}str, bool\mbox{]} \mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_aed4e0d53eb5b57eda1e57a987409527f}{status}} (self)
+\item 
+\mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_adafd73809b2ba99d44c400d4318bec98}{run\+\_\+dl\+\_\+batch}} (self, pd.\+Data\+Frame df, list\mbox{[}str\mbox{]} feature\+\_\+cols)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+str \mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_a570b49c9600251eee7e6782ca3a9a52e}{model\+\_\+name}} = "{}LSTMVAE"{}
+\item 
+\mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_a489fca5c7b3986aab7aff9e7bfb732fc}{seq\+\_\+len}} = None
+\item 
+\mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_a387db108b37b61e150e68ae5a2bbb4ab}{stride}} = None
+\item 
+\mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_adeeabeab553c57a30deb327e3f7426c0}{baseline\+\_\+means}} = None
+\item 
+\mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_a1cefa51d502dbf3c9e8d0c3fc55fc7b0}{baseline\+\_\+stds}} = None
+\item 
+\mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_a396901a17f907c691842e3017b889701}{threshold\+\_\+95}} = None
+\item 
+\mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_ac441ca15cbc3e45487e4474f1aa60e55}{dl\+\_\+model}} = None
+\item 
+\mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_a727478640bbe0e716ee203867fa852b3}{device}} = None
+\item 
+str\texorpdfstring{$\vert$}{|}None \mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_a2636c6996228301bcb8ac4fba6781452}{data\+\_\+start}} = None
+\item 
+str\texorpdfstring{$\vert$}{|}None \mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_ae05319b384b4e026dad74ea9e94b51f5}{data\+\_\+end}} = None
+\item 
+\mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_a706206fb4410ca3339954133a149a2d6}{dl\+\_\+params}} = dlp
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_aa3d516909e3ef911e218b5409a443cd8}{\+\_\+run}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_aeb7fbcb11ae28d310072921895ed815e}{\+\_\+thread}} = None
+\item 
+\mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_a694e7220555fe9998f062323bd7fa528}{\+\_\+stop\+\_\+event}} = threading.\+Event()
+\item 
+list \mbox{\hyperlink{classsimulation__service_1_1_simulation_controller_a08f4f6fbeca328fa2f25d0b4c5666e49}{\+\_\+files}} = \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Controller for managing the simulation of streaming metric data from storage
+(e.g., S3). Provides methods to start, stop, and monitor simulation runs.
+
+The controller coordinates downloading metrics in batches, replaying them
+with proper timing, and feeding them into the data pipeline for anomaly
+detection and feature extraction.
+\end{DoxyVerb}
+ 
+
+\label{doc-constructors}
+\Hypertarget{classsimulation__service_1_1_simulation_controller_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classsimulation__service_1_1_simulation_controller_a177a084ee36daaa06a5b39ef15faba8a}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_a177a084ee36daaa06a5b39ef15faba8a} 
+simulation\+\_\+service.\+Simulation\+Controller.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Initialize the SimulationController.
+
+This constructor sets up thread control and placeholders used to manage the
+simulation lifecycle and to lazily load the deep-learning model and
+baseline statistics.  The object is intentionally lightweight — it does not
+start any threads until `start()` is called.
+
+Attributes created / used (high level)
+    _thread (Optional[threading.Thread]): Background worker thread for the simulation.
+    _stop_event (threading.Event): Event used to request the worker to stop.
+    model_name (str): Name of the model to use (default "LSTMVAE").
+    _files (list[Path]): List of data files to stream (set by start()).
+    seq_len, stride (int|None): DL sliding window hyperparams (loaded from best_params.yaml).
+    baseline_means, baseline_stds (dict): Baseline stats loaded from baseline.yaml in start().
+    threshold_95 (float): Anomaly threshold read from baseline.yaml.
+    dl_model (torch.nn.Module|None): Lazy-loaded DL model instance (LSTMVAE).
+    device (torch.device|None): Device used for DL scoring (usually CPU).
+    data_start, data_end (str|None): ISO timestamps describing the available data span.
+
+Notes:
+    - No I/O (downloads or file reads) happen in __init__ — those occur in start().
+    - Keep the constructor fast and side-effect free so the controller can be
+    created in import-time code or tests without blocking.
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{classsimulation__service_1_1_simulation_controller_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classsimulation__service_1_1_simulation_controller_aa3d516909e3ef911e218b5409a443cd8}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!\_run@{\_run}}
+\index{\_run@{\_run}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{\_run()}{\_run()}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_aa3d516909e3ef911e218b5409a443cd8} 
+simulation\+\_\+service.\+Simulation\+Controller.\+\_\+run (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Internal worker loop executed in the background thread.
+
+Behavior:
+- Reads the list `self._files` prepared in `start()` and, for the current
+    implementation, processes only the latest file (files[-1]) as the source
+    of metrics to simulate.
+- Performs feature engineering via `engineer_feature(...)`.
+- Loads the feature list from `FEATURES_LIST/feature_list.json`.
+- If `self.model_name` is a deep-learning model (e.g., in DL_MODELS), calls
+    `self.run_dl_batch(fe_df, feature_cols)` to process windows in batch.
+- Otherwise (ML path) it iterates rows and calls `infer_record(transformed)` for each row.
+- Periodically checks `self._stop_event` and exits the loop when set.
+
+Notes:
+- This method runs in a background thread and should not be called directly.
+- The implementation uses small sleeps and cooperative checks so that stop()
+    can interrupt the worker in a timely manner.
+- Any exception raised in the worker should be handled/logged at the call site;
+    unhandled exceptions will terminate the thread.
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classsimulation__service_1_1_simulation_controller_aa3d516909e3ef911e218b5409a443cd8_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classsimulation__service_1_1_simulation_controller_a6e6de1cdf2b37fa8fac513c0e3094aed}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!is\_running@{is\_running}}
+\index{is\_running@{is\_running}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{is\_running()}{is\_running()}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_a6e6de1cdf2b37fa8fac513c0e3094aed} 
+ bool simulation\+\_\+service.\+Simulation\+Controller.\+is\+\_\+running (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Return whether the simulation worker thread is currently alive.
+
+Returns:
+    bool: True if a background worker thread exists and is alive, False otherwise.
+
+Example:
+    >>> controller.is_running()
+    False
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classsimulation__service_1_1_simulation_controller_a6e6de1cdf2b37fa8fac513c0e3094aed_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classsimulation__service_1_1_simulation_controller_adafd73809b2ba99d44c400d4318bec98}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!run\_dl\_batch@{run\_dl\_batch}}
+\index{run\_dl\_batch@{run\_dl\_batch}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{run\_dl\_batch()}{run\_dl\_batch()}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_adafd73809b2ba99d44c400d4318bec98} 
+simulation\+\_\+service.\+Simulation\+Controller.\+run\+\_\+dl\+\_\+batch (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{pd.\+Data\+Frame}]{df}{, }\item[{list\mbox{[}str\mbox{]}}]{feature\+\_\+cols}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Process a DataFrame batch with the deep-learning model and record window-level results.
+
+This method implements the DL (LSTM-VAE) batch processing pipeline used by the
+simulation controller. It expects `df` to contain raw metric rows (timestamps,
+pod id, numeric metric columns) and `feature_cols` to list the columns to
+use as features in the exact order the DL model was trained on.
+
+High-level steps:
+1. Attach `base_pod` (service name) and z-score normalize each feature
+    per base_pod using precomputed `self.baseline_means` / `self.baseline_stds`.
+2. Keep a raw copy (`df_raw`) for later raw-space diagnostics.
+3. Generate overlapping sliding windows + metadata for BOTH normalized and raw data
+    using `generate_windows_with_meta(...)` with `seq_len=self.seq_len`.
+4. Lazy-load the trained LSTMVAE weights on first use.
+5. Score each window with `score_windows(...)`.
+6. For each window:
+    - Append the window score to the PodState.window_scores.
+    - Compute per-feature reconstruction MSE and accumulate into PodState.feature_error_sums.
+    - Flag as anomaly if `score > self.threshold_95`.
+    - For anomalies compute deterministic recon (`reconstruct_sequence`) to produce:
+        * residuals (z-space), per-feature p95(|residual|), sign sums, and peak info.
+    - Build a JSON-friendly window record (id, pod, start, end, score, is_anomaly,
+        features_order, norm, raw, x_hat, residual, metrics) and append it to
+        `state.windows_all`. Increment `state._next_window_id`.
+
+Arguments:
+    df (pd.DataFrame): Raw rows (must include 'pod' and feature_cols; 'timestamp' recommended).
+    feature_cols (list[str]): Ordered list of feature column names to use.
+
+Returns:
+    None
+
+Side effects / state changes:
+    - Mutates `registry` by creating or updating `PodState` objects.
+    - Appends window records to `state.windows_all`.
+    - Updates `state.window_scores`, `state.feature_error_sums`, `state.anomaly_windows`,
+    `state.anomaly_timestamps`, `state.anomaly_count`, and `state.last_anomaly_timestamp`.
+    - Lazily loads `self.dl_model` and sets it to eval() mode.
+
+Important implementation notes:
+    - Normalization uses `EPS_STD = 1e-3` floor to avoid divide-by-zero.
+    - Per-window p95(|residual|) is clamped by CAP_P95 = 8.0 to keep severity numbers reasonable.
+    - Timestamp formatting is normalized to ISO-8601 ending in 'Z' for UI compatibility.
+    - The function does not return the window records (they are stored in-memory).
+
+Example (conceptual) input:
+    # df (rows)
+    [
+    {
+        "timestamp": "2025-08-30T12:00:00Z",
+        "pod": "service-a-12345",
+        "pod_cpu_usage_cores": 0.23,
+        "pod_memory_usage_bytes": 12345678,
+        "pod_network_receive_bytes_per_sec": 1024.0,
+        ...
+    },
+    ...
+    ]
+    feature_cols = ["pod_cpu_usage_cores", "pod_memory_usage_bytes", "pod_network_receive_bytes_per_sec"]
+
+Example (post-conditions) snippet of one appended record in registry:
+    {
+    "id": 17,
+    "pod": "service-a",
+    "start": "2025-08-30T11:55:00Z",
+    "end": "2025-08-30T12:00:00Z",
+    "score": 12.345,
+    "is_anomaly": True,
+    "features_order": [...],
+    "norm": [[...], ...],    # normalized window values (z-space)
+    "raw": [[...], ...],     # raw magnitudes
+    "x_hat": [[...], ...],   # reconstruction (if anomalous)
+    "residual": [[...], ...],# residuals (if anomalous)
+    "metrics": {
+        "p95_abs_z": {"pod_cpu_usage_cores": 2.1, ...},
+        "sign_sum": {"pod_cpu_usage_cores": 5, ...},
+        "peak": { "feature": "pod_cpu_usage_cores", "timestamp": "...Z", "z": 2.1, ...}
+    }
+    }
+
+Raises:
+    - Propagates exceptions from model loading or scoring (torch/IO errors).
+    - No explicit return value; callers should rely on in-memory `registry` updates.
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classsimulation__service_1_1_simulation_controller_adafd73809b2ba99d44c400d4318bec98_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classsimulation__service_1_1_simulation_controller_aa037ae1ac2fd6b3c3dfa9a089729ae7f}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!start@{start}}
+\index{start@{start}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{start()}{start()}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_aa037ae1ac2fd6b3c3dfa9a089729ae7f} 
+ bool simulation\+\_\+service.\+Simulation\+Controller.\+start (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{str}]{bucket}{, }\item[{str}]{prefix}{, }\item[{int}]{last\+\_\+hours}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Start a new simulation run (non-blocking).
+
+This method performs the setup required to replay historical metrics:
+1. Clears any existing in-memory registry state.
+2. Prepares processed real-time CSVs (calls prepare_data_realtime()).
+3. Collects the set of CSV files to stream and records the data span.
+4. Loads baseline statistics (baseline.yaml) and the DL hyperparameters (best_params.yaml).
+5. Spawns a background thread that runs `_run()`.
+
+Behavior:
+- If a simulation is already running, this returns False (no-op).
+- If required configuration files are missing (e.g. baseline.yaml), a
+    FileNotFoundError is raised.
+
+Arguments:
+    bucket (str): S3 bucket name (present for compatibility with API; not always used).
+    prefix (str): Prefix under which metrics are stored (present for API).
+    last_hours (int): Number of recent hours to prepare/consider.
+
+Returns:
+    bool: True if the simulation was started, False if a simulation was already running.
+
+Raises:
+    FileNotFoundError: If baseline.yaml cannot be found in FEATURES_LIST.
+    Exception: Any unexpected error during startup (propagated).
+
+Example usage:
+    Request payload (HTTP example):
+    {
+    "bucket": "my-metrics-bucket",
+    "prefix": "clusters/prod/metrics",
+    "last_hours": 48
+    }
+
+    Python:
+    >>> started = sim_controller.start("my-metrics-bucket", "clusters/prod/metrics", 48)
+    >>> if started:
+    ...     print("simulation started")
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classsimulation__service_1_1_simulation_controller_aa037ae1ac2fd6b3c3dfa9a089729ae7f_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classsimulation__service_1_1_simulation_controller_aed4e0d53eb5b57eda1e57a987409527f}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!status@{status}}
+\index{status@{status}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{status()}{status()}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_aed4e0d53eb5b57eda1e57a987409527f} 
+ dict\mbox{[}str, bool\mbox{]} simulation\+\_\+service.\+Simulation\+Controller.\+status (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Get the current simulation status.
+
+Returns a dictionary containing whether the simulation is running.
+
+Returns:
+    dict: Status information.
+
+    Example response:
+        {
+            "running": True
+        }
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classsimulation__service_1_1_simulation_controller_aed4e0d53eb5b57eda1e57a987409527f_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classsimulation__service_1_1_simulation_controller_a8ebc0621a8be16b997d22189bdaf0390}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!stop@{stop}}
+\index{stop@{stop}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{stop()}{stop()}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_a8ebc0621a8be16b997d22189bdaf0390} 
+ bool simulation\+\_\+service.\+Simulation\+Controller.\+stop (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Stop the running simulation and wait for the worker thread to finish.
+
+Behavior:
+- If a simulation is running: set the stop event and join the thread,
+    allowing it to clean up and exit. Returns True on success.
+- If no simulation is running: returns False.
+
+Returns:
+    bool: True if a running simulation was signalled to stop (and join completed),
+        False if there was no active simulation.
+
+Notes:
+    - Stopping is cooperative: the worker thread checks `_stop_event` and
+    will exit at the next safe point. The join() call waits for that exit.
+    - This method may block briefly while the worker finishes its current work.
+
+Example:
+    >>> sim_controller.stop()
+    True
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classsimulation__service_1_1_simulation_controller_a8ebc0621a8be16b997d22189bdaf0390_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-variable-members}
+\Hypertarget{classsimulation__service_1_1_simulation_controller_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classsimulation__service_1_1_simulation_controller_a08f4f6fbeca328fa2f25d0b4c5666e49}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!\_files@{\_files}}
+\index{\_files@{\_files}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{\_files}{\_files}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_a08f4f6fbeca328fa2f25d0b4c5666e49} 
+list simulation\+\_\+service.\+Simulation\+Controller.\+\_\+files = \mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{classsimulation__service_1_1_simulation_controller_a694e7220555fe9998f062323bd7fa528}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!\_stop\_event@{\_stop\_event}}
+\index{\_stop\_event@{\_stop\_event}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{\_stop\_event}{\_stop\_event}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_a694e7220555fe9998f062323bd7fa528} 
+simulation\+\_\+service.\+Simulation\+Controller.\+\_\+stop\+\_\+event = threading.\+Event()\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{classsimulation__service_1_1_simulation_controller_aeb7fbcb11ae28d310072921895ed815e}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!\_thread@{\_thread}}
+\index{\_thread@{\_thread}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{\_thread}{\_thread}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_aeb7fbcb11ae28d310072921895ed815e} 
+simulation\+\_\+service.\+Simulation\+Controller.\+\_\+thread = None\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{classsimulation__service_1_1_simulation_controller_adeeabeab553c57a30deb327e3f7426c0}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!baseline\_means@{baseline\_means}}
+\index{baseline\_means@{baseline\_means}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{baseline\_means}{baseline\_means}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_adeeabeab553c57a30deb327e3f7426c0} 
+simulation\+\_\+service.\+Simulation\+Controller.\+baseline\+\_\+means = None}
+
+\Hypertarget{classsimulation__service_1_1_simulation_controller_a1cefa51d502dbf3c9e8d0c3fc55fc7b0}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!baseline\_stds@{baseline\_stds}}
+\index{baseline\_stds@{baseline\_stds}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{baseline\_stds}{baseline\_stds}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_a1cefa51d502dbf3c9e8d0c3fc55fc7b0} 
+simulation\+\_\+service.\+Simulation\+Controller.\+baseline\+\_\+stds = None}
+
+\Hypertarget{classsimulation__service_1_1_simulation_controller_ae05319b384b4e026dad74ea9e94b51f5}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!data\_end@{data\_end}}
+\index{data\_end@{data\_end}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{data\_end}{data\_end}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_ae05319b384b4e026dad74ea9e94b51f5} 
+simulation\+\_\+service.\+Simulation\+Controller.\+data\+\_\+end = None}
+
+\Hypertarget{classsimulation__service_1_1_simulation_controller_a2636c6996228301bcb8ac4fba6781452}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!data\_start@{data\_start}}
+\index{data\_start@{data\_start}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{data\_start}{data\_start}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_a2636c6996228301bcb8ac4fba6781452} 
+simulation\+\_\+service.\+Simulation\+Controller.\+data\+\_\+start = None}
+
+\Hypertarget{classsimulation__service_1_1_simulation_controller_a727478640bbe0e716ee203867fa852b3}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!device@{device}}
+\index{device@{device}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{device}{device}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_a727478640bbe0e716ee203867fa852b3} 
+simulation\+\_\+service.\+Simulation\+Controller.\+device = None}
+
+\Hypertarget{classsimulation__service_1_1_simulation_controller_ac441ca15cbc3e45487e4474f1aa60e55}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!dl\_model@{dl\_model}}
+\index{dl\_model@{dl\_model}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{dl\_model}{dl\_model}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_ac441ca15cbc3e45487e4474f1aa60e55} 
+simulation\+\_\+service.\+Simulation\+Controller.\+dl\+\_\+model = None}
+
+\Hypertarget{classsimulation__service_1_1_simulation_controller_a706206fb4410ca3339954133a149a2d6}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!dl\_params@{dl\_params}}
+\index{dl\_params@{dl\_params}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{dl\_params}{dl\_params}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_a706206fb4410ca3339954133a149a2d6} 
+simulation\+\_\+service.\+Simulation\+Controller.\+dl\+\_\+params = dlp}
+
+\Hypertarget{classsimulation__service_1_1_simulation_controller_a570b49c9600251eee7e6782ca3a9a52e}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!model\_name@{model\_name}}
+\index{model\_name@{model\_name}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{model\_name}{model\_name}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_a570b49c9600251eee7e6782ca3a9a52e} 
+str simulation\+\_\+service.\+Simulation\+Controller.\+model\+\_\+name = "{}LSTMVAE"{}}
+
+\Hypertarget{classsimulation__service_1_1_simulation_controller_a489fca5c7b3986aab7aff9e7bfb732fc}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!seq\_len@{seq\_len}}
+\index{seq\_len@{seq\_len}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{seq\_len}{seq\_len}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_a489fca5c7b3986aab7aff9e7bfb732fc} 
+simulation\+\_\+service.\+Simulation\+Controller.\+seq\+\_\+len = None}
+
+\Hypertarget{classsimulation__service_1_1_simulation_controller_a387db108b37b61e150e68ae5a2bbb4ab}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!stride@{stride}}
+\index{stride@{stride}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{stride}{stride}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_a387db108b37b61e150e68ae5a2bbb4ab} 
+simulation\+\_\+service.\+Simulation\+Controller.\+stride = None}
+
+\Hypertarget{classsimulation__service_1_1_simulation_controller_a396901a17f907c691842e3017b889701}\index{simulation\_service.SimulationController@{simulation\_service.SimulationController}!threshold\_95@{threshold\_95}}
+\index{threshold\_95@{threshold\_95}!simulation\_service.SimulationController@{simulation\_service.SimulationController}}
+\doxysubsubsection{\texorpdfstring{threshold\_95}{threshold\_95}}
+{\footnotesize\ttfamily \label{classsimulation__service_1_1_simulation_controller_a396901a17f907c691842e3017b889701} 
+simulation\+\_\+service.\+Simulation\+Controller.\+threshold\+\_\+95 = None}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Anomalyzer\+API/app/services/\mbox{\hyperlink{simulation__service_8py}{simulation\+\_\+service.\+py}}\end{DoxyCompactItemize}

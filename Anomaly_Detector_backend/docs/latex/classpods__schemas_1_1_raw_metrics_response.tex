@@ -1,0 +1,83 @@
+\doxysection{pods\+\_\+schemas.\+Raw\+Metrics\+Response Class Reference}
+\hypertarget{classpods__schemas_1_1_raw_metrics_response}{}\label{classpods__schemas_1_1_raw_metrics_response}\index{pods\_schemas.RawMetricsResponse@{pods\_schemas.RawMetricsResponse}}
+
+
+Inheritance diagram for pods\+\_\+schemas.\+Raw\+Metrics\+Response\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=262pt]{classpods__schemas_1_1_raw_metrics_response__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for pods\+\_\+schemas.\+Raw\+Metrics\+Response\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=262pt]{classpods__schemas_1_1_raw_metrics_response__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+List \mbox{\hyperlink{classpods__schemas_1_1_raw_metrics_response_a448827f03327ace0c322c0cfb92b1d22}{data}} \mbox{[}\mbox{\hyperlink{classpods__schemas_1_1_raw_metrics_point}{Raw\+Metrics\+Point}}\mbox{]}
+\item 
+Optional \mbox{\hyperlink{classpods__schemas_1_1_raw_metrics_response_a1579bd68310a3b7dbb8faaa68b286e03}{normalized}} = False
+\item 
+Optional \mbox{\hyperlink{classpods__schemas_1_1_raw_metrics_response_a7181e60eb15a22ed49321b827e0f6178}{episode\+\_\+bands}} = None
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@brief Schema for raw metric time-series of a pod.
+@param pod_id Unique pod identifier.
+@param start_ts Start timestamp of the returned series.
+@param end_ts End timestamp of the returned series.
+@param data List of RawMetricsPoint items.
+@param normalized Optional flag indicating if data is normalized.
+@param episode_bands Optional list of episode band information.
+\end{DoxyVerb}
+
+
+\begin{DoxyVerb}@brief Schema for baseline statistics of a feature in an episode.
+@param feature Feature name.
+@param hour_of_week Hour of the week for baseline calculation.
+@param median_z Median z-score.
+@param p5_z 5th percentile z-score.
+@param p95_z 95th percentile z-score.
+@param observed_peak_z Observed peak z-score.
+@param obs_mean_z Observed mean z-score.
+@param x_times_over_p95 Times exceeding 95th percentile.
+@param time_above_band_sec Time spent above baseline band in seconds.
+\end{DoxyVerb}
+ 
+
+\label{doc-variable-members}
+\Hypertarget{classpods__schemas_1_1_raw_metrics_response_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classpods__schemas_1_1_raw_metrics_response_a448827f03327ace0c322c0cfb92b1d22}\index{pods\_schemas.RawMetricsResponse@{pods\_schemas.RawMetricsResponse}!data@{data}}
+\index{data@{data}!pods\_schemas.RawMetricsResponse@{pods\_schemas.RawMetricsResponse}}
+\doxysubsubsection{\texorpdfstring{data}{data}}
+{\footnotesize\ttfamily \label{classpods__schemas_1_1_raw_metrics_response_a448827f03327ace0c322c0cfb92b1d22} 
+List pods\+\_\+schemas.\+Raw\+Metrics\+Response.\+data \mbox{[}\mbox{\hyperlink{classpods__schemas_1_1_raw_metrics_point}{Raw\+Metrics\+Point}}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classpods__schemas_1_1_raw_metrics_response_a7181e60eb15a22ed49321b827e0f6178}\index{pods\_schemas.RawMetricsResponse@{pods\_schemas.RawMetricsResponse}!episode\_bands@{episode\_bands}}
+\index{episode\_bands@{episode\_bands}!pods\_schemas.RawMetricsResponse@{pods\_schemas.RawMetricsResponse}}
+\doxysubsubsection{\texorpdfstring{episode\_bands}{episode\_bands}}
+{\footnotesize\ttfamily \label{classpods__schemas_1_1_raw_metrics_response_a7181e60eb15a22ed49321b827e0f6178} 
+Optional pods\+\_\+schemas.\+Raw\+Metrics\+Response.\+episode\+\_\+bands = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classpods__schemas_1_1_raw_metrics_response_a1579bd68310a3b7dbb8faaa68b286e03}\index{pods\_schemas.RawMetricsResponse@{pods\_schemas.RawMetricsResponse}!normalized@{normalized}}
+\index{normalized@{normalized}!pods\_schemas.RawMetricsResponse@{pods\_schemas.RawMetricsResponse}}
+\doxysubsubsection{\texorpdfstring{normalized}{normalized}}
+{\footnotesize\ttfamily \label{classpods__schemas_1_1_raw_metrics_response_a1579bd68310a3b7dbb8faaa68b286e03} 
+Optional pods\+\_\+schemas.\+Raw\+Metrics\+Response.\+normalized = False\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Anomalyzer\+API/app/schemas/\mbox{\hyperlink{pods__schemas_8py}{pods\+\_\+schemas.\+py}}\end{DoxyCompactItemize}

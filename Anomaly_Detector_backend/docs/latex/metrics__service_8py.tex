@@ -1,0 +1,23 @@
+\doxysection{Anomalyzer\+API/app/services/metrics\+\_\+service.py File Reference}
+\hypertarget{metrics__service_8py}{}\label{metrics__service_8py}\index{AnomalyzerAPI/app/services/metrics\_service.py@{AnomalyzerAPI/app/services/metrics\_service.py}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacemetrics__service}{metrics\+\_\+service}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacemetrics__service_a4f258f7d2274dbcdabe9c89b17f3dc24}{metrics\+\_\+service.\+\_\+load\+\_\+baseline}} ()
+\item 
+float \mbox{\hyperlink{namespacemetrics__service_ac2541e92dd6126908ff560d0dcc96292}{metrics\+\_\+service.\+\_\+z\+\_\+norm}} (float value, str base\+\_\+pod, str feature)
+\item 
+Raw\+Metrics\+Response \mbox{\hyperlink{namespacemetrics__service_a5c5646a821f6cf4f90dfb6cf4b22927f}{metrics\+\_\+service.\+get\+\_\+pod\+\_\+raw\+\_\+metrics}} (str pod\+\_\+id, List\mbox{[}str\mbox{]} feature\+\_\+list, Optional\mbox{[}pd.\+Timestamp\mbox{]} start\+\_\+ts, Optional\mbox{[}pd.\+Timestamp\mbox{]} end\+\_\+ts, \texorpdfstring{$\ast$}{*}, bool normalized=False, bool include\+\_\+episodes=False, bool only\+\_\+critical=False)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+str \mbox{\hyperlink{namespacemetrics__service_ac5e0399fe3d5122667adee24599ecff1}{metrics\+\_\+service.\+\_\+\+BASELINE\+\_\+\+PATH}} = Path(FEATURES\+\_\+\+LIST) / "{}baseline.\+yaml"{}
+\item 
+Optional \mbox{\hyperlink{namespacemetrics__service_a01c30dd8eac2d351931b8952391fa7fe}{metrics\+\_\+service.\+\_\+\+BASELINE}} = None
+\end{DoxyCompactItemize}

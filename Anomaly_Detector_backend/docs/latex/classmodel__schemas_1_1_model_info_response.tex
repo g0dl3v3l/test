@@ -1,0 +1,70 @@
+\doxysection{model\+\_\+schemas.\+Model\+Info\+Response Class Reference}
+\hypertarget{classmodel__schemas_1_1_model_info_response}{}\label{classmodel__schemas_1_1_model_info_response}\index{model\_schemas.ModelInfoResponse@{model\_schemas.ModelInfoResponse}}
+
+
+Inheritance diagram for model\+\_\+schemas.\+Model\+Info\+Response\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=257pt]{classmodel__schemas_1_1_model_info_response__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for model\+\_\+schemas.\+Model\+Info\+Response\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=257pt]{classmodel__schemas_1_1_model_info_response__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Dict \mbox{\hyperlink{classmodel__schemas_1_1_model_info_response_a8208727ccbdf0cf8ae3df68b40c8f7f8}{coefficients}} \mbox{[}str, float\mbox{]} \texorpdfstring{$\vert$}{|} None
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@brief Schema for returning model metadata and configuration details.
+
+Represents metadata about the anomaly detection model being served,
+including version, coefficients, and threshold configuration.
+
+@param model_name Name of the model (e.g., "IsolationForest", "AutoEncoder").
+@param version Version identifier of the model (e.g., "v1.2.0").
+@param coefficients Optional dictionary of feature coefficients/weights.
+@param anomaly_threshold_percentile Percentile threshold used for anomaly detection.
+
+### Example Response
+```json
+{
+    "model_name": "IsolationForest",
+    "version": "v1.2.0",
+    "coefficients": {
+        "cpu_usage": 0.45,
+        "memory_usage": 0.30,
+        "disk_io": 0.25
+    },
+    "anomaly_threshold_percentile": 95
+}
+```
+\end{DoxyVerb}
+ 
+
+\label{doc-variable-members}
+\Hypertarget{classmodel__schemas_1_1_model_info_response_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classmodel__schemas_1_1_model_info_response_a8208727ccbdf0cf8ae3df68b40c8f7f8}\index{model\_schemas.ModelInfoResponse@{model\_schemas.ModelInfoResponse}!coefficients@{coefficients}}
+\index{coefficients@{coefficients}!model\_schemas.ModelInfoResponse@{model\_schemas.ModelInfoResponse}}
+\doxysubsubsection{\texorpdfstring{coefficients}{coefficients}}
+{\footnotesize\ttfamily \label{classmodel__schemas_1_1_model_info_response_a8208727ccbdf0cf8ae3df68b40c8f7f8} 
+Dict model\+\_\+schemas.\+Model\+Info\+Response.\+coefficients \mbox{[}str, float\mbox{]} \texorpdfstring{$\vert$}{|} None\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Anomalyzer\+API/app/schemas/\mbox{\hyperlink{model__schemas_8py}{model\+\_\+schemas.\+py}}\end{DoxyCompactItemize}

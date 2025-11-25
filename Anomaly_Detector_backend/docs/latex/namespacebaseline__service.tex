@@ -1,0 +1,218 @@
+\doxysection{baseline\+\_\+service Namespace Reference}
+\hypertarget{namespacebaseline__service}{}\label{namespacebaseline__service}\index{baseline\_service@{baseline\_service}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{namespacebaseline__service_aaf8aaf7c9a2f1ed8fdcfe6bd36a86632}{\+\_\+how\+\_\+index}} (pd.\+Timestamp ts\+\_\+utc)
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespacebaseline__service_a2097bbd16d1771aea3d3a62088034cf5}{load\+\_\+baseline\+\_\+how}} ()
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespacebaseline__service_ade736787db8fa5670c0f757ce626b1d2}{get\+\_\+how\+\_\+band}} (str base\+\_\+pod, str feature, str timestamp\+\_\+utc)
+\item 
+Path \mbox{\hyperlink{namespacebaseline__service_a2cc465b90f77434b151c63cc6c192f25}{compute\+\_\+baseline\+\_\+how\+\_\+from\+\_\+normalized\+\_\+df}} (pd.\+Data\+Frame df\+\_\+norm, Iterable\mbox{[}str\mbox{]} feature\+\_\+cols, str base\+\_\+pod\+\_\+col="{}base\+\_\+pod"{}, str timestamp\+\_\+col="{}timestamp"{}, Path output\+\_\+path=\mbox{\hyperlink{namespacebaseline__service_aaf91d8d2ee7b8563ad92957a95ad833c}{\+\_\+\+BASELINE\+\_\+\+HOW\+\_\+\+PATH}})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+Optional \mbox{\hyperlink{namespacebaseline__service_a6f832fa3b1983cd825227049be244e9b}{\+\_\+\+BASELINE\+\_\+\+HOW\+\_\+\+CACHE}} = None
+\item 
+str \mbox{\hyperlink{namespacebaseline__service_aaf91d8d2ee7b8563ad92957a95ad833c}{\+\_\+\+BASELINE\+\_\+\+HOW\+\_\+\+PATH}} = Path(FEATURES\+\_\+\+LIST) / "{}baseline\+\_\+how.\+json"{}
+\item 
+dict \mbox{\hyperlink{namespacebaseline__service_aee89b559d4555e82040fcf9f53a7c603}{\+\_\+\+DEFAULT\+\_\+\+BAND}} = \{"{}median\+\_\+z"{}\+: 0.\+0, "{}p5\+\_\+z"{}\+: -\/1.\+64, "{}p95\+\_\+z"{}\+: 1.\+64\}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Provides functionality for managing and computing *Hour-of-Week (HoW) baselines* 
+for anomaly detection in Kubernetes pods. A HoW baseline represents the expected 
+distribution of feature values (e.g., CPU usage, memory) across each hour of 
+the week, normalized into z-space. This enables anomaly scoring relative to 
+time-dependent expectations.
+
+Main capabilities:
+- Convert UTC timestamps into HoW indices (`_how_index`).
+- Load a cached baseline file (`baseline_how.json`) if present (`load_baseline_how`).
+- Retrieve baseline bands (median, 5th, 95th percentile) and optional raw mean/std 
+  (`get_how_band`).
+- Optionally compute and persist new baselines offline from normalized data 
+  (`compute_baseline_how_from_normalized_df`).
+
+Typical Use Cases:
+- Data Scientists: Retrieve HoW baselines for anomaly scoring.
+- Developers: Use default z-bands when no baseline exists.
+- DevOps: Precompute baselines from historical data for production inference.
+
+Example JSON schema for a baseline file:
+
+```json
+{
+  "podA": {
+    "cpu_usage": {
+      "0": {"median_z": 0.1, "p5_z": -1.5, "p95_z": 1.7},
+      "1": {"median_z": 0.05, "p5_z": -1.6, "p95_z": 1.6}
+    },
+    "memory_usage": {
+      "0": {"median_z": -0.2, "p5_z": -1.7, "p95_z": 1.5}
+    }
+  }
+}
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespacebaseline__service_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacebaseline__service_aaf8aaf7c9a2f1ed8fdcfe6bd36a86632}\index{baseline\_service@{baseline\_service}!\_how\_index@{\_how\_index}}
+\index{\_how\_index@{\_how\_index}!baseline\_service@{baseline\_service}}
+\doxysubsubsection{\texorpdfstring{\_how\_index()}{\_how\_index()}}
+{\footnotesize\ttfamily \label{namespacebaseline__service_aaf8aaf7c9a2f1ed8fdcfe6bd36a86632} 
+ int baseline\+\_\+service.\+\_\+how\+\_\+index (\begin{DoxyParamCaption}\item[{pd.\+Timestamp}]{ts\+\_\+utc}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Compute the Hour-of-Week (HoW) index from a UTC timestamp.
+
+Monday=0 ... Sunday=6 (pandas default).  
+Index = weekday * 24 + hour ∈ [0, 167]
+
+Args:
+    ts_utc (pd.Timestamp): Input timestamp (UTC or convertible to UTC)
+
+Returns:
+    int: Hour-of-week index (0–167)
+
+Example:
+    >>> _how_index("2025-08-30 10:00:00Z")
+    130
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=336pt]{namespacebaseline__service_aaf8aaf7c9a2f1ed8fdcfe6bd36a86632_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacebaseline__service_a2cc465b90f77434b151c63cc6c192f25}\index{baseline\_service@{baseline\_service}!compute\_baseline\_how\_from\_normalized\_df@{compute\_baseline\_how\_from\_normalized\_df}}
+\index{compute\_baseline\_how\_from\_normalized\_df@{compute\_baseline\_how\_from\_normalized\_df}!baseline\_service@{baseline\_service}}
+\doxysubsubsection{\texorpdfstring{compute\_baseline\_how\_from\_normalized\_df()}{compute\_baseline\_how\_from\_normalized\_df()}}
+{\footnotesize\ttfamily \label{namespacebaseline__service_a2cc465b90f77434b151c63cc6c192f25} 
+ Path baseline\+\_\+service.\+compute\+\_\+baseline\+\_\+how\+\_\+from\+\_\+normalized\+\_\+df (\begin{DoxyParamCaption}\item[{pd.\+Data\+Frame}]{df\+\_\+norm}{, }\item[{Iterable\mbox{[}str\mbox{]}}]{feature\+\_\+cols}{, }\item[{str }]{base\+\_\+pod\+\_\+col}{ = {\ttfamily "{}base\+\_\+pod"{}}, }\item[{str }]{timestamp\+\_\+col}{ = {\ttfamily "{}timestamp"{}}, }\item[{Path }]{output\+\_\+path}{ = {\ttfamily \mbox{\hyperlink{namespacebaseline__service_aaf91d8d2ee7b8563ad92957a95ad833c}{\+\_\+\+BASELINE\+\_\+\+HOW\+\_\+\+PATH}}}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Compute Hour-of-Week baseline bands from normalized z-space data and write JSON.
+
+Args:
+    df_norm (pd.DataFrame): Normalized z-space dataframe with pod, timestamp, and features
+    feature_cols (Iterable[str]): List of feature names to include
+    base_pod_col (str, optional): Pod ID column. Default "base_pod"
+    timestamp_col (str, optional): Timestamp column. Default "timestamp"
+    output_path (Path, optional): Destination JSON path. Default `_BASELINE_HOW_PATH`
+
+Returns:
+    Path: Path to written JSON baseline file
+
+Example:
+    >>> compute_baseline_how_from_normalized_df(df_norm, ["cpu_usage","memory_usage"])
+    PosixPath(".../baseline_how.json")
+\end{DoxyVerb}
+ \Hypertarget{namespacebaseline__service_ade736787db8fa5670c0f757ce626b1d2}\index{baseline\_service@{baseline\_service}!get\_how\_band@{get\_how\_band}}
+\index{get\_how\_band@{get\_how\_band}!baseline\_service@{baseline\_service}}
+\doxysubsubsection{\texorpdfstring{get\_how\_band()}{get\_how\_band()}}
+{\footnotesize\ttfamily \label{namespacebaseline__service_ade736787db8fa5670c0f757ce626b1d2} 
+ Dict\mbox{[}str, Any\mbox{]} baseline\+\_\+service.\+get\+\_\+how\+\_\+band (\begin{DoxyParamCaption}\item[{str}]{base\+\_\+pod}{, }\item[{str}]{feature}{, }\item[{str}]{timestamp\+\_\+utc}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Retrieve the HoW baseline band for a pod-feature at a given timestamp.
+
+Falls back to a default z-band if no baseline exists. Optionally includes
+raw mean/std if available.
+
+Args:
+    base_pod (str): Pod identifier
+    feature (str): Feature/metric name (e.g., "cpu_usage")
+    timestamp_utc (str): UTC timestamp string
+
+Returns:
+    Dict[str, Any]: Baseline band with keys:
+        - hour_of_week (int)
+        - median_z, p5_z, p95_z (float)
+        - mean_raw, std_raw (Optional[float])
+        - mu, sigma (Optional[float], synonyms for backward compatibility)
+
+Example (baseline exists):
+    {
+      "hour_of_week": 130,
+      "median_z": 0.1,
+      "p5_z": -1.5,
+      "p95_z": 1.7,
+      "mean_raw": 65.2,
+      "std_raw": 10.4,
+      "mu": 65.2,
+      "sigma": 10.4
+    }
+
+Example (fallback to defaults):
+    {
+      "hour_of_week": 130,
+      "median_z": 0.0,
+      "p5_z": -1.64,
+      "p95_z": 1.64,
+      "mean_raw": null,
+      "std_raw": null,
+      "mu": null,
+      "sigma": null
+    }
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=336pt]{namespacebaseline__service_ade736787db8fa5670c0f757ce626b1d2_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacebaseline__service_a2097bbd16d1771aea3d3a62088034cf5}\index{baseline\_service@{baseline\_service}!load\_baseline\_how@{load\_baseline\_how}}
+\index{load\_baseline\_how@{load\_baseline\_how}!baseline\_service@{baseline\_service}}
+\doxysubsubsection{\texorpdfstring{load\_baseline\_how()}{load\_baseline\_how()}}
+{\footnotesize\ttfamily \label{namespacebaseline__service_a2097bbd16d1771aea3d3a62088034cf5} 
+ Dict\mbox{[}str, Any\mbox{]} baseline\+\_\+service.\+load\+\_\+baseline\+\_\+how (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Load baseline_how.json into memory with caching.
+Returns {} if the file does not exist or cannot be read.
+
+Returns:
+    Dict[str, Any]: Nested dictionary of baseline bands
+
+Example:
+    >>> blob = load_baseline_how()
+    >>> isinstance(blob, dict)
+    True
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=331pt]{namespacebaseline__service_a2097bbd16d1771aea3d3a62088034cf5_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-var-members}
+\Hypertarget{namespacebaseline__service_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacebaseline__service_a6f832fa3b1983cd825227049be244e9b}\index{baseline\_service@{baseline\_service}!\_BASELINE\_HOW\_CACHE@{\_BASELINE\_HOW\_CACHE}}
+\index{\_BASELINE\_HOW\_CACHE@{\_BASELINE\_HOW\_CACHE}!baseline\_service@{baseline\_service}}
+\doxysubsubsection{\texorpdfstring{\_BASELINE\_HOW\_CACHE}{\_BASELINE\_HOW\_CACHE}}
+{\footnotesize\ttfamily \label{namespacebaseline__service_a6f832fa3b1983cd825227049be244e9b} 
+Optional baseline\+\_\+service.\+\_\+\+BASELINE\+\_\+\+HOW\+\_\+\+CACHE = None\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{namespacebaseline__service_aaf91d8d2ee7b8563ad92957a95ad833c}\index{baseline\_service@{baseline\_service}!\_BASELINE\_HOW\_PATH@{\_BASELINE\_HOW\_PATH}}
+\index{\_BASELINE\_HOW\_PATH@{\_BASELINE\_HOW\_PATH}!baseline\_service@{baseline\_service}}
+\doxysubsubsection{\texorpdfstring{\_BASELINE\_HOW\_PATH}{\_BASELINE\_HOW\_PATH}}
+{\footnotesize\ttfamily \label{namespacebaseline__service_aaf91d8d2ee7b8563ad92957a95ad833c} 
+str baseline\+\_\+service.\+\_\+\+BASELINE\+\_\+\+HOW\+\_\+\+PATH = Path(FEATURES\+\_\+\+LIST) / "{}baseline\+\_\+how.\+json"{}\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{namespacebaseline__service_aee89b559d4555e82040fcf9f53a7c603}\index{baseline\_service@{baseline\_service}!\_DEFAULT\_BAND@{\_DEFAULT\_BAND}}
+\index{\_DEFAULT\_BAND@{\_DEFAULT\_BAND}!baseline\_service@{baseline\_service}}
+\doxysubsubsection{\texorpdfstring{\_DEFAULT\_BAND}{\_DEFAULT\_BAND}}
+{\footnotesize\ttfamily \label{namespacebaseline__service_aee89b559d4555e82040fcf9f53a7c603} 
+dict baseline\+\_\+service.\+\_\+\+DEFAULT\+\_\+\+BAND = \{"{}median\+\_\+z"{}\+: 0.\+0, "{}p5\+\_\+z"{}\+: -\/1.\+64, "{}p95\+\_\+z"{}\+: 1.\+64\}\hspace{0.3cm}{\ttfamily [protected]}}
+

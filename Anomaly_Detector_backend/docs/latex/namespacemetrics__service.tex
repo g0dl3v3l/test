@@ -1,0 +1,117 @@
+\doxysection{metrics\+\_\+service Namespace Reference}
+\hypertarget{namespacemetrics__service}{}\label{namespacemetrics__service}\index{metrics\_service@{metrics\_service}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacemetrics__service_a4f258f7d2274dbcdabe9c89b17f3dc24}{\+\_\+load\+\_\+baseline}} ()
+\item 
+float \mbox{\hyperlink{namespacemetrics__service_ac2541e92dd6126908ff560d0dcc96292}{\+\_\+z\+\_\+norm}} (float value, str base\+\_\+pod, str feature)
+\item 
+Raw\+Metrics\+Response \mbox{\hyperlink{namespacemetrics__service_a5c5646a821f6cf4f90dfb6cf4b22927f}{get\+\_\+pod\+\_\+raw\+\_\+metrics}} (str pod\+\_\+id, List\mbox{[}str\mbox{]} feature\+\_\+list, Optional\mbox{[}pd.\+Timestamp\mbox{]} start\+\_\+ts, Optional\mbox{[}pd.\+Timestamp\mbox{]} end\+\_\+ts, \texorpdfstring{$\ast$}{*}, bool normalized=False, bool include\+\_\+episodes=False, bool only\+\_\+critical=False)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+str \mbox{\hyperlink{namespacemetrics__service_ac5e0399fe3d5122667adee24599ecff1}{\+\_\+\+BASELINE\+\_\+\+PATH}} = Path(FEATURES\+\_\+\+LIST) / "{}baseline.\+yaml"{}
+\item 
+Optional \mbox{\hyperlink{namespacemetrics__service_a01c30dd8eac2d351931b8952391fa7fe}{\+\_\+\+BASELINE}} = None
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Metrics Service for Kubernetes Anomaly Detection
+================================================
+
+Provides functions to retrieve pod-level time-series metrics, optionally
+z-normalized against precomputed baselines. Supports real-time CSV data
+retrieval and formatting for API responses.
+
+Key features:
+- Normalize metrics by pod-specific baselines (mean/std)
+- Handle features ending in '_pct_change' (leave raw, do not normalize)
+- Filter by time range and pod base name
+- Return structured response compatible with RawMetricsResponse schema
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespacemetrics__service_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacemetrics__service_a4f258f7d2274dbcdabe9c89b17f3dc24}\index{metrics\_service@{metrics\_service}!\_load\_baseline@{\_load\_baseline}}
+\index{\_load\_baseline@{\_load\_baseline}!metrics\_service@{metrics\_service}}
+\doxysubsubsection{\texorpdfstring{\_load\_baseline()}{\_load\_baseline()}}
+{\footnotesize\ttfamily \label{namespacemetrics__service_a4f258f7d2274dbcdabe9c89b17f3dc24} 
+metrics\+\_\+service.\+\_\+load\+\_\+baseline (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacemetrics__service_a4f258f7d2274dbcdabe9c89b17f3dc24_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacemetrics__service_ac2541e92dd6126908ff560d0dcc96292}\index{metrics\_service@{metrics\_service}!\_z\_norm@{\_z\_norm}}
+\index{\_z\_norm@{\_z\_norm}!metrics\_service@{metrics\_service}}
+\doxysubsubsection{\texorpdfstring{\_z\_norm()}{\_z\_norm()}}
+{\footnotesize\ttfamily \label{namespacemetrics__service_ac2541e92dd6126908ff560d0dcc96292} 
+ float metrics\+\_\+service.\+\_\+z\+\_\+norm (\begin{DoxyParamCaption}\item[{float}]{value}{, }\item[{str}]{base\+\_\+pod}{, }\item[{str}]{feature}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacemetrics__service_ac2541e92dd6126908ff560d0dcc96292_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=343pt]{namespacemetrics__service_ac2541e92dd6126908ff560d0dcc96292_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacemetrics__service_a5c5646a821f6cf4f90dfb6cf4b22927f}\index{metrics\_service@{metrics\_service}!get\_pod\_raw\_metrics@{get\_pod\_raw\_metrics}}
+\index{get\_pod\_raw\_metrics@{get\_pod\_raw\_metrics}!metrics\_service@{metrics\_service}}
+\doxysubsubsection{\texorpdfstring{get\_pod\_raw\_metrics()}{get\_pod\_raw\_metrics()}}
+{\footnotesize\ttfamily \label{namespacemetrics__service_a5c5646a821f6cf4f90dfb6cf4b22927f} 
+ Raw\+Metrics\+Response metrics\+\_\+service.\+get\+\_\+pod\+\_\+raw\+\_\+metrics (\begin{DoxyParamCaption}\item[{str}]{pod\+\_\+id}{, }\item[{List\mbox{[}str\mbox{]}}]{feature\+\_\+list}{, }\item[{Optional\mbox{[}pd.\+Timestamp\mbox{]}}]{start\+\_\+ts}{, }\item[{Optional\mbox{[}pd.\+Timestamp\mbox{]}}]{end\+\_\+ts}{, }\item[{\texorpdfstring{$\ast$}{*}}]{}{, }\item[{bool }]{normalized}{ = {\ttfamily False}, }\item[{bool }]{include\+\_\+episodes}{ = {\ttfamily False}, }\item[{bool }]{only\+\_\+critical}{ = {\ttfamily False}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Retrieve time-series values for a pod (by base name) over [start_ts, end_ts].
+
+- If `normalized=True`, z-normalize level features using baseline.yaml.
+  Features ending with '_pct_change' are **not** normalized (display raw deltas),
+  as per your requirement.
+- For inputs named '*_pct_change', we map to the base raw column
+  (e.g., 'foo_pct_change' -> raw column 'foo') to fetch values from CSV,
+  matching your existing behavior.
+
+Returns RawMetricsResponse for the API with timestamps in UTC '...Z'.
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacemetrics__service_a5c5646a821f6cf4f90dfb6cf4b22927f_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-var-members}
+\Hypertarget{namespacemetrics__service_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacemetrics__service_a01c30dd8eac2d351931b8952391fa7fe}\index{metrics\_service@{metrics\_service}!\_BASELINE@{\_BASELINE}}
+\index{\_BASELINE@{\_BASELINE}!metrics\_service@{metrics\_service}}
+\doxysubsubsection{\texorpdfstring{\_BASELINE}{\_BASELINE}}
+{\footnotesize\ttfamily \label{namespacemetrics__service_a01c30dd8eac2d351931b8952391fa7fe} 
+Optional metrics\+\_\+service.\+\_\+\+BASELINE = None\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{namespacemetrics__service_ac5e0399fe3d5122667adee24599ecff1}\index{metrics\_service@{metrics\_service}!\_BASELINE\_PATH@{\_BASELINE\_PATH}}
+\index{\_BASELINE\_PATH@{\_BASELINE\_PATH}!metrics\_service@{metrics\_service}}
+\doxysubsubsection{\texorpdfstring{\_BASELINE\_PATH}{\_BASELINE\_PATH}}
+{\footnotesize\ttfamily \label{namespacemetrics__service_ac5e0399fe3d5122667adee24599ecff1} 
+str metrics\+\_\+service.\+\_\+\+BASELINE\+\_\+\+PATH = Path(FEATURES\+\_\+\+LIST) / "{}baseline.\+yaml"{}\hspace{0.3cm}{\ttfamily [protected]}}
+

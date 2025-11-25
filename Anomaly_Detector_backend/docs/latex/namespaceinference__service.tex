@@ -1,0 +1,124 @@
+\doxysection{inference\+\_\+service Namespace Reference}
+\hypertarget{namespaceinference__service}{}\label{namespaceinference__service}\index{inference\_service@{inference\_service}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classinference__service_1_1_pod_state}{Pod\+State}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+str \mbox{\hyperlink{namespaceinference__service_a91376c596a24710e5a823aca5dabce49}{\+\_\+to\+\_\+iso\+\_\+utc\+\_\+z}} (datetime dt)
+\item 
+str \mbox{\hyperlink{namespaceinference__service_a904e9c8e71c3709d194f859af8610357}{get\+\_\+base\+\_\+pod\+\_\+name}} (str pod\+\_\+id)
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespaceinference__service_aabb7958e2b227234b5bb7ed4f8375856}{infer\+\_\+record}} (Dict\mbox{[}str, Any\mbox{]} transformed)
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespaceinference__service_a683b5f80c7ffb0f9986c45d7b1355e7b}{get\+\_\+dl\+\_\+summary}} (str pod\+\_\+id)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file inference_service.py
+@package Services
+@ingroup Services
+@brief Provides inference services for anomaly detection models.
+
+This module maintains a registry of models, applies trained models 
+to new feature records, and computes summaries for pod-level anomalies.
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespaceinference__service_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespaceinference__service_a91376c596a24710e5a823aca5dabce49}\index{inference\_service@{inference\_service}!\_to\_iso\_utc\_z@{\_to\_iso\_utc\_z}}
+\index{\_to\_iso\_utc\_z@{\_to\_iso\_utc\_z}!inference\_service@{inference\_service}}
+\doxysubsubsection{\texorpdfstring{\_to\_iso\_utc\_z()}{\_to\_iso\_utc\_z()}}
+{\footnotesize\ttfamily \label{namespaceinference__service_a91376c596a24710e5a823aca5dabce49} 
+ str inference\+\_\+service.\+\_\+to\+\_\+iso\+\_\+utc\+\_\+z (\begin{DoxyParamCaption}\item[{datetime}]{dt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=321pt]{namespaceinference__service_a91376c596a24710e5a823aca5dabce49_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceinference__service_a904e9c8e71c3709d194f859af8610357}\index{inference\_service@{inference\_service}!get\_base\_pod\_name@{get\_base\_pod\_name}}
+\index{get\_base\_pod\_name@{get\_base\_pod\_name}!inference\_service@{inference\_service}}
+\doxysubsubsection{\texorpdfstring{get\_base\_pod\_name()}{get\_base\_pod\_name()}}
+{\footnotesize\ttfamily \label{namespaceinference__service_a904e9c8e71c3709d194f859af8610357} 
+ str inference\+\_\+service.\+get\+\_\+base\+\_\+pod\+\_\+name (\begin{DoxyParamCaption}\item[{str}]{pod\+\_\+id}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Strip off Kubernetes suffixes (version + random IDs) to get the service name.
+Logic:
+  - If the 3rd-from-last segment starts with 'v' + digits, drop last 3 segments.
+  - Otherwise drop the last 2 segments (random IDs).
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=339pt]{namespaceinference__service_a904e9c8e71c3709d194f859af8610357_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceinference__service_a683b5f80c7ffb0f9986c45d7b1355e7b}\index{inference\_service@{inference\_service}!get\_dl\_summary@{get\_dl\_summary}}
+\index{get\_dl\_summary@{get\_dl\_summary}!inference\_service@{inference\_service}}
+\doxysubsubsection{\texorpdfstring{get\_dl\_summary()}{get\_dl\_summary()}}
+{\footnotesize\ttfamily \label{namespaceinference__service_a683b5f80c7ffb0f9986c45d7b1355e7b} 
+ Dict\mbox{[}str, Any\mbox{]} inference\+\_\+service.\+get\+\_\+dl\+\_\+summary (\begin{DoxyParamCaption}\item[{str}]{pod\+\_\+id}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Compute a DL‐based anomaly summary for the given pod_id.
+Serializes numpy.datetime64 to ISO strings for anomaly_windows.
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=321pt]{namespaceinference__service_a683b5f80c7ffb0f9986c45d7b1355e7b_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceinference__service_aabb7958e2b227234b5bb7ed4f8375856}\index{inference\_service@{inference\_service}!infer\_record@{infer\_record}}
+\index{infer\_record@{infer\_record}!inference\_service@{inference\_service}}
+\doxysubsubsection{\texorpdfstring{infer\_record()}{infer\_record()}}
+{\footnotesize\ttfamily \label{namespaceinference__service_aabb7958e2b227234b5bb7ed4f8375856} 
+ Dict\mbox{[}str, Any\mbox{]} inference\+\_\+service.\+infer\+\_\+record (\begin{DoxyParamCaption}\item[{Dict\mbox{[}str, Any\mbox{]}}]{transformed}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Run anomaly detection inference on a single feature record.
+
+Args:
+    record (Dict[str, Any]): Input dictionary containing:
+        - pod_id (str): Pod identifier
+        - timestamp (str): Record timestamp
+        - pod_state (str): State of the pod
+        - features (Dict[str, float]): Engineered features
+
+Returns:
+    Dict[str, Any]: Inference result containing anomaly scores, labels, and metadata.
+
+Example:
+    >>> infer_record({
+    ...   "pod_id": "pod-123",
+    ...   "timestamp": "2025-08-30T10:00:00Z",
+    ...   "pod_state": "Running",
+    ...   "features": {"cpu_usage_mean_5m": 0.68}
+    ... })
+    {
+        "pod_id": "pod-123",
+        "timestamp": "2025-08-30T10:00:00Z",
+        "anomaly_score": 2.5,
+        "is_anomalous": True
+    }
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=339pt]{namespaceinference__service_aabb7958e2b227234b5bb7ed4f8375856_cgraph}
+\end{center}
+\end{figure}

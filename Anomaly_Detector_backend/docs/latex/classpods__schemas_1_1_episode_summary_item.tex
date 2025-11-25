@@ -1,0 +1,90 @@
+\doxysection{pods\+\_\+schemas.\+Episode\+Summary\+Item Class Reference}
+\hypertarget{classpods__schemas_1_1_episode_summary_item}{}\label{classpods__schemas_1_1_episode_summary_item}\index{pods\_schemas.EpisodeSummaryItem@{pods\_schemas.EpisodeSummaryItem}}
+
+
+Inheritance diagram for pods\+\_\+schemas.\+Episode\+Summary\+Item\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=262pt]{classpods__schemas_1_1_episode_summary_item__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for pods\+\_\+schemas.\+Episode\+Summary\+Item\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=262pt]{classpods__schemas_1_1_episode_summary_item__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Optional \mbox{\hyperlink{classpods__schemas_1_1_episode_summary_item_a5e8ccbea0be76551a563bafe9072dc95}{shape}} = None
+\item 
+Optional \mbox{\hyperlink{classpods__schemas_1_1_episode_summary_item_a6b53071e8646ec272a72f9046a0f25eb}{shape\+\_\+confidence}} = None
+\item 
+dict \mbox{\hyperlink{classpods__schemas_1_1_episode_summary_item_a1ab42301a57f9ab8378d592ea63b1749}{shape\+\_\+scores}} = \{\}
+\item 
+list \mbox{\hyperlink{classpods__schemas_1_1_episode_summary_item_a63c3da1e3f73624c8b4ae580fe8e72bf}{top\+\_\+contribs}} \mbox{[}\mbox{\hyperlink{classpods__schemas_1_1_episode_top_contrib}{Episode\+Top\+Contrib}}\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@brief Schema summarizing an anomalous episode.
+@param id Episode identifier.
+@param start Episode start timestamp.
+@param end Episode end timestamp.
+@param duration_sec Episode duration in seconds.
+@param n_windows Number of anomalous windows in the episode.
+@param severity Severity score.
+@param severity_bucket Severity classification.
+@param severity_x_duration Product of severity and duration.
+@param dominant_feature Dominant feature of the anomaly.
+@param direction Direction of anomaly ("up", "down", "flat").
+@param peak_z Peak z-score.
+@param peak_ts Timestamp of the peak anomaly.
+@param shape Optional episode shape.
+@param shape_confidence Optional confidence in shape classification.
+@param shape_scores Optional shape classification scores.
+@param baseline Episode baseline metrics.
+@param top_contribs List of top feature contributions.
+@param one_liner One-line summary of the episode.
+\end{DoxyVerb}
+ 
+
+\label{doc-variable-members}
+\Hypertarget{classpods__schemas_1_1_episode_summary_item_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classpods__schemas_1_1_episode_summary_item_a5e8ccbea0be76551a563bafe9072dc95}\index{pods\_schemas.EpisodeSummaryItem@{pods\_schemas.EpisodeSummaryItem}!shape@{shape}}
+\index{shape@{shape}!pods\_schemas.EpisodeSummaryItem@{pods\_schemas.EpisodeSummaryItem}}
+\doxysubsubsection{\texorpdfstring{shape}{shape}}
+{\footnotesize\ttfamily \label{classpods__schemas_1_1_episode_summary_item_a5e8ccbea0be76551a563bafe9072dc95} 
+Optional pods\+\_\+schemas.\+Episode\+Summary\+Item.\+shape = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classpods__schemas_1_1_episode_summary_item_a6b53071e8646ec272a72f9046a0f25eb}\index{pods\_schemas.EpisodeSummaryItem@{pods\_schemas.EpisodeSummaryItem}!shape\_confidence@{shape\_confidence}}
+\index{shape\_confidence@{shape\_confidence}!pods\_schemas.EpisodeSummaryItem@{pods\_schemas.EpisodeSummaryItem}}
+\doxysubsubsection{\texorpdfstring{shape\_confidence}{shape\_confidence}}
+{\footnotesize\ttfamily \label{classpods__schemas_1_1_episode_summary_item_a6b53071e8646ec272a72f9046a0f25eb} 
+Optional pods\+\_\+schemas.\+Episode\+Summary\+Item.\+shape\+\_\+confidence = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classpods__schemas_1_1_episode_summary_item_a1ab42301a57f9ab8378d592ea63b1749}\index{pods\_schemas.EpisodeSummaryItem@{pods\_schemas.EpisodeSummaryItem}!shape\_scores@{shape\_scores}}
+\index{shape\_scores@{shape\_scores}!pods\_schemas.EpisodeSummaryItem@{pods\_schemas.EpisodeSummaryItem}}
+\doxysubsubsection{\texorpdfstring{shape\_scores}{shape\_scores}}
+{\footnotesize\ttfamily \label{classpods__schemas_1_1_episode_summary_item_a1ab42301a57f9ab8378d592ea63b1749} 
+dict pods\+\_\+schemas.\+Episode\+Summary\+Item.\+shape\+\_\+scores = \{\}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classpods__schemas_1_1_episode_summary_item_a63c3da1e3f73624c8b4ae580fe8e72bf}\index{pods\_schemas.EpisodeSummaryItem@{pods\_schemas.EpisodeSummaryItem}!top\_contribs@{top\_contribs}}
+\index{top\_contribs@{top\_contribs}!pods\_schemas.EpisodeSummaryItem@{pods\_schemas.EpisodeSummaryItem}}
+\doxysubsubsection{\texorpdfstring{top\_contribs}{top\_contribs}}
+{\footnotesize\ttfamily \label{classpods__schemas_1_1_episode_summary_item_a63c3da1e3f73624c8b4ae580fe8e72bf} 
+list pods\+\_\+schemas.\+Episode\+Summary\+Item.\+top\+\_\+contribs \mbox{[}\mbox{\hyperlink{classpods__schemas_1_1_episode_top_contrib}{Episode\+Top\+Contrib}}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Anomalyzer\+API/app/schemas/\mbox{\hyperlink{pods__schemas_8py}{pods\+\_\+schemas.\+py}}\end{DoxyCompactItemize}

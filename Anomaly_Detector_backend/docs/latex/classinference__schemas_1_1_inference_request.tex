@@ -1,0 +1,69 @@
+\doxysection{inference\+\_\+schemas.\+Inference\+Request Class Reference}
+\hypertarget{classinference__schemas_1_1_inference_request}{}\label{classinference__schemas_1_1_inference_request}\index{inference\_schemas.InferenceRequest@{inference\_schemas.InferenceRequest}}
+
+
+Inheritance diagram for inference\+\_\+schemas.\+Inference\+Request\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=224pt]{classinference__schemas_1_1_inference_request__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for inference\+\_\+schemas.\+Inference\+Request\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=224pt]{classinference__schemas_1_1_inference_request__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Dict \mbox{\hyperlink{classinference__schemas_1_1_inference_request_ac26e2d91bfc3fa7bad8303ef2a82a931}{features}} \mbox{[}str, float\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@brief Schema for inference requests sent to the anomaly detection API.
+
+Defines the structure of the input payload when requesting inference
+for a specific pod at a given timestamp.
+
+@param pod_id Unique identifier for the pod.
+@param timestamp Timestamp (ISO format) at which inference is requested.
+@param pod_state Current operational state of the pod.
+@param features Dictionary mapping feature names to their numeric values.
+
+### Example Request
+```json
+{
+    "pod_id": "pod-123",
+    "timestamp": "2025-08-31T10:00:00Z",
+    "pod_state": "Running",
+    "features": {
+        "cpu_usage": 0.65,
+        "memory_usage": 0.45
+    }
+}
+```
+\end{DoxyVerb}
+ 
+
+\label{doc-variable-members}
+\Hypertarget{classinference__schemas_1_1_inference_request_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classinference__schemas_1_1_inference_request_ac26e2d91bfc3fa7bad8303ef2a82a931}\index{inference\_schemas.InferenceRequest@{inference\_schemas.InferenceRequest}!features@{features}}
+\index{features@{features}!inference\_schemas.InferenceRequest@{inference\_schemas.InferenceRequest}}
+\doxysubsubsection{\texorpdfstring{features}{features}}
+{\footnotesize\ttfamily \label{classinference__schemas_1_1_inference_request_ac26e2d91bfc3fa7bad8303ef2a82a931} 
+Dict inference\+\_\+schemas.\+Inference\+Request.\+features \mbox{[}str, float\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Anomalyzer\+API/app/schemas/\mbox{\hyperlink{inference__schemas_8py}{inference\+\_\+schemas.\+py}}\end{DoxyCompactItemize}

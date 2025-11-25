@@ -1,0 +1,51 @@
+\doxysection{simulation\+\_\+service Namespace Reference}
+\hypertarget{namespacesimulation__service}{}\label{namespacesimulation__service}\index{simulation\_service@{simulation\_service}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classsimulation__service_1_1_simulation_controller}{Simulation\+Controller}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+dict \mbox{\hyperlink{namespacesimulation__service_af89881b97fcecc1398d444e99faf166d}{DL\+\_\+\+MODELS}}
+\item 
+\mbox{\hyperlink{namespacesimulation__service_a7b07e3982566c53eb5fecaf0a18828be}{sim\+\_\+controller}} = \mbox{\hyperlink{classsimulation__service_1_1_simulation_controller}{Simulation\+Controller}}()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file simulation_service.py
+@ingroup Services
+@brief Provides services to control data replay simulations.
+
+This module manages starting, stopping, and monitoring simulations
+that replay historical pod metrics data. Used for validating
+anomaly detection pipelines under controlled conditions.
+\end{DoxyVerb}
+ 
+
+\label{doc-var-members}
+\Hypertarget{namespacesimulation__service_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacesimulation__service_af89881b97fcecc1398d444e99faf166d}\index{simulation\_service@{simulation\_service}!DL\_MODELS@{DL\_MODELS}}
+\index{DL\_MODELS@{DL\_MODELS}!simulation\_service@{simulation\_service}}
+\doxysubsubsection{\texorpdfstring{DL\_MODELS}{DL\_MODELS}}
+{\footnotesize\ttfamily \label{namespacesimulation__service_af89881b97fcecc1398d444e99faf166d} 
+dict simulation\+\_\+service.\+DL\+\_\+\+MODELS}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ =\ \ \{}
+\DoxyCodeLine{00002\ \ \ \ \ name}
+\DoxyCodeLine{00003\ \ \ \ \ \textcolor{keywordflow}{for}\ name\ \textcolor{keywordflow}{in}\ MODEL\_REGISTRY}
+\DoxyCodeLine{00004\ \ \ \ \ \textcolor{keywordflow}{if}\ name.lower().startswith((\textcolor{stringliteral}{"{}lstm"{}},\ \textcolor{stringliteral}{"{}vae"{}}))}
+\DoxyCodeLine{00005\ \}}
+
+\end{DoxyCode}
+\Hypertarget{namespacesimulation__service_a7b07e3982566c53eb5fecaf0a18828be}\index{simulation\_service@{simulation\_service}!sim\_controller@{sim\_controller}}
+\index{sim\_controller@{sim\_controller}!simulation\_service@{simulation\_service}}
+\doxysubsubsection{\texorpdfstring{sim\_controller}{sim\_controller}}
+{\footnotesize\ttfamily \label{namespacesimulation__service_a7b07e3982566c53eb5fecaf0a18828be} 
+simulation\+\_\+service.\+sim\+\_\+controller = \mbox{\hyperlink{classsimulation__service_1_1_simulation_controller}{Simulation\+Controller}}()}
+

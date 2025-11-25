@@ -1,0 +1,633 @@
+\doxysection{episodes\+\_\+service Namespace Reference}
+\hypertarget{namespaceepisodes__service}{}\label{namespaceepisodes__service}\index{episodes\_service@{episodes\_service}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+str \mbox{\hyperlink{namespaceepisodes__service_aa6caf08408343b9e6bd890d3b84fbc83}{\+\_\+iso\+\_\+z}} (ts)
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a8be22fed9f90a6caa3412aadaba25636}{\+\_\+seconds\+\_\+between}} (str a\+\_\+iso, str b\+\_\+iso)
+\item 
+str \mbox{\hyperlink{namespaceepisodes__service_acbca346598093c54b2c719455c8860a1}{\+\_\+fmt\+\_\+hhmm}} (str ts\+\_\+iso)
+\item 
+str \mbox{\hyperlink{namespaceepisodes__service_aaa1abed836af826d2e8b574cf0819dca}{\+\_\+fmt\+\_\+duration}} (float sec)
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a22362dd2735333df4b2c0fb702574c35}{\+\_\+window\+\_\+severity\+\_\+from\+\_\+metrics}} (Dict\mbox{[}str, Any\mbox{]} metrics)
+\item 
+np.\+ndarray \mbox{\hyperlink{namespaceepisodes__service_a8687b013d03d3a4cc565dfcdf49c78b9}{\+\_\+window\+\_\+contrib\+\_\+vector}} (Dict\mbox{[}str, Any\mbox{]} metrics, List\mbox{[}str\mbox{]} features\+\_\+order)
+\item 
+np.\+ndarray \mbox{\hyperlink{namespaceepisodes__service_a955d8723e1788b54ca913d40c7dd4da2}{\+\_\+window\+\_\+dir\+\_\+vector}} (Dict\mbox{[}str, Any\mbox{]} metrics, List\mbox{[}str\mbox{]} features\+\_\+order)
+\item 
+str \mbox{\hyperlink{namespaceepisodes__service_a06c5daad577bcb1e3ac1144df3cd693a}{\+\_\+dir\+\_\+label}} (float v)
+\item 
+Tuple\mbox{[}List\mbox{[}str\mbox{]}, np.\+ndarray, np.\+ndarray, np.\+ndarray\mbox{]} \mbox{\hyperlink{namespaceepisodes__service_a6b6e06f9167f0edd38ba413451bcbe19}{\+\_\+assemble\+\_\+episode\+\_\+series}} (List\mbox{[}Dict\mbox{[}str, Any\mbox{]}\mbox{]} ep\+\_\+windows, int feature\+\_\+idx)
+\item 
+int \mbox{\hyperlink{namespaceepisodes__service_a453fe5f23e76c17452c5116a20561837}{\+\_\+zero\+\_\+crossings}} (np.\+ndarray x)
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_ad3943b158983f18f5626515acf5f340f}{\+\_\+simple\+\_\+slope\+\_\+per\+\_\+sec}} (List\mbox{[}str\mbox{]} ts\+\_\+iso, np.\+ndarray x)
+\item 
+int \mbox{\hyperlink{namespaceepisodes__service_a920ce6449e46c0442e36185d71080c8a}{\+\_\+burst\+\_\+count}} (List\mbox{[}str\mbox{]} ts\+\_\+iso, np.\+ndarray x, float z\+\_\+thr=\mbox{\hyperlink{namespaceepisodes__service_aca05724e95e9bcdfffe10f96c58db693}{Z\+\_\+\+BURST}}, float max\+\_\+gap\+\_\+sec=60.\+0)
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespaceepisodes__service_aa7874cafaa0e5e57019ca12416e3e3cb}{\+\_\+classify\+\_\+shape}} (List\mbox{[}str\mbox{]} ts\+\_\+iso, np.\+ndarray x\+\_\+norm)
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespaceepisodes__service_a14615cd8b0b11c75825200dca8db98ed}{\+\_\+compute\+\_\+raw\+\_\+baseline\+\_\+fields}} (Dict\mbox{[}str, Any\mbox{]} how\+\_\+band, np.\+ndarray x\+\_\+raw, str direction, float duration\+\_\+sec)
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespaceepisodes__service_a6bac97e7834c6133f93bf9d457591d1e}{build\+\_\+episodes\+\_\+for\+\_\+pod}} (str pod\+\_\+id, int max\+\_\+gap\+\_\+sec=120, int top\+\_\+k=5)
+\item 
+Episode\+Detail\+Response \mbox{\hyperlink{namespaceepisodes__service_a185ee8cebd67d3752e981a31fc8d1ed5}{get\+\_\+episode\+\_\+detail}} (str pod\+\_\+id, int episode\+\_\+id, \texorpdfstring{$\ast$}{*}, List\mbox{[}str\mbox{]} feature\+\_\+list, bool normalized=True)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+dict \mbox{\hyperlink{namespaceepisodes__service_a44c7700f79d1b535cfaf35ca33ae6734}{\+\_\+\+EP\+\_\+\+CACHE}} = \{\}
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_aafb14afdad165d7b600cf503845ff1e5}{Z\+\_\+\+SPIKE}} = 3.\+0
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a93f680f9cdf839c3a4387b8bccfa8b58}{Z\+\_\+\+PEAK\+\_\+\+MIN}} = 1.\+0
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_aca05724e95e9bcdfffe10f96c58db693}{Z\+\_\+\+BURST}} = 2.\+0
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_ae1e9096452ff6c0f6e7159c3f0172f27}{SPIKE\+\_\+\+MAX\+\_\+\+FRACTION}} = 0.\+2
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a60c4b0ea2b10e377a7d18ef6d3da74fc}{STEP\+\_\+\+MAG}} = 1.\+5
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a766ef49ba8bbf998576b4fedeae4b077}{DRIFT\+\_\+\+SLOPE}} = 0.\+005
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a21ec4b37fb0b13f36994dc5b891bdbfb}{STEP\+\_\+\+MAG\+\_\+\+LIMIT\+\_\+\+FOR\+\_\+\+DRIFT}} = 1.\+0
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a6c1f14ad3e8de07b1f990ab08492ec00}{VAR\+\_\+\+SURGE\+\_\+\+RATIO}} = 3.\+0
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a27b4f044d3c00150903d7bcc3b5c1af3}{OSC\+\_\+\+MIN\+\_\+\+HZ}} = 0.\+02
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_a8d0030fcab77ade66868d1570dbd7973}{FLAT\+\_\+\+VAR\+\_\+\+MAX}} = 0.\+05
+\item 
+float \mbox{\hyperlink{namespaceepisodes__service_aed4a6008c15397ebb8fe55bdc95ed217}{FLAT\+\_\+\+ZMAX\+\_\+\+MAX}} = 0.\+5
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file episodes_service.py
+@package Services
+@ingroup Services
+@brief Provides functionality to group anomalous windows into episodes 
+and retrieve diagnostic details for pods.
+
+This module is responsible for aggregating anomaly windows into
+episodes, computing summary statistics, and providing detailed
+drill-down information for investigation.
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespaceepisodes__service_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespaceepisodes__service_a6b6e06f9167f0edd38ba413451bcbe19}\index{episodes\_service@{episodes\_service}!\_assemble\_episode\_series@{\_assemble\_episode\_series}}
+\index{\_assemble\_episode\_series@{\_assemble\_episode\_series}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{\_assemble\_episode\_series()}{\_assemble\_episode\_series()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a6b6e06f9167f0edd38ba413451bcbe19} 
+ Tuple\mbox{[}List\mbox{[}str\mbox{]}, np.\+ndarray, np.\+ndarray, np.\+ndarray\mbox{]} episodes\+\_\+service.\+\_\+assemble\+\_\+episode\+\_\+series (\begin{DoxyParamCaption}\item[{List\mbox{[}Dict\mbox{[}str, Any\mbox{]}\mbox{]}}]{ep\+\_\+windows}{, }\item[{int}]{feature\+\_\+idx}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Merge overlapping window slices for one feature into a single time series.
+
+Returns:
+  ts_iso_sorted: List[str]
+  x_norm: np.ndarray       (z-space)
+  x_hat_norm: np.ndarray   (z-space reconstruction; NaNs if missing)
+  x_raw: np.ndarray        (raw magnitudes)
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceepisodes__service_a6b6e06f9167f0edd38ba413451bcbe19_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceepisodes__service_a920ce6449e46c0442e36185d71080c8a}\index{episodes\_service@{episodes\_service}!\_burst\_count@{\_burst\_count}}
+\index{\_burst\_count@{\_burst\_count}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{\_burst\_count()}{\_burst\_count()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a920ce6449e46c0442e36185d71080c8a} 
+ int episodes\+\_\+service.\+\_\+burst\+\_\+count (\begin{DoxyParamCaption}\item[{List\mbox{[}str\mbox{]}}]{ts\+\_\+iso}{, }\item[{np.\+ndarray}]{x}{, }\item[{float }]{z\+\_\+thr}{ = {\ttfamily \mbox{\hyperlink{namespaceepisodes__service_aca05724e95e9bcdfffe10f96c58db693}{Z\+\_\+\+BURST}}}, }\item[{float }]{max\+\_\+gap\+\_\+sec}{ = {\ttfamily 60.0}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Count number of bursts (continuous exceedances above z-threshold).
+
+Args:
+    ts_iso (List[str]): ISO timestamps.
+    x (np.ndarray): Signal values.
+    z_thr (float, optional): Threshold to define bursts. Defaults to Z_BURST.
+    max_gap_sec (float, optional): Maximum gap allowed between bursts. Defaults to 60.
+
+Returns:
+    int: Number of bursts detected.
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceepisodes__service_a920ce6449e46c0442e36185d71080c8a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceepisodes__service_aa7874cafaa0e5e57019ca12416e3e3cb}\index{episodes\_service@{episodes\_service}!\_classify\_shape@{\_classify\_shape}}
+\index{\_classify\_shape@{\_classify\_shape}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{\_classify\_shape()}{\_classify\_shape()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_aa7874cafaa0e5e57019ca12416e3e3cb} 
+ Dict\mbox{[}str, Any\mbox{]} episodes\+\_\+service.\+\_\+classify\+\_\+shape (\begin{DoxyParamCaption}\item[{List\mbox{[}str\mbox{]}}]{ts\+\_\+iso}{, }\item[{np.\+ndarray}]{x\+\_\+norm}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Classify the anomaly "shape" of a normalized time-series episode.
+
+The function inspects statistical features of the anomaly window 
+(variance, slope, step magnitude, zero-crossings, burst counts) and 
+maps them to a qualitative shape such as:
+
+* `"flatline"` — no activity, very low variance and amplitude
+* `"spike"` — sharp single peak above threshold (Z_SPIKE)
+* `"step"` — sudden shift in mean level (STEP_MAG)
+* `"drift"` — gradual linear trend (DRIFT_SLOPE)
+* `"variance_surge"` — unusually high variance relative to baseline (VAR_SURGE_RATIO)
+* `"oscillation"` — repeated up/down crossings above OSC_MIN_HZ
+* `"burst_train"` — multiple bursts above Z_BURST
+
+Thresholds for these categories are controlled by global constants 
+(e.g., Z_SPIKE, STEP_MAG, DRIFT_SLOPE).
+
+Args:
+    ts_iso (List[str]): List of ISO-8601 timestamps (UTC) for the episode window.
+    x_norm (np.ndarray): Normalized signal values (z-scored).
+
+Returns:
+    Dict[str, Any]: Classification result with:
+        - shape (str | None): The anomaly shape label.
+        - shape_confidence (float): Confidence score between 0 and 1.
+        - shape_scores (dict): Raw feature scores used for classification.
+
+Example:
+    >>> ts = ["2024-01-01T00:00:00Z", "2024-01-01T00:01:00Z"]
+    >>> x = np.array([0.0, 4.0])
+    >>> _classify_shape(ts, x)
+    {
+        "shape": "spike",
+        "shape_confidence": 0.3333,
+        "shape_scores": {
+            "zmax": 4.0,
+            "step_mag": 4.0,
+            "slope": 0.0667,
+            "zero_crossings": 0,
+            "crossings_hz": 0.0,
+            "var_ratio": 8.0,
+            "frac_above2": 0.5,
+            "bursts": 1
+        }
+    }
+
+Notes:
+    - Changing `Z_SPIKE` will affect how sharp a peak must be to classify as a spike.
+    - Setting `OSC_MIN_HZ` higher makes oscillations harder to detect.
+    - These thresholds should be tuned to your workload 
+      (e.g., Kubernetes CPU metrics vs. application latency).
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceepisodes__service_aa7874cafaa0e5e57019ca12416e3e3cb_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceepisodes__service_aa7874cafaa0e5e57019ca12416e3e3cb_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceepisodes__service_a14615cd8b0b11c75825200dca8db98ed}\index{episodes\_service@{episodes\_service}!\_compute\_raw\_baseline\_fields@{\_compute\_raw\_baseline\_fields}}
+\index{\_compute\_raw\_baseline\_fields@{\_compute\_raw\_baseline\_fields}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{\_compute\_raw\_baseline\_fields()}{\_compute\_raw\_baseline\_fields()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a14615cd8b0b11c75825200dca8db98ed} 
+ Dict\mbox{[}str, Any\mbox{]} episodes\+\_\+service.\+\_\+compute\+\_\+raw\+\_\+baseline\+\_\+fields (\begin{DoxyParamCaption}\item[{Dict\mbox{[}str, Any\mbox{]}}]{how\+\_\+band}{, }\item[{np.\+ndarray}]{x\+\_\+raw}{, }\item[{str}]{direction}{, }\item[{float}]{duration\+\_\+sec}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Convert HoW z-bands -> raw bands using mean/std if provided by baseline_service.
+Accepts any of: mean_raw/std_raw OR mu/sigma OR mu_raw/sigma_raw.
+Returns a dict with median_raw/p5_raw/p95_raw, observed_peak_raw, obs_mean_raw,
+time_outside_raw_sec, and x_times_over_p95_raw (if computable).
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceepisodes__service_a14615cd8b0b11c75825200dca8db98ed_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceepisodes__service_a06c5daad577bcb1e3ac1144df3cd693a}\index{episodes\_service@{episodes\_service}!\_dir\_label@{\_dir\_label}}
+\index{\_dir\_label@{\_dir\_label}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{\_dir\_label()}{\_dir\_label()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a06c5daad577bcb1e3ac1144df3cd693a} 
+ str episodes\+\_\+service.\+\_\+dir\+\_\+label (\begin{DoxyParamCaption}\item[{float}]{v}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Convert a numeric direction into a human-readable label.
+
+Args:
+    v (float): Direction value.
+
+Returns:
+    str: "up", "down", or "flat".
+
+Example:
+    >>> _dir_label(0.5)
+    "up"
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceepisodes__service_a06c5daad577bcb1e3ac1144df3cd693a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceepisodes__service_aaa1abed836af826d2e8b574cf0819dca}\index{episodes\_service@{episodes\_service}!\_fmt\_duration@{\_fmt\_duration}}
+\index{\_fmt\_duration@{\_fmt\_duration}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{\_fmt\_duration()}{\_fmt\_duration()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_aaa1abed836af826d2e8b574cf0819dca} 
+ str episodes\+\_\+service.\+\_\+fmt\+\_\+duration (\begin{DoxyParamCaption}\item[{float}]{sec}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Format a duration in seconds into "HhMmSs" or "MmSs" string.
+
+Args:
+    sec (float): Duration in seconds.
+
+Returns:
+    str: Human-readable formatted duration.
+
+Example:
+    >>> _fmt_duration(3670)
+    "1h1m10s"
+\end{DoxyVerb}
+ \Hypertarget{namespaceepisodes__service_acbca346598093c54b2c719455c8860a1}\index{episodes\_service@{episodes\_service}!\_fmt\_hhmm@{\_fmt\_hhmm}}
+\index{\_fmt\_hhmm@{\_fmt\_hhmm}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{\_fmt\_hhmm()}{\_fmt\_hhmm()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_acbca346598093c54b2c719455c8860a1} 
+ str episodes\+\_\+service.\+\_\+fmt\+\_\+hhmm (\begin{DoxyParamCaption}\item[{str}]{ts\+\_\+iso}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Format an ISO timestamp into a human-readable "HH:MM" string.
+
+Args:
+    ts_iso (str): Timestamp in ISO 8601 format.
+
+Returns:
+    str: Hour and minute string.
+
+Example:
+    >>> _fmt_hhmm("2025-08-30T10:05:00Z")
+    "10:05"
+\end{DoxyVerb}
+ \Hypertarget{namespaceepisodes__service_aa6caf08408343b9e6bd890d3b84fbc83}\index{episodes\_service@{episodes\_service}!\_iso\_z@{\_iso\_z}}
+\index{\_iso\_z@{\_iso\_z}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{\_iso\_z()}{\_iso\_z()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_aa6caf08408343b9e6bd890d3b84fbc83} 
+ str episodes\+\_\+service.\+\_\+iso\+\_\+z (\begin{DoxyParamCaption}\item[{}]{ts}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Convert a timestamp to an ISO 8601 string with explicit timezone (Z or offset).
+
+Args:
+    ts: Input timestamp (string, datetime, or pandas-compatible).
+
+Returns:
+    str: ISO 8601 formatted timestamp string.
+
+Example:
+    >>> _iso_z("2025-08-30 10:00:00")
+    "2025-08-30T10:00:00+00:00"
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceepisodes__service_aa6caf08408343b9e6bd890d3b84fbc83_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceepisodes__service_a8be22fed9f90a6caa3412aadaba25636}\index{episodes\_service@{episodes\_service}!\_seconds\_between@{\_seconds\_between}}
+\index{\_seconds\_between@{\_seconds\_between}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{\_seconds\_between()}{\_seconds\_between()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a8be22fed9f90a6caa3412aadaba25636} 
+ float episodes\+\_\+service.\+\_\+seconds\+\_\+between (\begin{DoxyParamCaption}\item[{str}]{a\+\_\+iso}{, }\item[{str}]{b\+\_\+iso}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Compute the number of seconds between two ISO timestamps.
+
+Args:
+    a_iso (str): Start timestamp (ISO format).
+    b_iso (str): End timestamp (ISO format).
+
+Returns:
+    float: Difference in seconds.
+
+Example:
+    >>> _seconds_between("2025-08-30T10:00:00Z", "2025-08-30T10:05:00Z")
+    300.0
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceepisodes__service_a8be22fed9f90a6caa3412aadaba25636_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceepisodes__service_ad3943b158983f18f5626515acf5f340f}\index{episodes\_service@{episodes\_service}!\_simple\_slope\_per\_sec@{\_simple\_slope\_per\_sec}}
+\index{\_simple\_slope\_per\_sec@{\_simple\_slope\_per\_sec}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{\_simple\_slope\_per\_sec()}{\_simple\_slope\_per\_sec()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_ad3943b158983f18f5626515acf5f340f} 
+ float episodes\+\_\+service.\+\_\+simple\+\_\+slope\+\_\+per\+\_\+sec (\begin{DoxyParamCaption}\item[{List\mbox{[}str\mbox{]}}]{ts\+\_\+iso}{, }\item[{np.\+ndarray}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Compute slope of a time series (units per second) using least squares.
+
+Args:
+    ts_iso (List[str]): List of ISO timestamps.
+    x (np.ndarray): Corresponding values.
+
+Returns:
+    float: Estimated slope per second.
+
+Example:
+    >>> _simple_slope_per_sec(
+    ...   ["2025-08-30T10:00:00Z", "2025-08-30T10:10:00Z"],
+    ...   np.array([1.0, 2.0])
+    ... )
+    0.001666...
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceepisodes__service_ad3943b158983f18f5626515acf5f340f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceepisodes__service_a8687b013d03d3a4cc565dfcdf49c78b9}\index{episodes\_service@{episodes\_service}!\_window\_contrib\_vector@{\_window\_contrib\_vector}}
+\index{\_window\_contrib\_vector@{\_window\_contrib\_vector}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{\_window\_contrib\_vector()}{\_window\_contrib\_vector()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a8687b013d03d3a4cc565dfcdf49c78b9} 
+ np.\+ndarray episodes\+\_\+service.\+\_\+window\+\_\+contrib\+\_\+vector (\begin{DoxyParamCaption}\item[{Dict\mbox{[}str, Any\mbox{]}}]{metrics}{, }\item[{List\mbox{[}str\mbox{]}}]{features\+\_\+order}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Construct a vector of feature contributions from anomaly metrics.
+
+Args:
+    metrics (Dict[str, Any]): Metrics dictionary containing "p95_abs_z".
+    features_order (List[str]): Ordered list of features.
+
+Returns:
+    np.ndarray: Contribution vector aligned with feature order.
+
+Example:
+    >>> _window_contrib_vector({"p95_abs_z": {"cpu": 2.5}}, ["cpu", "mem"])
+    array([2.5, 0.0])
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceepisodes__service_a8687b013d03d3a4cc565dfcdf49c78b9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceepisodes__service_a955d8723e1788b54ca913d40c7dd4da2}\index{episodes\_service@{episodes\_service}!\_window\_dir\_vector@{\_window\_dir\_vector}}
+\index{\_window\_dir\_vector@{\_window\_dir\_vector}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{\_window\_dir\_vector()}{\_window\_dir\_vector()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a955d8723e1788b54ca913d40c7dd4da2} 
+ np.\+ndarray episodes\+\_\+service.\+\_\+window\+\_\+dir\+\_\+vector (\begin{DoxyParamCaption}\item[{Dict\mbox{[}str, Any\mbox{]}}]{metrics}{, }\item[{List\mbox{[}str\mbox{]}}]{features\+\_\+order}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Construct a direction vector from anomaly metrics (positive = up, negative = down).
+
+Args:
+    metrics (Dict[str, Any]): Metrics dictionary containing "sign_sum".
+    features_order (List[str]): Ordered list of features.
+
+Returns:
+    np.ndarray: Direction vector aligned with feature order.
+
+Example:
+    >>> _window_dir_vector({"sign_sum": {"cpu": -1}}, ["cpu", "mem"])
+    array([-1.0, 0.0])
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceepisodes__service_a955d8723e1788b54ca913d40c7dd4da2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceepisodes__service_a22362dd2735333df4b2c0fb702574c35}\index{episodes\_service@{episodes\_service}!\_window\_severity\_from\_metrics@{\_window\_severity\_from\_metrics}}
+\index{\_window\_severity\_from\_metrics@{\_window\_severity\_from\_metrics}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{\_window\_severity\_from\_metrics()}{\_window\_severity\_from\_metrics()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a22362dd2735333df4b2c0fb702574c35} 
+ float episodes\+\_\+service.\+\_\+window\+\_\+severity\+\_\+from\+\_\+metrics (\begin{DoxyParamCaption}\item[{Dict\mbox{[}str, Any\mbox{]}}]{metrics}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Estimate window severity based on anomaly metrics.
+
+Args:
+    metrics (Dict[str, Any]): Metrics dictionary containing "p95_abs_z" values.
+
+Returns:
+    float: Average severity score (0.0 if unavailable).
+
+Example:
+    >>> _window_severity_from_metrics({"p95_abs_z": {"cpu": 2.5, "mem": 3.1}})
+    2.8
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceepisodes__service_a22362dd2735333df4b2c0fb702574c35_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceepisodes__service_a453fe5f23e76c17452c5116a20561837}\index{episodes\_service@{episodes\_service}!\_zero\_crossings@{\_zero\_crossings}}
+\index{\_zero\_crossings@{\_zero\_crossings}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{\_zero\_crossings()}{\_zero\_crossings()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a453fe5f23e76c17452c5116a20561837} 
+ int episodes\+\_\+service.\+\_\+zero\+\_\+crossings (\begin{DoxyParamCaption}\item[{np.\+ndarray}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Count zero crossings in a signal (used to detect oscillations).
+
+Args:
+    x (np.ndarray): Input signal.
+
+Returns:
+    int: Number of zero crossings.
+
+Example:
+    >>> _zero_crossings(np.array([1, -1, 1, -1]))
+    3
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceepisodes__service_a453fe5f23e76c17452c5116a20561837_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceepisodes__service_a6bac97e7834c6133f93bf9d457591d1e}\index{episodes\_service@{episodes\_service}!build\_episodes\_for\_pod@{build\_episodes\_for\_pod}}
+\index{build\_episodes\_for\_pod@{build\_episodes\_for\_pod}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{build\_episodes\_for\_pod()}{build\_episodes\_for\_pod()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a6bac97e7834c6133f93bf9d457591d1e} 
+ Dict\mbox{[}str, Any\mbox{]} episodes\+\_\+service.\+build\+\_\+episodes\+\_\+for\+\_\+pod (\begin{DoxyParamCaption}\item[{str}]{pod\+\_\+id}{, }\item[{int }]{max\+\_\+gap\+\_\+sec}{ = {\ttfamily 120}, }\item[{int }]{top\+\_\+k}{ = {\ttfamily 5}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Aggregate anomalous windows for a pod into episodes.
+
+Args:
+    pod_id (str): Identifier of the pod.
+    max_gap_sec (int, optional): Maximum gap (in seconds) allowed between anomalous windows
+        for them to be merged into a single episode. Defaults to 120.
+    top_k (int, optional): Number of top episodes to keep (ranked by severity). Defaults to 5.
+
+Returns:
+    Dict[str, Any]: Summary containing episodes and their metrics.
+
+Example:
+    >>> build_episodes_for_pod("pod-123")
+    {
+        "pod_id": "pod-123",
+        "episodes": [
+            {"episode_id": 1, "duration": 300, "severity": "high"},
+            {"episode_id": 2, "duration": 120, "severity": "medium"}
+        ]
+    }
+
+Raises:
+    KeyError: If no anomaly data is available for the pod.
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceepisodes__service_a6bac97e7834c6133f93bf9d457591d1e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=339pt]{namespaceepisodes__service_a6bac97e7834c6133f93bf9d457591d1e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespaceepisodes__service_a185ee8cebd67d3752e981a31fc8d1ed5}\index{episodes\_service@{episodes\_service}!get\_episode\_detail@{get\_episode\_detail}}
+\index{get\_episode\_detail@{get\_episode\_detail}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{get\_episode\_detail()}{get\_episode\_detail()}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a185ee8cebd67d3752e981a31fc8d1ed5} 
+ Episode\+Detail\+Response episodes\+\_\+service.\+get\+\_\+episode\+\_\+detail (\begin{DoxyParamCaption}\item[{str}]{pod\+\_\+id}{, }\item[{int}]{episode\+\_\+id}{, }\item[{\texorpdfstring{$\ast$}{*}}]{}{, }\item[{List\mbox{[}str\mbox{]}}]{feature\+\_\+list}{, }\item[{bool }]{normalized}{ = {\ttfamily True}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Retrieve detailed diagnostics for a single anomalous episode.
+
+Args:
+    pod_id (str): Identifier of the pod.
+    episode_id (int): ID of the episode to inspect.
+    feature_list (List[str]): Features to include in the response.
+    normalized (bool, optional): Whether to return normalized (z-scored) values. Defaults to True.
+
+Returns:
+    Dict[str, Any]: Episode details including time series, diagnostics, and feature attributions.
+
+Example:
+    >>> get_episode_detail("pod-123", 1, ["cpu_usage", "memory_rss"])
+    {
+        "episode_id": 1,
+        "header": {"duration": 300, "severity": "high"},
+        "diagnostics": {"peak_z": 3.1, "dominant_feature": "cpu_usage"},
+        "series": {"cpu_usage": [...], "memory_rss": [...]}
+    }
+
+Raises:
+    KeyError: If episode or pod data is not found.
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespaceepisodes__service_a185ee8cebd67d3752e981a31fc8d1ed5_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-var-members}
+\Hypertarget{namespaceepisodes__service_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespaceepisodes__service_a44c7700f79d1b535cfaf35ca33ae6734}\index{episodes\_service@{episodes\_service}!\_EP\_CACHE@{\_EP\_CACHE}}
+\index{\_EP\_CACHE@{\_EP\_CACHE}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{\_EP\_CACHE}{\_EP\_CACHE}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a44c7700f79d1b535cfaf35ca33ae6734} 
+dict episodes\+\_\+service.\+\_\+\+EP\+\_\+\+CACHE = \{\}\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{namespaceepisodes__service_a766ef49ba8bbf998576b4fedeae4b077}\index{episodes\_service@{episodes\_service}!DRIFT\_SLOPE@{DRIFT\_SLOPE}}
+\index{DRIFT\_SLOPE@{DRIFT\_SLOPE}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{DRIFT\_SLOPE}{DRIFT\_SLOPE}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a766ef49ba8bbf998576b4fedeae4b077} 
+float episodes\+\_\+service.\+DRIFT\+\_\+\+SLOPE = 0.\+005}
+
+\Hypertarget{namespaceepisodes__service_a8d0030fcab77ade66868d1570dbd7973}\index{episodes\_service@{episodes\_service}!FLAT\_VAR\_MAX@{FLAT\_VAR\_MAX}}
+\index{FLAT\_VAR\_MAX@{FLAT\_VAR\_MAX}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{FLAT\_VAR\_MAX}{FLAT\_VAR\_MAX}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a8d0030fcab77ade66868d1570dbd7973} 
+float episodes\+\_\+service.\+FLAT\+\_\+\+VAR\+\_\+\+MAX = 0.\+05}
+
+\Hypertarget{namespaceepisodes__service_aed4a6008c15397ebb8fe55bdc95ed217}\index{episodes\_service@{episodes\_service}!FLAT\_ZMAX\_MAX@{FLAT\_ZMAX\_MAX}}
+\index{FLAT\_ZMAX\_MAX@{FLAT\_ZMAX\_MAX}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{FLAT\_ZMAX\_MAX}{FLAT\_ZMAX\_MAX}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_aed4a6008c15397ebb8fe55bdc95ed217} 
+float episodes\+\_\+service.\+FLAT\+\_\+\+ZMAX\+\_\+\+MAX = 0.\+5}
+
+\Hypertarget{namespaceepisodes__service_a27b4f044d3c00150903d7bcc3b5c1af3}\index{episodes\_service@{episodes\_service}!OSC\_MIN\_HZ@{OSC\_MIN\_HZ}}
+\index{OSC\_MIN\_HZ@{OSC\_MIN\_HZ}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{OSC\_MIN\_HZ}{OSC\_MIN\_HZ}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a27b4f044d3c00150903d7bcc3b5c1af3} 
+float episodes\+\_\+service.\+OSC\+\_\+\+MIN\+\_\+\+HZ = 0.\+02}
+
+\Hypertarget{namespaceepisodes__service_ae1e9096452ff6c0f6e7159c3f0172f27}\index{episodes\_service@{episodes\_service}!SPIKE\_MAX\_FRACTION@{SPIKE\_MAX\_FRACTION}}
+\index{SPIKE\_MAX\_FRACTION@{SPIKE\_MAX\_FRACTION}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{SPIKE\_MAX\_FRACTION}{SPIKE\_MAX\_FRACTION}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_ae1e9096452ff6c0f6e7159c3f0172f27} 
+float episodes\+\_\+service.\+SPIKE\+\_\+\+MAX\+\_\+\+FRACTION = 0.\+2}
+
+\Hypertarget{namespaceepisodes__service_a60c4b0ea2b10e377a7d18ef6d3da74fc}\index{episodes\_service@{episodes\_service}!STEP\_MAG@{STEP\_MAG}}
+\index{STEP\_MAG@{STEP\_MAG}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{STEP\_MAG}{STEP\_MAG}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a60c4b0ea2b10e377a7d18ef6d3da74fc} 
+float episodes\+\_\+service.\+STEP\+\_\+\+MAG = 1.\+5}
+
+\Hypertarget{namespaceepisodes__service_a21ec4b37fb0b13f36994dc5b891bdbfb}\index{episodes\_service@{episodes\_service}!STEP\_MAG\_LIMIT\_FOR\_DRIFT@{STEP\_MAG\_LIMIT\_FOR\_DRIFT}}
+\index{STEP\_MAG\_LIMIT\_FOR\_DRIFT@{STEP\_MAG\_LIMIT\_FOR\_DRIFT}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{STEP\_MAG\_LIMIT\_FOR\_DRIFT}{STEP\_MAG\_LIMIT\_FOR\_DRIFT}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a21ec4b37fb0b13f36994dc5b891bdbfb} 
+float episodes\+\_\+service.\+STEP\+\_\+\+MAG\+\_\+\+LIMIT\+\_\+\+FOR\+\_\+\+DRIFT = 1.\+0}
+
+\Hypertarget{namespaceepisodes__service_a6c1f14ad3e8de07b1f990ab08492ec00}\index{episodes\_service@{episodes\_service}!VAR\_SURGE\_RATIO@{VAR\_SURGE\_RATIO}}
+\index{VAR\_SURGE\_RATIO@{VAR\_SURGE\_RATIO}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{VAR\_SURGE\_RATIO}{VAR\_SURGE\_RATIO}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a6c1f14ad3e8de07b1f990ab08492ec00} 
+float episodes\+\_\+service.\+VAR\+\_\+\+SURGE\+\_\+\+RATIO = 3.\+0}
+
+\Hypertarget{namespaceepisodes__service_aca05724e95e9bcdfffe10f96c58db693}\index{episodes\_service@{episodes\_service}!Z\_BURST@{Z\_BURST}}
+\index{Z\_BURST@{Z\_BURST}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{Z\_BURST}{Z\_BURST}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_aca05724e95e9bcdfffe10f96c58db693} 
+float episodes\+\_\+service.\+Z\+\_\+\+BURST = 2.\+0}
+
+\Hypertarget{namespaceepisodes__service_a93f680f9cdf839c3a4387b8bccfa8b58}\index{episodes\_service@{episodes\_service}!Z\_PEAK\_MIN@{Z\_PEAK\_MIN}}
+\index{Z\_PEAK\_MIN@{Z\_PEAK\_MIN}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{Z\_PEAK\_MIN}{Z\_PEAK\_MIN}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_a93f680f9cdf839c3a4387b8bccfa8b58} 
+float episodes\+\_\+service.\+Z\+\_\+\+PEAK\+\_\+\+MIN = 1.\+0}
+
+\Hypertarget{namespaceepisodes__service_aafb14afdad165d7b600cf503845ff1e5}\index{episodes\_service@{episodes\_service}!Z\_SPIKE@{Z\_SPIKE}}
+\index{Z\_SPIKE@{Z\_SPIKE}!episodes\_service@{episodes\_service}}
+\doxysubsubsection{\texorpdfstring{Z\_SPIKE}{Z\_SPIKE}}
+{\footnotesize\ttfamily \label{namespaceepisodes__service_aafb14afdad165d7b600cf503845ff1e5} 
+float episodes\+\_\+service.\+Z\+\_\+\+SPIKE = 3.\+0}
+

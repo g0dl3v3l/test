@@ -1,0 +1,65 @@
+\doxysection{transform\+\_\+schemas.\+Transform\+Request Class Reference}
+\hypertarget{classtransform__schemas_1_1_transform_request}{}\label{classtransform__schemas_1_1_transform_request}\index{transform\_schemas.TransformRequest@{transform\_schemas.TransformRequest}}
+
+
+Inheritance diagram for transform\+\_\+schemas.\+Transform\+Request\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=230pt]{classtransform__schemas_1_1_transform_request__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for transform\+\_\+schemas.\+Transform\+Request\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=230pt]{classtransform__schemas_1_1_transform_request__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Dict \mbox{\hyperlink{classtransform__schemas_1_1_transform_request_a7697187cdb6cb6cca7663ec1a5b00ff0}{metrics}} \mbox{[}str, float\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Schema for requesting feature transformation on a single pod metrics record.
+
+Attributes:
+    pod_id (str): Identifier for the pod.
+    timestamp (str): Timestamp of the record (ISO 8601 format).
+    pod_state (str): Current state of the pod (e.g., "Running", "Pending").
+    metrics (Dict[str, float]): Dictionary of raw metric values (CPU, memory, etc.).
+
+Example request:
+    {
+        "pod_id": "pod-123",
+        "timestamp": "2025-08-30T10:00:00Z",
+        "pod_state": "Running",
+        "metrics": {
+            "cpu_usage": 0.7,
+            "memory_rss": 512.4
+        }
+    }
+\end{DoxyVerb}
+ 
+
+\label{doc-variable-members}
+\Hypertarget{classtransform__schemas_1_1_transform_request_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classtransform__schemas_1_1_transform_request_a7697187cdb6cb6cca7663ec1a5b00ff0}\index{transform\_schemas.TransformRequest@{transform\_schemas.TransformRequest}!metrics@{metrics}}
+\index{metrics@{metrics}!transform\_schemas.TransformRequest@{transform\_schemas.TransformRequest}}
+\doxysubsubsection{\texorpdfstring{metrics}{metrics}}
+{\footnotesize\ttfamily \label{classtransform__schemas_1_1_transform_request_a7697187cdb6cb6cca7663ec1a5b00ff0} 
+Dict transform\+\_\+schemas.\+Transform\+Request.\+metrics \mbox{[}str, float\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Anomalyzer\+API/app/schemas/\mbox{\hyperlink{transform__schemas_8py}{transform\+\_\+schemas.\+py}}\end{DoxyCompactItemize}

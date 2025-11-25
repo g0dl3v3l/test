@@ -1,0 +1,104 @@
+\doxysection{train Namespace Reference}
+\hypertarget{namespacetrain}{}\label{namespacetrain}\index{train@{train}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetrain_a8b89b6ddef6ede91fc57a8d4ac95d40d}{train\+\_\+models}} (Train\+Model\+Request req)
+\item 
+\mbox{\hyperlink{namespacetrain_a5fd008da0f31b054bee38bf6adcd59e9}{train\+\_\+models\+\_\+with\+\_\+grid\+\_\+search}} (Train\+With\+Grid\+Search\+Request req)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetrain_ab2baf7b48988513e79a8a877854f6740}{router}} = APIRouter(prefix="{}/train"{}, tags=\mbox{[}"{}train"{}\mbox{]})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file train.py
+@ingroup Routers
+@brief API router for training ML models on labeled datasets.
+
+This router provides endpoints for training models directly and
+performing grid search hyperparameter tuning.
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespacetrain_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacetrain_a8b89b6ddef6ede91fc57a8d4ac95d40d}\index{train@{train}!train\_models@{train\_models}}
+\index{train\_models@{train\_models}!train@{train}}
+\doxysubsubsection{\texorpdfstring{train\_models()}{train\_models()}}
+{\footnotesize\ttfamily \label{namespacetrain_a8b89b6ddef6ede91fc57a8d4ac95d40d} 
+train.\+train\+\_\+models (\begin{DoxyParamCaption}\item[{Train\+Model\+Request}]{req}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Train anomaly detection models on labeled dataset.
+
+Accepts a request specifying which models to train, then fits them
+on the prepared training data. Returns training metrics and results.
+
+@param req TrainModelRequest JSON body.
+@returns TrainModelResponse JSON object.
+
+### Example Request
+```json
+{
+  "models": ["isolation_forest", "lstm_vae"]
+}
+```
+
+### Example Response
+```json
+{
+  "trained_models": [
+    { "name": "isolation_forest", "accuracy": 0.87 },
+    { "name": "lstm_vae", "accuracy": 0.91 }
+  ]
+}
+```
+\end{DoxyVerb}
+ \Hypertarget{namespacetrain_a5fd008da0f31b054bee38bf6adcd59e9}\index{train@{train}!train\_models\_with\_grid\_search@{train\_models\_with\_grid\_search}}
+\index{train\_models\_with\_grid\_search@{train\_models\_with\_grid\_search}!train@{train}}
+\doxysubsubsection{\texorpdfstring{train\_models\_with\_grid\_search()}{train\_models\_with\_grid\_search()}}
+{\footnotesize\ttfamily \label{namespacetrain_a5fd008da0f31b054bee38bf6adcd59e9} 
+train.\+train\+\_\+models\+\_\+with\+\_\+grid\+\_\+search (\begin{DoxyParamCaption}\item[{Train\+With\+Grid\+Search\+Request}]{req}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Train models with hyperparameter tuning.
+
+Performs grid search over specified hyperparameter ranges,
+trains models, and reports best-performing configurations.
+
+@param req TrainWithGridSearchRequest JSON body.
+@returns TrainWithGridSearchResponse JSON object.
+
+### Example Request
+```json
+{
+  "models": ["isolation_forest"]
+}
+```
+
+### Example Response
+```json
+{
+  "grid_search_results": {
+    "isolation_forest": {
+      "best_params": { "n_estimators": 200 },
+      "best_score": 0.89
+    }
+  }
+}
+```
+\end{DoxyVerb}
+ 
+
+\label{doc-var-members}
+\Hypertarget{namespacetrain_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacetrain_ab2baf7b48988513e79a8a877854f6740}\index{train@{train}!router@{router}}
+\index{router@{router}!train@{train}}
+\doxysubsubsection{\texorpdfstring{router}{router}}
+{\footnotesize\ttfamily \label{namespacetrain_ab2baf7b48988513e79a8a877854f6740} 
+train.\+router = APIRouter(prefix="{}/train"{}, tags=\mbox{[}"{}train"{}\mbox{]})}
+

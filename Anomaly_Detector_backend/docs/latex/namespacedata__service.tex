@@ -1,0 +1,231 @@
+\doxysection{data\+\_\+service Namespace Reference}
+\hypertarget{namespacedata__service}{}\label{namespacedata__service}\index{data\_service@{data\_service}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+Path \mbox{\hyperlink{namespacedata__service_a2bdd2800e9ad18e3e31d77f3ceecc7b9}{write\+\_\+baseline\+\_\+how\+\_\+json}} (pd.\+Data\+Frame df\+\_\+raw, list features, Path out\+\_\+path, \texorpdfstring{$\ast$}{*}, int min\+\_\+samples=60, float trim\+\_\+frac=0.\+02, float eps\+\_\+std=1e-\/3)
+\item 
+str \mbox{\hyperlink{namespacedata__service_acae269b56e1b6f39c515aa306fc9ecc8}{get\+\_\+base\+\_\+pod\+\_\+name}} (str pod\+\_\+id)
+\item 
+None \mbox{\hyperlink{namespacedata__service_a4f1b4cfe62d748e906325cecbacab82a}{download\+\_\+all\+\_\+from\+\_\+s3}} (str bucket, str prefix)
+\item 
+List\mbox{[}str\mbox{]} \mbox{\hyperlink{namespacedata__service_ab5001c2afeb6bff52a678cdedcb6cbf5}{download\+\_\+data\+\_\+for\+\_\+last\+\_\+hours}} (str bucket, str prefix, int historical\+\_\+hours=HISTORICAL\+\_\+\+HOURS, str download\+\_\+dir=EXTERNAL\+\_\+\+DATA\+\_\+\+DIR)
+\item 
+\mbox{\hyperlink{namespacedata__service_ab0702cd27b7638a46e97e1c7f64e5748}{feature\+\_\+engineer\+\_\+and\+\_\+label}} (str latest\+\_\+interim\+\_\+dataset\+\_\+dir=INTERIM\+\_\+\+DATA\+\_\+\+DIR, str save\+\_\+labeled\+\_\+dataset\+\_\+dir=PROCESSED\+\_\+\+DATA\+\_\+\+DIR)
+\item 
+List\mbox{[}str\mbox{]} \mbox{\hyperlink{namespacedata__service_aa7dadcf914420b491f70b8547e09b15c}{prepare\+\_\+data}} (str data\+\_\+dir=EXTERNAL\+\_\+\+DATA\+\_\+\+DIR, str save\+\_\+dir=INTERIM\+\_\+\+DATA\+\_\+\+DIR, int last\+\_\+hours=HISTORICAL\+\_\+\+HOURS)
+\item 
+List\mbox{[}str\mbox{]} \mbox{\hyperlink{namespacedata__service_aefb0f7e60ff22b65a399c642d0f35f20}{prepare\+\_\+data\+\_\+realtime}} (str data\+\_\+dir=RAW\+\_\+\+REAL\+\_\+\+TIME\+\_\+\+DATA\+\_\+\+DIR, str save\+\_\+dir=PROCESSED\+\_\+\+REAL\+\_\+\+TIME\+\_\+\+DATA\+\_\+\+DIR)
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespacedata__service_ae2be1545a3543d04222b19ac1b42fb96}{transform\+\_\+record}} (Dict\mbox{[}str, Any\mbox{]} raw\+\_\+row)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file data_service.py
+@package Services
+@ingroup Services
+@brief Provides data ingestion, preparation, feature engineering, and transformation services.
+
+This module handles interactions with raw data sources (S3 buckets),
+preprocessing (CSV to interim format), feature engineering,
+and applying labeling strategies. It is primarily used by the `/data`
+and `/transform` API endpoints.
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespacedata__service_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacedata__service_a4f1b4cfe62d748e906325cecbacab82a}\index{data\_service@{data\_service}!download\_all\_from\_s3@{download\_all\_from\_s3}}
+\index{download\_all\_from\_s3@{download\_all\_from\_s3}!data\_service@{data\_service}}
+\doxysubsubsection{\texorpdfstring{download\_all\_from\_s3()}{download\_all\_from\_s3()}}
+{\footnotesize\ttfamily \label{namespacedata__service_a4f1b4cfe62d748e906325cecbacab82a} 
+ None data\+\_\+service.\+download\+\_\+all\+\_\+from\+\_\+s3 (\begin{DoxyParamCaption}\item[{str}]{bucket}{, }\item[{str}]{prefix}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Download all Kubernetes metric files from an S3 bucket under a given prefix.
+
+Args:
+    bucket (str): Name of the S3 bucket.
+    prefix (str): Key prefix within the bucket.
+
+Returns:
+    List[str]: List of downloaded file keys.
+
+Example:
+    >>> download_all_from_s3("metrics-bucket", "k8s/raw/")
+    ["k8s/raw/metrics_2025-08-29T00:00:00.csv", "k8s/raw/metrics_2025-08-30T00:00:00.csv"]
+
+Raises:
+    Exception: If download fails (e.g., S3 connection issues).
+\end{DoxyVerb}
+ \Hypertarget{namespacedata__service_ab5001c2afeb6bff52a678cdedcb6cbf5}\index{data\_service@{data\_service}!download\_data\_for\_last\_hours@{download\_data\_for\_last\_hours}}
+\index{download\_data\_for\_last\_hours@{download\_data\_for\_last\_hours}!data\_service@{data\_service}}
+\doxysubsubsection{\texorpdfstring{download\_data\_for\_last\_hours()}{download\_data\_for\_last\_hours()}}
+{\footnotesize\ttfamily \label{namespacedata__service_ab5001c2afeb6bff52a678cdedcb6cbf5} 
+ List\mbox{[}str\mbox{]} data\+\_\+service.\+download\+\_\+data\+\_\+for\+\_\+last\+\_\+hours (\begin{DoxyParamCaption}\item[{str}]{bucket}{, }\item[{str}]{prefix}{, }\item[{int }]{historical\+\_\+hours}{ = {\ttfamily HISTORICAL\+\_\+HOURS}, }\item[{str}]{download\+\_\+dir}{ = {\ttfamily EXTERNAL\+\_\+DATA\+\_\+DIR}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Download metrics files from S3 covering the most recent N hours.
+
+Args:
+    bucket (str): Name of the S3 bucket.
+    prefix (str): Key prefix within the bucket.
+    last_hours (int): Number of hours of recent data to fetch.
+
+Returns:
+    List[str]: List of downloaded file keys.
+
+Example:
+    >>> download_data_for_last_hours("metrics-bucket", "k8s/raw/", 6)
+    ["k8s/raw/metrics_2025-08-30T04:00:00.csv", "k8s/raw/metrics_2025-08-30T05:00:00.csv"]
+\end{DoxyVerb}
+ \Hypertarget{namespacedata__service_ab0702cd27b7638a46e97e1c7f64e5748}\index{data\_service@{data\_service}!feature\_engineer\_and\_label@{feature\_engineer\_and\_label}}
+\index{feature\_engineer\_and\_label@{feature\_engineer\_and\_label}!data\_service@{data\_service}}
+\doxysubsubsection{\texorpdfstring{feature\_engineer\_and\_label()}{feature\_engineer\_and\_label()}}
+{\footnotesize\ttfamily \label{namespacedata__service_ab0702cd27b7638a46e97e1c7f64e5748} 
+data\+\_\+service.\+feature\+\_\+engineer\+\_\+and\+\_\+label (\begin{DoxyParamCaption}\item[{str }]{latest\+\_\+interim\+\_\+dataset\+\_\+dir}{ = {\ttfamily INTERIM\+\_\+DATA\+\_\+DIR}, }\item[{str}]{save\+\_\+labeled\+\_\+dataset\+\_\+dir}{ = {\ttfamily PROCESSED\+\_\+DATA\+\_\+DIR}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Generate rolling-window features and apply unsupervised models to label data.
+
+Returns:
+    Tuple[List[str], List[str]]:
+        - files (List[str]): List of feature-engineered file paths.
+        - features_engineered (List[str]): Names of engineered features.
+
+Example response:
+    {
+        "files_prepared": ["features_2025-08-30T00.csv"],
+        "features_engineered": ["cpu_usage_mean_5m", "memory_rss_std_10m"]
+    }
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=324pt]{namespacedata__service_ab0702cd27b7638a46e97e1c7f64e5748_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacedata__service_acae269b56e1b6f39c515aa306fc9ecc8}\index{data\_service@{data\_service}!get\_base\_pod\_name@{get\_base\_pod\_name}}
+\index{get\_base\_pod\_name@{get\_base\_pod\_name}!data\_service@{data\_service}}
+\doxysubsubsection{\texorpdfstring{get\_base\_pod\_name()}{get\_base\_pod\_name()}}
+{\footnotesize\ttfamily \label{namespacedata__service_acae269b56e1b6f39c515aa306fc9ecc8} 
+ str data\+\_\+service.\+get\+\_\+base\+\_\+pod\+\_\+name (\begin{DoxyParamCaption}\item[{str}]{pod\+\_\+id}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Strip off Kubernetes suffixes (version + random IDs) to get the service name.
+Logic:
+  - If the 3rd-from-last segment starts with 'v' + digits, drop last 3 segments.
+  - Otherwise drop the last 2 segments (random IDs).
+\end{DoxyVerb}
+ \Hypertarget{namespacedata__service_aa7dadcf914420b491f70b8547e09b15c}\index{data\_service@{data\_service}!prepare\_data@{prepare\_data}}
+\index{prepare\_data@{prepare\_data}!data\_service@{data\_service}}
+\doxysubsubsection{\texorpdfstring{prepare\_data()}{prepare\_data()}}
+{\footnotesize\ttfamily \label{namespacedata__service_aa7dadcf914420b491f70b8547e09b15c} 
+ List\mbox{[}str\mbox{]} data\+\_\+service.\+prepare\+\_\+data (\begin{DoxyParamCaption}\item[{str }]{data\+\_\+dir}{ = {\ttfamily EXTERNAL\+\_\+DATA\+\_\+DIR}, }\item[{str }]{save\+\_\+dir}{ = {\ttfamily INTERIM\+\_\+DATA\+\_\+DIR}, }\item[{int }]{last\+\_\+hours}{ = {\ttfamily HISTORICAL\+\_\+HOURS}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Convert raw CSV metrics into long-form interim CSVs for downstream processing.
+
+Args:
+    last_hours (int): Number of recent hours to include in preparation.
+
+Returns:
+    List[str]: List of prepared file paths.
+
+Example:
+    >>> prepare_data(12)
+    ["prepared/metrics_long_2025-08-30T00.csv", "prepared/metrics_long_2025-08-30T01.csv"]
+\end{DoxyVerb}
+ \Hypertarget{namespacedata__service_aefb0f7e60ff22b65a399c642d0f35f20}\index{data\_service@{data\_service}!prepare\_data\_realtime@{prepare\_data\_realtime}}
+\index{prepare\_data\_realtime@{prepare\_data\_realtime}!data\_service@{data\_service}}
+\doxysubsubsection{\texorpdfstring{prepare\_data\_realtime()}{prepare\_data\_realtime()}}
+{\footnotesize\ttfamily \label{namespacedata__service_aefb0f7e60ff22b65a399c642d0f35f20} 
+ List\mbox{[}str\mbox{]} data\+\_\+service.\+prepare\+\_\+data\+\_\+realtime (\begin{DoxyParamCaption}\item[{str}]{data\+\_\+dir}{ = {\ttfamily RAW\+\_\+REAL\+\_\+TIME\+\_\+DATA\+\_\+DIR}, }\item[{str }]{save\+\_\+dir}{ = {\ttfamily PROCESSED\+\_\+REAL\+\_\+TIME\+\_\+DATA\+\_\+DIR}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Prepare real-time data by downloading recent metrics from S3 and converting them
+into long-form interim CSVs suitable for inference.
+
+Args:
+    bucket (str): Name of the S3 bucket.
+    prefix (str): Key prefix within the bucket.
+    last_hours (int): Number of recent hours to fetch and prepare.
+
+Returns:
+    List[str]: List of prepared file paths.
+
+Example:
+    >>> prepare_data_realtime("metrics-bucket", "k8s/live/", 1)
+    ["prepared/metrics_long_2025-08-30T10.csv"]
+
+Notes:
+    This function is intended for **real-time inference pipelines**,
+    where low-latency preparation of recent data is critical.
+\end{DoxyVerb}
+ \Hypertarget{namespacedata__service_ae2be1545a3543d04222b19ac1b42fb96}\index{data\_service@{data\_service}!transform\_record@{transform\_record}}
+\index{transform\_record@{transform\_record}!data\_service@{data\_service}}
+\doxysubsubsection{\texorpdfstring{transform\_record()}{transform\_record()}}
+{\footnotesize\ttfamily \label{namespacedata__service_ae2be1545a3543d04222b19ac1b42fb96} 
+ Dict\mbox{[}str, Any\mbox{]} data\+\_\+service.\+transform\+\_\+record (\begin{DoxyParamCaption}\item[{Dict\mbox{[}str, Any\mbox{]}}]{raw\+\_\+row}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Apply feature engineering on a single metrics record.
+
+Args:
+    raw_row (Dict[str, Any]): Dictionary containing raw pod metrics. 
+        Expected keys: "pod", "timestamp", "pod_state", plus metric values.
+
+Returns:
+    Dict[str, Any]: Transformed record with engineered features.
+
+Example:
+    >>> transform_record({
+    ...   "pod": "pod-123",
+    ...   "timestamp": "2025-08-30T10:00:00Z",
+    ...   "pod_state": "Running",
+    ...   "cpu_usage": 0.7,
+    ...   "memory_rss": 512
+    ... })
+    {
+        "pod_id": "pod-123",
+        "timestamp": "2025-08-30T10:00:00Z",
+        "pod_state": "Running",
+        "features": {"cpu_usage_mean_5m": 0.68, "memory_rss_std_5m": 12.1}
+    }
+\end{DoxyVerb}
+ \Hypertarget{namespacedata__service_a2bdd2800e9ad18e3e31d77f3ceecc7b9}\index{data\_service@{data\_service}!write\_baseline\_how\_json@{write\_baseline\_how\_json}}
+\index{write\_baseline\_how\_json@{write\_baseline\_how\_json}!data\_service@{data\_service}}
+\doxysubsubsection{\texorpdfstring{write\_baseline\_how\_json()}{write\_baseline\_how\_json()}}
+{\footnotesize\ttfamily \label{namespacedata__service_a2bdd2800e9ad18e3e31d77f3ceecc7b9} 
+ Path data\+\_\+service.\+write\+\_\+baseline\+\_\+how\+\_\+json (\begin{DoxyParamCaption}\item[{pd.\+Data\+Frame}]{df\+\_\+raw}{, }\item[{list}]{features}{, }\item[{Path}]{out\+\_\+path}{, }\item[{\texorpdfstring{$\ast$}{*}}]{}{, }\item[{int }]{min\+\_\+samples}{ = {\ttfamily 60}, }\item[{float }]{trim\+\_\+frac}{ = {\ttfamily 0.02}, }\item[{float }]{eps\+\_\+std}{ = {\ttfamily 1e-\/3}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Build hour-of-week (0..167) baselines for each (base_pod, feature):
+
+  - mean_raw / std_raw         : robust(ish) (trimmed) estimates in RAW units
+  - p5_raw / median_raw / p95_raw : raw quantiles for the HoW
+  - p5_z / median_z / p95_z    : empirical z-quantiles for the HoW
+  - n                          : sample count used for that HoW bin
+
+Fallback if a HoW bin has < min_samples:
+  - Use per-(base_pod, feature) GLOBAL mean/std (trimmed) and GLOBAL raw quantiles.
+  - Use default z-bands: p5_z=-1.64, median_z=0, p95_z=1.64.
+
+Output JSON shape:
+  {
+    "<base_pod>": {
+      "<feature>": {
+        "0":   {"median_z": .., "p5_z": .., "p95_z": ..,
+                "mean_raw": .., "std_raw": ..,
+                "median_raw": .., "p5_raw": .., "p95_raw": ..,
+                "n": ..},
+        ...
+        "167": {...}
+      }
+    }
+  }
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=324pt]{namespacedata__service_a2bdd2800e9ad18e3e31d77f3ceecc7b9_icgraph}
+\end{center}
+\end{figure}

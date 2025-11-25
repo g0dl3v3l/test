@@ -1,0 +1,54 @@
+\doxysection{model\+\_\+service Namespace Reference}
+\hypertarget{namespacemodel__service}{}\label{namespacemodel__service}\index{model\_service@{model\_service}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespacemodel__service_a927a95500a9987803867e0a63758fe8c}{get\+\_\+model\+\_\+info}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file model_service.py
+@ingroup Services
+@brief Provides metadata about the currently active ML model.
+
+This service abstracts fetching details of the model in use
+for inference. It exposes coefficients, versioning, and
+thresholds without exposing internals of the model implementation.
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespacemodel__service_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacemodel__service_a927a95500a9987803867e0a63758fe8c}\index{model\_service@{model\_service}!get\_model\_info@{get\_model\_info}}
+\index{get\_model\_info@{get\_model\_info}!model\_service@{model\_service}}
+\doxysubsubsection{\texorpdfstring{get\_model\_info()}{get\_model\_info()}}
+{\footnotesize\ttfamily \label{namespacemodel__service_a927a95500a9987803867e0a63758fe8c} 
+ Dict\mbox{[}str, Any\mbox{]} model\+\_\+service.\+get\+\_\+model\+\_\+info (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Retrieve metadata of the currently active model.
+
+Queries the model registry or memory object to return details
+about the loaded model, including:
+  - Model name (e.g., LSTM-VAE, Isolation Forest).
+  - Version identifier.
+  - Feature coefficients (if applicable).
+  - Anomaly threshold percentile.
+
+@returns Dictionary of model metadata.
+
+### Example Response
+```json
+{
+  "model_name": "LSTM-VAE",
+  "version": "v1.2.0",
+  "coefficients": {
+    "cpu_usage": 0.45,
+    "memory_usage": -0.12
+  },
+  "anomaly_threshold_percentile": 95
+}
+```
+\end{DoxyVerb}
+ 

@@ -1,0 +1,26 @@
+\doxysection{Anomalyzer\+API/app/services/data\+\_\+service.py File Reference}
+\hypertarget{data__service_8py}{}\label{data__service_8py}\index{AnomalyzerAPI/app/services/data\_service.py@{AnomalyzerAPI/app/services/data\_service.py}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacedata__service}{data\+\_\+service}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+Path \mbox{\hyperlink{namespacedata__service_a2bdd2800e9ad18e3e31d77f3ceecc7b9}{data\+\_\+service.\+write\+\_\+baseline\+\_\+how\+\_\+json}} (pd.\+Data\+Frame df\+\_\+raw, list features, Path out\+\_\+path, \texorpdfstring{$\ast$}{*}, int min\+\_\+samples=60, float trim\+\_\+frac=0.\+02, float eps\+\_\+std=1e-\/3)
+\item 
+str \mbox{\hyperlink{namespacedata__service_acae269b56e1b6f39c515aa306fc9ecc8}{data\+\_\+service.\+get\+\_\+base\+\_\+pod\+\_\+name}} (str pod\+\_\+id)
+\item 
+None \mbox{\hyperlink{namespacedata__service_a4f1b4cfe62d748e906325cecbacab82a}{data\+\_\+service.\+download\+\_\+all\+\_\+from\+\_\+s3}} (str bucket, str prefix)
+\item 
+List\mbox{[}str\mbox{]} \mbox{\hyperlink{namespacedata__service_ab5001c2afeb6bff52a678cdedcb6cbf5}{data\+\_\+service.\+download\+\_\+data\+\_\+for\+\_\+last\+\_\+hours}} (str bucket, str prefix, int historical\+\_\+hours=HISTORICAL\+\_\+\+HOURS, str download\+\_\+dir=EXTERNAL\+\_\+\+DATA\+\_\+\+DIR)
+\item 
+\mbox{\hyperlink{namespacedata__service_ab0702cd27b7638a46e97e1c7f64e5748}{data\+\_\+service.\+feature\+\_\+engineer\+\_\+and\+\_\+label}} (str latest\+\_\+interim\+\_\+dataset\+\_\+dir=INTERIM\+\_\+\+DATA\+\_\+\+DIR, str save\+\_\+labeled\+\_\+dataset\+\_\+dir=PROCESSED\+\_\+\+DATA\+\_\+\+DIR)
+\item 
+List\mbox{[}str\mbox{]} \mbox{\hyperlink{namespacedata__service_aa7dadcf914420b491f70b8547e09b15c}{data\+\_\+service.\+prepare\+\_\+data}} (str data\+\_\+dir=EXTERNAL\+\_\+\+DATA\+\_\+\+DIR, str save\+\_\+dir=INTERIM\+\_\+\+DATA\+\_\+\+DIR, int last\+\_\+hours=HISTORICAL\+\_\+\+HOURS)
+\item 
+List\mbox{[}str\mbox{]} \mbox{\hyperlink{namespacedata__service_aefb0f7e60ff22b65a399c642d0f35f20}{data\+\_\+service.\+prepare\+\_\+data\+\_\+realtime}} (str data\+\_\+dir=RAW\+\_\+\+REAL\+\_\+\+TIME\+\_\+\+DATA\+\_\+\+DIR, str save\+\_\+dir=PROCESSED\+\_\+\+REAL\+\_\+\+TIME\+\_\+\+DATA\+\_\+\+DIR)
+\item 
+Dict\mbox{[}str, Any\mbox{]} \mbox{\hyperlink{namespacedata__service_ae2be1545a3543d04222b19ac1b42fb96}{data\+\_\+service.\+transform\+\_\+record}} (Dict\mbox{[}str, Any\mbox{]} raw\+\_\+row)
+\end{DoxyCompactItemize}

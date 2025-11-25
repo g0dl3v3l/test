@@ -1,0 +1,29 @@
+\doxysection{Anomalyzer\+API/app/routers/anomalous\+\_\+pods.py File Reference}
+\hypertarget{anomalous__pods_8py}{}\label{anomalous__pods_8py}\index{AnomalyzerAPI/app/routers/anomalous\_pods.py@{AnomalyzerAPI/app/routers/anomalous\_pods.py}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespaceanomalous__pods}{anomalous\+\_\+pods}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespaceanomalous__pods_aaebbe326af7f9b337249efa17a34734e}{anomalous\+\_\+pods.\+anomalous\+\_\+pods\+\_\+endpoint}} ()
+\item 
+\mbox{\hyperlink{namespaceanomalous__pods_a27553b711b6a59c0a71b7aaab34c0107}{anomalous\+\_\+pods.\+feature\+\_\+contribs}} (str pod\+\_\+id)
+\item 
+\mbox{\hyperlink{namespaceanomalous__pods_a47cfd90955c186bc71375df11ec48c66}{anomalous\+\_\+pods.\+all\+\_\+pods\+\_\+endpoint}} ()
+\item 
+Raw\+Metrics\+Response \mbox{\hyperlink{namespaceanomalous__pods_ae5d46ec3dc43970929a7cc416234fcec}{anomalous\+\_\+pods.\+raw\+\_\+metrics\+\_\+endpoint}} (str pod\+\_\+id, str features=Query(..., description="{}Comma-\/separated feature names"{}), Optional\mbox{[}str\mbox{]} start\+\_\+ts=Query(None, description="{}ISO UTC start"{}), Optional\mbox{[}str\mbox{]} end\+\_\+ts=Query(None, description="{}ISO UTC end"{}), bool normalized=Query(False, description="{}Return z-\/space for non-\/Δ\% features"{}), bool episodes=Query(False, description="{}Include episode ribbons"{}), bool only\+\_\+critical=Query(True, description="{}If episodes=true, include only critical bands"{}))
+\item 
+\mbox{\hyperlink{namespaceanomalous__pods_a9587fe04f2137d6e642d956fb546c04c}{anomalous\+\_\+pods.\+episode\+\_\+detail\+\_\+endpoint}} (str pod\+\_\+id, int episode\+\_\+id, str features=Query(..., description="{}Comma-\/separated feature names"{}), bool normalized=Query(True, description="{}Return z-\/space for non-\/Δ\% features"{}))
+\item 
+\mbox{\hyperlink{namespaceanomalous__pods_a1da090b8fc0cceecab3af812f56c48e2}{anomalous\+\_\+pods.\+pod\+\_\+dl\+\_\+summary}} (str pod\+\_\+id)
+\item 
+\mbox{\hyperlink{namespaceanomalous__pods_a7b555af3f8bd533f21b3f5d5035e57a4}{anomalous\+\_\+pods.\+pod\+\_\+episodes\+\_\+endpoint}} (str pod\+\_\+id, int max\+\_\+gap\+\_\+sec=120, int top\+\_\+k=5)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespaceanomalous__pods_a4404953cbf4414998f9f7afad4132587}{anomalous\+\_\+pods.\+router}} = APIRouter(prefix="{}/pods"{}, tags=\mbox{[}"{}pods"{}\mbox{]})
+\end{DoxyCompactItemize}

@@ -1,0 +1,69 @@
+\doxysection{model Namespace Reference}
+\hypertarget{namespacemodel}{}\label{namespacemodel}\index{model@{model}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacemodel_a0c38003e13805de2505702efe3b818c9}{model\+\_\+info\+\_\+endpoint}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacemodel_a5cfc23f9b27ca593bb77fa1db53d43eb}{router}} = APIRouter(tags=\mbox{[}"{}model"{}\mbox{]})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file model.py
+@ingroup Routers
+@brief API router exposing model metadata endpoints.
+
+This router provides access to metadata about the currently loaded ML model,
+including its name, version, learned coefficients, and anomaly threshold.
+
+Intended for developers, data scientists, and operators to verify which
+model is in use during inference.
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespacemodel_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacemodel_a0c38003e13805de2505702efe3b818c9}\index{model@{model}!model\_info\_endpoint@{model\_info\_endpoint}}
+\index{model\_info\_endpoint@{model\_info\_endpoint}!model@{model}}
+\doxysubsubsection{\texorpdfstring{model\_info\_endpoint()}{model\_info\_endpoint()}}
+{\footnotesize\ttfamily \label{namespacemodel_a0c38003e13805de2505702efe3b818c9} 
+model.\+model\+\_\+info\+\_\+endpoint (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Retrieve metadata for the currently active anomaly detection model.
+
+This endpoint provides descriptive information about the model
+currently being used in the system. The response includes model
+name, version, coefficients (if applicable), and anomaly threshold
+percentile.
+
+@returns ModelInfoResponse JSON object.
+
+### Example Response
+```json
+{
+  "model_name": "LSTM-VAE",
+  "version": "v1.2.0",
+  "coefficients": {
+    "cpu_usage": 0.45,
+    "memory_usage": -0.12
+  },
+  "anomaly_threshold_percentile": 95
+}
+```
+\end{DoxyVerb}
+ 
+
+\label{doc-var-members}
+\Hypertarget{namespacemodel_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacemodel_a5cfc23f9b27ca593bb77fa1db53d43eb}\index{model@{model}!router@{router}}
+\index{router@{router}!model@{model}}
+\doxysubsubsection{\texorpdfstring{router}{router}}
+{\footnotesize\ttfamily \label{namespacemodel_a5cfc23f9b27ca593bb77fa1db53d43eb} 
+model.\+router = APIRouter(tags=\mbox{[}"{}model"{}\mbox{]})}
+

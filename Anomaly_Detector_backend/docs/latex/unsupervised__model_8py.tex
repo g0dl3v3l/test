@@ -1,0 +1,39 @@
+\doxysection{kcad/kubernetes\+\_\+anomaly/modeling/unsupervised\+\_\+model.py File Reference}
+\hypertarget{unsupervised__model_8py}{}\label{unsupervised__model_8py}\index{kcad/kubernetes\_anomaly/modeling/unsupervised\_model.py@{kcad/kubernetes\_anomaly/modeling/unsupervised\_model.py}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_sequence_dataset}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+Sequence\+Dataset}}
+\item 
+class \mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_encoder}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+LSTMEncoder}}
+\item 
+class \mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_decoder}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+LSTMDecoder}}
+\item 
+class \mbox{\hyperlink{classkcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_1_1_l_s_t_m_v_a_e}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+LSTMVAE}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacekcad}{kcad}}
+\item 
+namespace \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly}{kcad.\+kubernetes\+\_\+anomaly}}
+\item 
+namespace \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling}{kcad.\+kubernetes\+\_\+anomaly.\+modeling}}
+\item 
+namespace \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+np.\+ndarray \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_acaeae2561a24af29ea7a690f9954dd97}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+generate\+\_\+windows}} (pd.\+Data\+Frame df, list\mbox{[}str\mbox{]} features, int seq\+\_\+len, int stride=1)
+\item 
+tuple\mbox{[}np.\+ndarray, np.\+ndarray\mbox{]} \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_a485b6cd98eaa41001aadf1f061c74aba}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+train\+\_\+val\+\_\+split}} (np.\+ndarray windows, float val\+\_\+frac=0.\+2)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_ab28f6288d6ede78c1007244b456a88ee}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+vae\+\_\+loss}} (x, x\+\_\+rec, mu, logvar)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_a90049b1f2b8ab36203c0bcd34b202a4b}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+train\+\_\+epoch}} (model, loader, optimizer, device)
+\item 
+\mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_a7343c792a527059820742a4e7ecde8fc}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+eval\+\_\+loss}} (model, loader, device)
+\item 
+pd.\+Series \mbox{\hyperlink{namespacekcad_1_1kubernetes__anomaly_1_1modeling_1_1unsupervised__model_aeae38c61560f602b9ebdd61bf8885bae}{kcad.\+kubernetes\+\_\+anomaly.\+modeling.\+unsupervised\+\_\+model.\+detect\+\_\+anomalies\+\_\+isolation\+\_\+forest}} (pd.\+Data\+Frame df, list\mbox{[}str\mbox{]} feature\+\_\+cols=None, float contamination=0.\+02, int n\+\_\+estimators=500, float\texorpdfstring{$\vert$}{|}int max\+\_\+samples="{}auto"{}, float\texorpdfstring{$\vert$}{|}int max\+\_\+features=0.\+5)
+\end{DoxyCompactItemize}

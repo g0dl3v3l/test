@@ -1,0 +1,6 @@
+model,best_params,train_elbo,val_elbo,gap,model_path
+<<<<<<< HEAD
+LSTMVAE,"{'seq_len': 100, 'hidden_dim': 64, 'latent_dim': 16, 'num_layers': 1, 'lr': 0.005399484409787433, 'batch_size': 128}",0.9740893840789795,0.9046900963783264,0.06939928770065307,C:\Users\DheerajM\Desktop\Anomaly detector\kcad\models\LSTMVAE.pth
+=======
+LSTMVAE,"{'seq_len': 100, 'hidden_dim': 64, 'latent_dim': 16, 'num_layers': 1, 'lr': 0.005399484409787433, 'batch_size': 128}",0.9739664697647095,0.9045591378211975,0.06940733194351201,C:\Users\DheerajM\Desktop\Anomaly detector\Anomaly_Detector_backend\kcad\models\LSTMVAE.pth
+>>>>>>> other/prometheus-metric-anomaly-detector

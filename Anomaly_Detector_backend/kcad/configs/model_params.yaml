@@ -1,0 +1,10 @@
+SGDClassifier:
+  clf__alpha: 0.0001
+  clf__eta0: 0.01
+  clf__l1_ratio: 0.85
+  clf__learning_rate: optimal
+  clf__loss: hinge
+  clf__max_iter: 5000
+  clf__penalty: elasticnet
+  clf__random_state: 42
+  clf__tol: 0.0001

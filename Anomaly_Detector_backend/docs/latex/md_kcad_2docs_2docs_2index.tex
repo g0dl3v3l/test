@@ -1,0 +1,12 @@
+\chapter{Kubernetes Cluster Anomaly Detection (KCAD) documentation! }
+\hypertarget{md_kcad_2docs_2docs_2index}{}\label{md_kcad_2docs_2docs_2index}\index{Kubernetes Cluster Anomaly Detection (KCAD) documentation"!@{Kubernetes Cluster Anomaly Detection (KCAD) documentation"!}}
+\label{md_kcad_2docs_2docs_2index_autotoc_md0}%
+\Hypertarget{md_kcad_2docs_2docs_2index_autotoc_md0}%
+\hypertarget{md_kcad_2docs_2docs_2index_autotoc_md1}{}\doxysection{\texorpdfstring{Description}{Description}}\label{md_kcad_2docs_2docs_2index_autotoc_md1}
+ML Based Kubernetes Cluster Anomaly Detection\hypertarget{md_kcad_2docs_2docs_2index_autotoc_md2}{}\doxysection{\texorpdfstring{Commands}{Commands}}\label{md_kcad_2docs_2docs_2index_autotoc_md2}
+The Makefile contains the central entry points for common tasks related to this project.\hypertarget{md_kcad_2docs_2docs_2index_autotoc_md3}{}\doxysubsection{\texorpdfstring{Syncing data to cloud storage}{Syncing data to cloud storage}}\label{md_kcad_2docs_2docs_2index_autotoc_md3}
+
+\begin{DoxyItemize}
+\item {\ttfamily make sync\+\_\+data\+\_\+up} will use {\ttfamily aws s3 sync} to recursively sync files in {\ttfamily data/} up to {\ttfamily s3\+://s3\+://breeze-\/thanos-\/metrics/metrics/data/}.
+\item {\ttfamily make sync\+\_\+data\+\_\+down} will use {\ttfamily aws s3 sync} to recursively sync files from {\ttfamily s3\+://s3\+://breeze-\/thanos-\/metrics/metrics/data/} to {\ttfamily data/}. 
+\end{DoxyItemize}

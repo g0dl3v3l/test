@@ -1,0 +1,9 @@
+<map id="simulation_service.SimulationController.is_running" name="simulation_service.SimulationController.is_running">
+<area shape="rect" id="Node000001" title=" " alt="" coords="248,72,442,115"/>
+<area shape="rect" id="Node000002" href="$classsimulation__service_1_1_simulation_controller.html#aa037ae1ac2fd6b3c3dfa9a089729ae7f" title=" " alt="" coords="5,5,200,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="250,70,182,51,184,46,251,65"/>
+<area shape="rect" id="Node000003" href="$classsimulation__service_1_1_simulation_controller.html#aed4e0d53eb5b57eda1e57a987409527f" title=" " alt="" coords="5,72,200,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="232,96,200,96,200,91,232,91"/>
+<area shape="rect" id="Node000004" href="$classsimulation__service_1_1_simulation_controller.html#a8ebc0621a8be16b997d22189bdaf0390" title=" " alt="" coords="5,139,200,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="251,122,184,141,182,135,250,117"/>
+</map>

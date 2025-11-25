@@ -1,0 +1,7 @@
+coefficients:
+  io_event_signal: 0.3022755028492854
+  io_event_signal_roll_std: 0.6463631521039719
+  pod_cpu_usage_cores: 0.0
+  pod_cpu_usage_cores_pct_change: -0.02018394232571989
+  pod_cpu_usage_cores_roll_std: 0.9633999483767799
+  pod_memory_usage_bytes: 0.8358746928575616

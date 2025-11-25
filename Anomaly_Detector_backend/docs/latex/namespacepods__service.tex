@@ -1,0 +1,191 @@
+\doxysection{pods\+\_\+service Namespace Reference}
+\hypertarget{namespacepods__service}{}\label{namespacepods__service}\index{pods\_service@{pods\_service}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+str \mbox{\hyperlink{namespacepods__service_a6a5a55fb14a828f5162165f2ab43537c}{\+\_\+to\+\_\+iso\+\_\+utc\+\_\+z}} (datetime dt)
+\item 
+List\mbox{[}Dict\mbox{]} \mbox{\hyperlink{namespacepods__service_a1c8bae3712d8a5544c3a86b164b81001}{get\+\_\+anomalous\+\_\+pods}} ()
+\item 
+Dict \mbox{\hyperlink{namespacepods__service_ab0516df3278ff128cbcf62b394539afd}{get\+\_\+pod\+\_\+feature\+\_\+contribs}} (str pod\+\_\+id)
+\item 
+List\mbox{[}Dict\mbox{]} \mbox{\hyperlink{namespacepods__service_a1d80f07618cb97b97e879bb8ec2169fd}{get\+\_\+all\+\_\+pods}} ()
+\item 
+\mbox{\hyperlink{namespacepods__service_a9cefdf21ef88f1def6d2b110a8859dcf}{\+\_\+load\+\_\+baseline}} ()
+\item 
+str \mbox{\hyperlink{namespacepods__service_a5dd2be74c09683afacc1eab1e46a729d}{\+\_\+to\+\_\+iso\+\_\+utc}} (pd.\+Timestamp ts)
+\item 
+bool \mbox{\hyperlink{namespacepods__service_a0fb567fa02a2d1d3d4ca855525eefbc4}{\+\_\+is\+\_\+pct\+\_\+change\+\_\+feature}} (str feat)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Pods Service for Kubernetes Anomaly Detection
+=============================================
+
+Responsibilities:
+-----------------
+1. Retrieve anomalous pods from the in-memory registry.
+2. Fetch per-pod feature contributions (SHAP-style or cumulative anomaly contributions).
+3. Fetch raw or normalized time-series metrics for pods.
+4. Convert timestamps to standardized ISO8601 UTC format with 'Z' suffix.
+5. Handle baseline.yaml for z-normalization of metrics.
+6. Provide utilities for downstream API endpoints (FastAPI).
+
+Notes:
+------
+- Registry is an in-memory object updated by inference_service.
+- Baseline.yaml contains mean and standard deviation per pod/feature for normalization.
+- pct_change features are returned in raw form even if normalized=True.
+- Timestamps are consistently returned in ISO8601 UTC format.
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespacepods__service_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacepods__service_a0fb567fa02a2d1d3d4ca855525eefbc4}\index{pods\_service@{pods\_service}!\_is\_pct\_change\_feature@{\_is\_pct\_change\_feature}}
+\index{\_is\_pct\_change\_feature@{\_is\_pct\_change\_feature}!pods\_service@{pods\_service}}
+\doxysubsubsection{\texorpdfstring{\_is\_pct\_change\_feature()}{\_is\_pct\_change\_feature()}}
+{\footnotesize\ttfamily \label{namespacepods__service_a0fb567fa02a2d1d3d4ca855525eefbc4} 
+ bool pods\+\_\+service.\+\_\+is\+\_\+pct\+\_\+change\+\_\+feature (\begin{DoxyParamCaption}\item[{str}]{feat}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Determine whether a feature represents a percentage change metric.
+
+Args:
+    feat: Feature name (string)
+
+Returns:
+    bool: True if feature ends with '_pct_change', else False
+\end{DoxyVerb}
+ \Hypertarget{namespacepods__service_a9cefdf21ef88f1def6d2b110a8859dcf}\index{pods\_service@{pods\_service}!\_load\_baseline@{\_load\_baseline}}
+\index{\_load\_baseline@{\_load\_baseline}!pods\_service@{pods\_service}}
+\doxysubsubsection{\texorpdfstring{\_load\_baseline()}{\_load\_baseline()}}
+{\footnotesize\ttfamily \label{namespacepods__service_a9cefdf21ef88f1def6d2b110a8859dcf} 
+pods\+\_\+service.\+\_\+load\+\_\+baseline (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Load baseline.yaml containing mean and std per base_pod/feature.
+Caches result in `_baseline_cache` for efficiency.
+
+Raises:
+    HTTPException: If baseline.yaml does not exist.
+
+Returns:
+    dict: Structure:
+        {
+            "means": { base_pod: {feature: mean_value, ...}, ... },
+            "stds":  { base_pod: {feature: std_value, ...}, ... },
+            "threshold": float
+        }
+\end{DoxyVerb}
+ \Hypertarget{namespacepods__service_a5dd2be74c09683afacc1eab1e46a729d}\index{pods\_service@{pods\_service}!\_to\_iso\_utc@{\_to\_iso\_utc}}
+\index{\_to\_iso\_utc@{\_to\_iso\_utc}!pods\_service@{pods\_service}}
+\doxysubsubsection{\texorpdfstring{\_to\_iso\_utc()}{\_to\_iso\_utc()}}
+{\footnotesize\ttfamily \label{namespacepods__service_a5dd2be74c09683afacc1eab1e46a729d} 
+ str pods\+\_\+service.\+\_\+to\+\_\+iso\+\_\+utc (\begin{DoxyParamCaption}\item[{pd.\+Timestamp}]{ts}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Convert a pandas Timestamp to ISO8601 UTC string with 'Z'.
+
+Args:
+    ts: pd.Timestamp
+
+Returns:
+    str: ISO8601 string in UTC
+\end{DoxyVerb}
+ \Hypertarget{namespacepods__service_a6a5a55fb14a828f5162165f2ab43537c}\index{pods\_service@{pods\_service}!\_to\_iso\_utc\_z@{\_to\_iso\_utc\_z}}
+\index{\_to\_iso\_utc\_z@{\_to\_iso\_utc\_z}!pods\_service@{pods\_service}}
+\doxysubsubsection{\texorpdfstring{\_to\_iso\_utc\_z()}{\_to\_iso\_utc\_z()}}
+{\footnotesize\ttfamily \label{namespacepods__service_a6a5a55fb14a828f5162165f2ab43537c} 
+ str pods\+\_\+service.\+\_\+to\+\_\+iso\+\_\+utc\+\_\+z (\begin{DoxyParamCaption}\item[{datetime}]{dt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Convert a Python datetime to ISO8601 string in UTC with 'Z' suffix.
+
+Args:
+    dt: datetime object (naive or tz-aware)
+
+Returns:
+    str: ISO8601 string in UTC, e.g., '2025-08-31T10:00:00.123Z'
+\end{DoxyVerb}
+ Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacepods__service_a6a5a55fb14a828f5162165f2ab43537c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacepods__service_a1d80f07618cb97b97e879bb8ec2169fd}\index{pods\_service@{pods\_service}!get\_all\_pods@{get\_all\_pods}}
+\index{get\_all\_pods@{get\_all\_pods}!pods\_service@{pods\_service}}
+\doxysubsubsection{\texorpdfstring{get\_all\_pods()}{get\_all\_pods()}}
+{\footnotesize\ttfamily \label{namespacepods__service_a1d80f07618cb97b97e879bb8ec2169fd} 
+ List\mbox{[}Dict\mbox{]} pods\+\_\+service.\+get\+\_\+all\+\_\+pods (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Return all pods in the registry, regardless of anomaly status.
+
+Returns:
+    List[Dict]: Each dict contains:
+        - pod_id (str)
+        - anomaly_count (int)
+        - last_anomaly_timestamp (ISO UTC string or empty)
+\end{DoxyVerb}
+ \Hypertarget{namespacepods__service_a1c8bae3712d8a5544c3a86b164b81001}\index{pods\_service@{pods\_service}!get\_anomalous\_pods@{get\_anomalous\_pods}}
+\index{get\_anomalous\_pods@{get\_anomalous\_pods}!pods\_service@{pods\_service}}
+\doxysubsubsection{\texorpdfstring{get\_anomalous\_pods()}{get\_anomalous\_pods()}}
+{\footnotesize\ttfamily \label{namespacepods__service_a1c8bae3712d8a5544c3a86b164b81001} 
+ List\mbox{[}Dict\mbox{]} pods\+\_\+service.\+get\+\_\+anomalous\+\_\+pods (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Retrieve pods that have at least one anomaly detected.
+
+Returns:
+    List[Dict]: Each dict contains:
+        - pod_id (str)
+        - anomaly_count (int)
+        - last_anomaly_timestamp (ISO8601 UTC string or empty)
+
+Notes:
+    - Uses in-memory registry from inference_service.
+    - Safely converts timestamps to UTC.
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacepods__service_a1c8bae3712d8a5544c3a86b164b81001_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacepods__service_ab0516df3278ff128cbcf62b394539afd}\index{pods\_service@{pods\_service}!get\_pod\_feature\_contribs@{get\_pod\_feature\_contribs}}
+\index{get\_pod\_feature\_contribs@{get\_pod\_feature\_contribs}!pods\_service@{pods\_service}}
+\doxysubsubsection{\texorpdfstring{get\_pod\_feature\_contribs()}{get\_pod\_feature\_contribs()}}
+{\footnotesize\ttfamily \label{namespacepods__service_ab0516df3278ff128cbcf62b394539afd} 
+ Dict pods\+\_\+service.\+get\+\_\+pod\+\_\+feature\+\_\+contribs (\begin{DoxyParamCaption}\item[{str}]{pod\+\_\+id}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Return detailed anomaly information and feature contributions for a specific pod.
+
+Args:
+    pod_id: ID of the pod
+
+Returns:
+    Dict: {
+        "pod_id": str,
+        "anomaly_count": int,
+        "last_anomaly_timestamp": str (ISO UTC),
+        "anomaly_timestamps": List[str],
+        "contributions": Dict[str, float]
+    }
+
+Raises:
+    HTTPException: 404 if pod not found in registry.
+
+Notes:
+    - Contributions are cumulative or SHAP-style totals per feature.
+    - Timestamps normalized to ISO UTC format.
+\end{DoxyVerb}
+ Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=336pt]{namespacepods__service_ab0516df3278ff128cbcf62b394539afd_cgraph}
+\end{center}
+\end{figure}

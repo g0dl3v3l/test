@@ -1,0 +1,7 @@
+LSTMVAE:
+  seq_len: 100
+  hidden_dim: 64
+  latent_dim: 16
+  num_layers: 1
+  lr: 0.005399484409787433
+  batch_size: 128

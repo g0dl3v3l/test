@@ -1,0 +1,30 @@
+# Required for API server
+fastapi==0.116.1
+uvicorn==0.35.0
+
+# Data handling
+pandas==2.3.1
+numpy==2.3.2
+
+# ML/Deep Learning
+torch==2.5.1
+scikit-learn==1.7.1
+scipy==1.16.1
+
+# Logging and configuration
+loguru==0.7.3
+python-dotenv==1.1.1
+
+# YAML file support
+PyYAML==6.0.2
+pydantic==2.11.7   # Used with FastAPI
+
+# --- REMOVED: not used in current codebase ---
+# boto3
+# botocore
+# fastparquet
+# joblib
+# optuna
+# tqdm
+# tqdm_joblib
+# typer

@@ -1,0 +1,143 @@
+\doxysection{train\+\_\+schemas.\+Train\+Performace\+Record Class Reference}
+\hypertarget{classtrain__schemas_1_1_train_performace_record}{}\label{classtrain__schemas_1_1_train_performace_record}\index{train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}}
+
+
+Inheritance diagram for train\+\_\+schemas.\+Train\+Performace\+Record\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=235pt]{classtrain__schemas_1_1_train_performace_record__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for train\+\_\+schemas.\+Train\+Performace\+Record\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=235pt]{classtrain__schemas_1_1_train_performace_record__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_train_performace_record_ab7d3b04e231d1fc04a524bfa225849ac}{Train\+\_\+\+ROC\+\_\+\+AUC}} = None
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_train_performace_record_a1a6fc8291da1c1618c53add9c0450287}{Train\+\_\+\+Avg\+\_\+\+Precision}} = None
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_train_performace_record_a293016638c5902bb4a43b2f25c143a7c}{Train\+\_\+\+Accuracy}} = None
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_train_performace_record_a340aa4373c1ac7b11374422772a0e108}{Test\+\_\+\+ROC\+\_\+\+AUC}} = None
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_train_performace_record_a22d2d6dcab6ee80d1dbf29c18ee5f78a}{Test\+\_\+\+Avg\+\_\+\+Precision}} = None
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_train_performace_record_a206ae57da5e072879030afbb65c6c637}{Test\+\_\+\+Accuracy}} = None
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_train_performace_record_a013d447032935e9accd1bfe9060f52a4}{model\+\_\+path}} = None
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_train_performace_record_ad51381491b0c484d106e968ad9354cbe}{train\+\_\+elbo}} = None
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_train_performace_record_aa265255705414481d07018ca42964ff5}{val\+\_\+elbo}} = None
+\item 
+Optional \mbox{\hyperlink{classtrain__schemas_1_1_train_performace_record_a3cd632c076602f52362b1ca9b045a94c}{gap}} = None
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Represents a single experiment's performance record for both
+classical machine learning and deep learning models.
+
+Attributes:
+    Experiment (str): Unique experiment identifier.
+    Validation (str): Validation fold or strategy used.
+    Model (str): Model type (e.g., "RandomForest", "LSTM-VAE").
+
+    Train_ROC_AUC (Optional[float]): ROC-AUC score on training data.
+    Train_Avg_Precision (Optional[float]): Average precision score on training data.
+    Train_Accuracy (Optional[float]): Accuracy score on training data.
+    Test_ROC_AUC (Optional[float]): ROC-AUC score on test data.
+    Test_Avg_Precision (Optional[float]): Average precision score on test data.
+    Test_Accuracy (Optional[float]): Accuracy score on test data.
+
+    method (str): Training method (e.g., "grid_search", "optuna").
+    execution_time_sec (float): Time taken to train the model in seconds.
+    peak_memory_MB (float): Peak memory used during training in MB.
+
+    model_path (Optional[str]): Path to the saved model file.
+
+    train_elbo (Optional[float]): Evidence Lower Bound (ELBO) on training set (for deep models).
+    val_elbo (Optional[float]): ELBO on validation set.
+    gap (Optional[float]): Train-validation performance gap.
+\end{DoxyVerb}
+ 
+
+\label{doc-variable-members}
+\Hypertarget{classtrain__schemas_1_1_train_performace_record_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classtrain__schemas_1_1_train_performace_record_a3cd632c076602f52362b1ca9b045a94c}\index{train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}!gap@{gap}}
+\index{gap@{gap}!train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}}
+\doxysubsubsection{\texorpdfstring{gap}{gap}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_performace_record_a3cd632c076602f52362b1ca9b045a94c} 
+Optional train\+\_\+schemas.\+Train\+Performace\+Record.\+gap = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_train_performace_record_a013d447032935e9accd1bfe9060f52a4}\index{train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}!model\_path@{model\_path}}
+\index{model\_path@{model\_path}!train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}}
+\doxysubsubsection{\texorpdfstring{model\_path}{model\_path}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_performace_record_a013d447032935e9accd1bfe9060f52a4} 
+Optional train\+\_\+schemas.\+Train\+Performace\+Record.\+model\+\_\+path = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_train_performace_record_a206ae57da5e072879030afbb65c6c637}\index{train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}!Test\_Accuracy@{Test\_Accuracy}}
+\index{Test\_Accuracy@{Test\_Accuracy}!train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}}
+\doxysubsubsection{\texorpdfstring{Test\_Accuracy}{Test\_Accuracy}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_performace_record_a206ae57da5e072879030afbb65c6c637} 
+Optional train\+\_\+schemas.\+Train\+Performace\+Record.\+Test\+\_\+\+Accuracy = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_train_performace_record_a22d2d6dcab6ee80d1dbf29c18ee5f78a}\index{train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}!Test\_Avg\_Precision@{Test\_Avg\_Precision}}
+\index{Test\_Avg\_Precision@{Test\_Avg\_Precision}!train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}}
+\doxysubsubsection{\texorpdfstring{Test\_Avg\_Precision}{Test\_Avg\_Precision}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_performace_record_a22d2d6dcab6ee80d1dbf29c18ee5f78a} 
+Optional train\+\_\+schemas.\+Train\+Performace\+Record.\+Test\+\_\+\+Avg\+\_\+\+Precision = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_train_performace_record_a340aa4373c1ac7b11374422772a0e108}\index{train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}!Test\_ROC\_AUC@{Test\_ROC\_AUC}}
+\index{Test\_ROC\_AUC@{Test\_ROC\_AUC}!train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}}
+\doxysubsubsection{\texorpdfstring{Test\_ROC\_AUC}{Test\_ROC\_AUC}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_performace_record_a340aa4373c1ac7b11374422772a0e108} 
+Optional train\+\_\+schemas.\+Train\+Performace\+Record.\+Test\+\_\+\+ROC\+\_\+\+AUC = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_train_performace_record_a293016638c5902bb4a43b2f25c143a7c}\index{train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}!Train\_Accuracy@{Train\_Accuracy}}
+\index{Train\_Accuracy@{Train\_Accuracy}!train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}}
+\doxysubsubsection{\texorpdfstring{Train\_Accuracy}{Train\_Accuracy}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_performace_record_a293016638c5902bb4a43b2f25c143a7c} 
+Optional train\+\_\+schemas.\+Train\+Performace\+Record.\+Train\+\_\+\+Accuracy = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_train_performace_record_a1a6fc8291da1c1618c53add9c0450287}\index{train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}!Train\_Avg\_Precision@{Train\_Avg\_Precision}}
+\index{Train\_Avg\_Precision@{Train\_Avg\_Precision}!train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}}
+\doxysubsubsection{\texorpdfstring{Train\_Avg\_Precision}{Train\_Avg\_Precision}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_performace_record_a1a6fc8291da1c1618c53add9c0450287} 
+Optional train\+\_\+schemas.\+Train\+Performace\+Record.\+Train\+\_\+\+Avg\+\_\+\+Precision = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_train_performace_record_ad51381491b0c484d106e968ad9354cbe}\index{train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}!train\_elbo@{train\_elbo}}
+\index{train\_elbo@{train\_elbo}!train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}}
+\doxysubsubsection{\texorpdfstring{train\_elbo}{train\_elbo}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_performace_record_ad51381491b0c484d106e968ad9354cbe} 
+Optional train\+\_\+schemas.\+Train\+Performace\+Record.\+train\+\_\+elbo = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_train_performace_record_ab7d3b04e231d1fc04a524bfa225849ac}\index{train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}!Train\_ROC\_AUC@{Train\_ROC\_AUC}}
+\index{Train\_ROC\_AUC@{Train\_ROC\_AUC}!train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}}
+\doxysubsubsection{\texorpdfstring{Train\_ROC\_AUC}{Train\_ROC\_AUC}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_performace_record_ab7d3b04e231d1fc04a524bfa225849ac} 
+Optional train\+\_\+schemas.\+Train\+Performace\+Record.\+Train\+\_\+\+ROC\+\_\+\+AUC = None\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classtrain__schemas_1_1_train_performace_record_aa265255705414481d07018ca42964ff5}\index{train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}!val\_elbo@{val\_elbo}}
+\index{val\_elbo@{val\_elbo}!train\_schemas.TrainPerformaceRecord@{train\_schemas.TrainPerformaceRecord}}
+\doxysubsubsection{\texorpdfstring{val\_elbo}{val\_elbo}}
+{\footnotesize\ttfamily \label{classtrain__schemas_1_1_train_performace_record_aa265255705414481d07018ca42964ff5} 
+Optional train\+\_\+schemas.\+Train\+Performace\+Record.\+val\+\_\+elbo = None\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Anomalyzer\+API/app/schemas/\mbox{\hyperlink{train__schemas_8py}{train\+\_\+schemas.\+py}}\end{DoxyCompactItemize}
