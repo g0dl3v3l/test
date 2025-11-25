@@ -60,11 +60,7 @@ source .venv/bin/activate
 # Install dependencies
 pip install -r Anomaly_Detector_backend/requirements.txt
 
-# Set environment variables
-# export AWS_ACCESS_KEY_ID=
-# export AWS_SECRET_ACCESS_KEY=
-# export AWS_DEFAULT_REGION=
-# export PYTHONPATH=/Users/mohitpundir/Documents/SRE-Agent/anamoly_detector/Accion_SRE_AI_ACCLR-feat-ai-engine-light/Anomaly_Detector_backend
+
 
 # Start backend
 cd Anomaly_Detector_backend/AnomalyzerAPI

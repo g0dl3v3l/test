@@ -29,11 +29,7 @@ source .venv/bin/activate
 
 # Set environment variables
 echo "🔧 Setting environment variables..."
-# export AWS_ACCESS_KEY_ID=
-# export AWS_SECRET_ACCESS_KEY=
-# export AWS_DEFAULT_REGION=
-# export PYTHONPATH=/Users/mohitpundir/Documents/SRE-Agent/anamoly_detector/Accion_SRE_AI_ACCLR-feat-ai-engine-light/Anomaly_Detector_backend
-# export REALTIME_HOURS=3
+
 
 # Kill any existing backend processes
 echo "🧹 Cleaning up existing backend processes..."
